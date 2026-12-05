@@ -1931,7 +1931,8 @@ nav[aria-label="منوی اصلی"] a:hover{filter:brightness(1.12);transform:tr
       try{await saveMardisStories(items);await loadMardisStoriesAdmin();await loadMardisStories();setMessage($('msMessage'),'استوری حذف شد.','success');}
       catch(e){setMessage($('msMessage'),'حذف ناموفق بود: '+e.message,'error');}
     }
-    $('mardisStoryForm')?.addEventListener('submit',async e=>{
+    document.addEventListener('submit',async e=>{
+      if(e.target?.id !== 'mardisStoryForm') return;
       e.preventDefault();
       const image=$('msImage').value.trim(),title=$('msTitle').value.trim();
       if(!validStoryImage(image)){setMessage($('msMessage'),'نشانی تصویر باید معتبر و با https:// شروع شود.','error');return;}
