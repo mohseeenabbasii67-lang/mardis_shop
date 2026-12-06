@@ -1805,6 +1805,8 @@ nav[aria-label="منوی اصلی"] a:hover{filter:brightness(1.12);transform:tr
       });
       $('mardisCustomerSearch')?.addEventListener('input',renderMardisCustomers);
       $('mardisAiAsk')?.addEventListener('click',askMardisAI);
+      // فرم استوری بعد از ساخت پویای پنل ایجاد می‌شود؛ رویداد را پس از ساخت خود فرم متصل می‌کنیم.
+      $('mardisStoryForm')?.addEventListener('submit',handleMardisStorySubmit);
       adminWorkspaceBuilt=true;
     }
     function startOrdersRealtime() {
@@ -1931,19 +1933,23 @@ nav[aria-label="منوی اصلی"] a:hover{filter:brightness(1.12);transform:tr
       try{await saveMardisStories(items);await loadMardisStoriesAdmin();await loadMardisStories();setMessage($('msMessage'),'استوری حذف شد.','success');}
       catch(e){setMessage($('msMessage'),'حذف ناموفق بود: '+e.message,'error');}
     }
-    document.addEventListener('submit',async e=>{
-      if(e.target?.id !== 'mardisStoryForm') return;
+    async function handleMardisStorySubmit(e){
       e.preventDefault();
+      const form=e.currentTarget;
       const image=$('msImage').value.trim(),title=$('msTitle').value.trim();
+      if(!title){setMessage($('msMessage'),'عنوان استوری را وارد کنید.','error');return;}
       if(!validStoryImage(image)){setMessage($('msMessage'),'نشانی تصویر باید معتبر و با https:// شروع شود.','error');return;}
       const {data,error}=await db.from('site_settings').select('value').eq('key',MARDIS_STORIES_KEY).maybeSingle();
       if(error){setMessage($('msMessage'),'دریافت اطلاعات ناموفق بود: '+error.message,'error');return;}
       const items=Array.isArray(data?.value)?data.value:[];
       const duration=Number($('msDuration').value);
       items.unshift({id:crypto.randomUUID(),title,image_url:image,product_id:$('msProduct').value||null,active:$('msActive').checked,created_at:new Date().toISOString(),expires_at:new Date(Date.now()+duration*3600000).toISOString()});
-      try{await saveMardisStories(items.slice(0,30));$('mardisStoryForm').reset();$('msActive').checked=true;await loadMardisStoriesAdmin();await loadMardisStories();setMessage($('msMessage'),'استوری ذخیره شد.','success');}
-      catch(err){setMessage($('msMessage'),'ذخیره استوری ناموفق بود: '+err.message,'error');}
-    });
+      const submitButton=form.querySelector('button[type="submit"]');
+      if(submitButton)submitButton.disabled=true;
+      try{await saveMardisStories(items.slice(0,30));form.reset();$('msActive').checked=true;await loadMardisStoriesAdmin();await loadMardisStories();setMessage($('msMessage'),'استوری ذخیره شد.','success');}
+      catch(err){setMessage($('msMessage'),'ذخیره استوری ناموفق بود: '+(err?.message||err),'error');}
+      finally{if(submitButton)submitButton.disabled=false;}
+    }
 
     async function showAdmin() {
       const { data: { user } } = await db.auth.getUser();
