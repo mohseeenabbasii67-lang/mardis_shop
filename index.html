@@ -1885,8 +1885,8 @@ nav[aria-label="منوی اصلی"] a:hover{filter:brightness(1.12);transform:tr
     }
     document.addEventListener('submit',async e=>{if(e.target?.id!=='mardisBannerForm')return;
       e.preventDefault();const url=$('mbUrl').value.trim()||'#productsSection',image=$('mbImage').value.trim();
-      if(image&&!/^https:\/\/\//i.test(image)){setMessage($('mbMessage'),'آدرس تصویر باید با https:// شروع شود.','error');return;}
-      if(/^https?:/i.test(url)&&!/^https:\/\/\//i.test(url)){setMessage($('mbMessage'),'آدرس دکمه باید امن و با https:// باشد.','error');return;}
+      if(image&&!/^https:\/\//i.test(image)){setMessage($('mbMessage'),'آدرس تصویر باید با https:// شروع شود.','error');return;}
+      if(/^https?:/i.test(url)&&!/^https:\/\//i.test(url)){setMessage($('mbMessage'),'آدرس دکمه باید امن و با https:// باشد.','error');return;}
       const value={title:$('mbTitle').value.trim(),subtitle:$('mbSubtitle').value.trim(),button_label:$('mbButton').value.trim(),button_url:url,image_url:image,active:$('mbActive').checked};
       const {error}=await db.from('site_settings').upsert({key:'homepage_banner',value,updated_at:new Date().toISOString()},{onConflict:'key'});
       if(error){setMessage($('mbMessage'),'ذخیره بنر ناموفق بود: '+error.message,'error');return;}
@@ -1906,19 +1906,21 @@ nav[aria-label="منوی اصلی"] a:hover{filter:brightness(1.12);transform:tr
     function campaignDateValue(value){
       if(!value)return '';
       const d=new Date(value);if(Number.isNaN(d.getTime()))return '';
-      const j=toJalaali(d.getFullYear(),d.getMonth()+1,d.getDate());
+      const tehran=new Date(d.getTime()+TEHRAN_OFFSET_MINUTES*60*1000);
+      const j=toJalaali(tehran.getUTCFullYear(),tehran.getUTCMonth()+1,tehran.getUTCDate());
       const pad=n=>String(n).padStart(2,'0');
-      return `${j.jy}/${pad(j.jm)}/${pad(j.jd)} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+      return `${j.jy}/${pad(j.jm)}/${pad(j.jd)} ${pad(tehran.getUTCHours())}:${pad(tehran.getUTCMinutes())}`;
     }
     function parseMardisJalaliDate(value){
       const digits=String(value||'').replace(/[۰-۹]/g,d=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d))).replace(/[٠-٩]/g,d=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))).trim();
       if(!digits)return null;
-      const match=digits.match(/^(\\d{4})[\\/-](\\d{1,2})[\\/-](\\d{1,2})(?:\\s+(\\d{1,2}):(\\d{2}))?$/);
+      const match=digits.match(/^(\d{4})[\/-](\d{1,2})[\/-](\d{1,2})(?:\s+(\d{1,2}):(\d{2}))?$/);
       if(!match)throw new Error('تاریخ را به شکل سال/ماه/روز و ساعت:دقیقه وارد کنید؛ مثلاً ۱۴۰۵/۰۹/۱۵ ۱۲:۰۰');
       const jy=Number(match[1]),jm=Number(match[2]),jd=Number(match[3]),hour=Number(match[4]||0),minute=Number(match[5]||0);
       if(!isValidJalaaliDate(jy,jm,jd)||hour>23||minute>59)throw new Error('تاریخ یا ساعت واردشده معتبر نیست.');
       const g=toGregorian(jy,jm,jd);
-      return new Date(g.gy,g.gm-1,g.gd,hour,minute,0,0).toISOString();
+      const utcMillis=Date.UTC(g.gy,g.gm-1,g.gd,hour,minute)-TEHRAN_OFFSET_MINUTES*60*1000;
+      return new Date(utcMillis).toISOString();
     }
     function campaignIsInWindow(c,now=Date.now()){
       if(!c||c.active===false)return false;
