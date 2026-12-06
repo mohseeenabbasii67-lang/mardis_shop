@@ -362,7 +362,23 @@ nav[aria-label="منوی اصلی"] a:hover{filter:brightness(1.12);transform:tr
 .mardis-story-admin-item img{width:48px;height:48px;object-fit:cover;border-radius:9px}.mardis-story-admin-item button{margin-right:auto}
 @media(max-width:520px){.mardis-stories{padding:14px}.mardis-story{flex-basis:72px}.mardis-story-ring{width:62px;height:62px}}
 
-  </style>
+  
+/* کمپین‌های اسلایدی بنر اصلی */
+#mardisHomeHero{transition:background-image .45s ease,filter .3s ease}
+#mardisHomeHero .hero-copy h2{white-space:pre-line}
+.mardis-campaign-dots{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:7px;z-index:5}
+.mardis-campaign-dots button{width:8px;height:8px;min-width:8px;padding:0;margin:0;border-radius:50%;background:#ffffff80;border:1px solid #fff}
+.mardis-campaign-dots button.active{width:22px;border-radius:9px;background:#f4cf85}
+.mardis-campaign-admin-list{display:grid;gap:9px;margin-top:14px}
+.mardis-campaign-admin-item{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid #eee5e8;border-radius:12px;background:#fff}
+.mardis-campaign-admin-item img{width:72px;height:48px;object-fit:cover;border-radius:8px;background:#f4f4f4}
+.mardis-campaign-admin-item .meta{flex:1;min-width:0}
+.mardis-campaign-admin-item .meta strong{display:block}
+.mardis-campaign-admin-item .meta small{color:#71818b}
+.mardis-campaign-admin-item button{width:auto;margin:2px;padding:7px 10px;font-size:12px}
+@media(max-width:520px){.mardis-campaign-dots{bottom:7px}.mardis-campaign-admin-item{flex-wrap:wrap}}
+
+</style>
 
 <style id="admin-toggle-feedback">
   #adminToggle {
@@ -1777,7 +1793,7 @@ nav[aria-label="منوی اصلی"] a:hover{filter:brightness(1.12);transform:tr
       views.coupons.innerHTML='<div class="admin-panel-card"><h3>مدیریت کدهای تخفیف</h3><p class="muted">کدها در دیتابیس ذخیره می‌شوند و اعتبار و سقف استفاده هنگام ثبت سفارش در سرور بررسی می‌شود.</p><form id="mardisCouponForm" class="admin-form-grid"><input id="mcCode" maxlength="40" placeholder="کد؛ مانند YALDA20" required><select id="mcType"><option value="percent">درصدی</option><option value="fixed">مبلغ ثابت (تومان)</option></select><input id="mcValue" type="number" min="0.01" step="0.01" placeholder="مقدار تخفیف" required><input id="mcMin" type="number" min="0" step="0.01" placeholder="حداقل مبلغ سفارش"><input id="mcLimit" type="number" min="1" step="1" placeholder="سقف استفاده (خالی = نامحدود)"><label>شروع اعتبار <input id="mcStart" type="datetime-local"></label><label>پایان اعتبار <input id="mcEnd" type="datetime-local"></label><label><input id="mcActive" type="checkbox" checked> فعال باشد</label><button type="submit">ذخیره کد تخفیف</button><button type="button" class="secondary" id="mcCancel">پاک‌کردن فرم</button></form><p id="mcMessage" class="muted" aria-live="polite"></p><div id="mardisCouponsTable">در حال دریافت کدها…</div></div>';
 
       views.stories.innerHTML='<div class="admin-panel-card"><h3>مدیریت استوری محصولات</h3><p class="muted">برای نسخه اول، تصویر باید از قبل در فضای عمومی Supabase Storage یا یک نشانی HTTPS معتبر بارگذاری شده باشد. استوری‌ها در site_settings ذخیره می‌شوند و پس از ۲۴ یا ۴۸ ساعت خودکار از ویترین حذف می‌شوند.</p><form id="mardisStoryForm" class="admin-form-grid"><input id="msTitle" maxlength="70" placeholder="عنوان کوتاه استوری" required><input id="msImage" type="url" maxlength="1000" placeholder="نشانی HTTPS تصویر" required><select id="msProduct"><option value="">بدون اتصال به محصول</option></select><select id="msDuration"><option value="24">نمایش ۲۴ ساعته</option><option value="48">نمایش ۴۸ ساعته</option></select><label><input id="msActive" type="checkbox" checked> استوری فعال باشد</label><button type="submit">افزودن استوری</button></form><p id="msMessage" class="muted" aria-live="polite"></p><div id="mardisStoriesAdminList" class="mardis-story-admin-list">در حال دریافت استوری‌ها…</div></div>';
-      views.banner.innerHTML='<div class="admin-panel-card"><h3>مدیریت بنر صفحه اصلی</h3><p class="muted">تنظیمات بنر در site_settings با کلید homepage_banner ذخیره می‌شود.</p><form id="mardisBannerForm" class="admin-form-grid"><input id="mbTitle" maxlength="120" placeholder="عنوان بنر"><input id="mbSubtitle" maxlength="300" placeholder="زیرعنوان بنر"><input id="mbButton" maxlength="50" placeholder="متن دکمه"><input id="mbUrl" maxlength="500" placeholder="آدرس دکمه؛ مانند #productsSection"><input id="mbImage" maxlength="1000" placeholder="آدرس تصویر (اختیاری)"><label><input id="mbActive" type="checkbox" checked> نمایش بنر فعال باشد</label><button type="submit">ذخیره بنر</button></form><p id="mbMessage" class="muted" aria-live="polite"></p></div>';
+      views.banner.innerHTML='<div class="admin-panel-card"><h3>مدیریت بنرهای مناسبتی و کمپین‌ها</h3><p class="muted">کمپین‌ها در site_settings با کلید homepage_campaigns ذخیره می‌شوند. بنر قدیمی homepage_banner به‌عنوان پیش‌فرض حفظ می‌شود.</p><form id="mardisCampaignForm" class="admin-form-grid"><input id="mcaTitle" maxlength="120" placeholder="عنوان بنر" required><input id="mcaSubtitle" maxlength="300" placeholder="توضیحات کوتاه"><input id="mcaButton" maxlength="50" placeholder="متن دکمه"><input id="mcaUrl" maxlength="500" placeholder="لینک دکمه؛ مانند #productsSection"><input id="mcaImage" maxlength="1000" type="url" placeholder="آدرس تصویر HTTPS"><label>شروع نمایش <input id="mcaStart" type="datetime-local"></label><label>پایان نمایش <input id="mcaEnd" type="datetime-local"></label><label>اولویت <input id="mcaPriority" type="number" min="0" max="999" value="10"></label><label><input id="mcaActive" type="checkbox" checked> کمپین فعال باشد</label><button id="mcaSave" type="submit">ذخیره کمپین</button><button id="mcaCancel" type="button" class="secondary">پاک‌کردن فرم</button></form><p id="mcaMessage" class="muted" aria-live="polite"></p><div id="mardisCampaignAdminList" class="mardis-campaign-admin-list">در حال دریافت کمپین‌ها…</div></div><div class="admin-panel-card"><h3>بنر پیش‌فرض</h3><p class="muted">وقتی کمپین زمان‌بندی‌شده‌ای فعال نباشد، این بنر نمایش داده می‌شود.</p><form id="mardisBannerForm" class="admin-form-grid"><input id="mbTitle" maxlength="120" placeholder="عنوان بنر"><input id="mbSubtitle" maxlength="300" placeholder="زیرعنوان بنر"><input id="mbButton" maxlength="50" placeholder="متن دکمه"><input id="mbUrl" maxlength="500" placeholder="آدرس دکمه؛ مانند #productsSection"><input id="mbImage" maxlength="1000" placeholder="آدرس تصویر (اختیاری)"><label><input id="mbActive" type="checkbox" checked> نمایش بنر پیش‌فرض فعال باشد</label><button type="submit">ذخیره بنر پیش‌فرض</button></form><p id="mbMessage" class="muted" aria-live="polite"></p></div>';
       cards.forEach(card=>{
         const title=(card.querySelector('h2')?.textContent||'').trim();
         let target='settings';
@@ -1867,7 +1883,7 @@ nav[aria-label="منوی اصلی"] a:hover{filter:brightness(1.12);transform:tr
       if(art&&b.image_url){art.style.backgroundImage=`linear-gradient(135deg,rgba(12,27,48,.35),rgba(12,27,48,.15)),url("${String(b.image_url).replace(/["\\]/g,'')}")`;art.style.backgroundSize='cover';art.style.backgroundPosition='center';}
       hero.classList.toggle('mardis-banner-inactive',b.active===false);
     }
-    $('mardisBannerForm')?.addEventListener('submit',async e=>{
+    document.addEventListener('submit',async e=>{if(e.target?.id!=='mardisBannerForm')return;
       e.preventDefault();const url=$('mbUrl').value.trim()||'#productsSection',image=$('mbImage').value.trim();
       if(image&&!/^https:\/\/\//i.test(image)){setMessage($('mbMessage'),'آدرس تصویر باید با https:// شروع شود.','error');return;}
       if(/^https?:/i.test(url)&&!/^https:\/\/\//i.test(url)){setMessage($('mbMessage'),'آدرس دکمه باید امن و با https:// باشد.','error');return;}
@@ -1881,6 +1897,134 @@ nav[aria-label="منوی اصلی"] a:hover{filter:brightness(1.12);transform:tr
       if(!error&&data?.value)applyMardisBanner(data.value);
     }
     setTimeout(()=>loadPublicMardisBanner().catch(()=>{}),0);
+
+    const MARDIS_CAMPAIGNS_KEY='homepage_campaigns';
+    let mardisCampaigns=[];
+    let editingMardisCampaignId=null;
+    let mardisCampaignTimer=null;
+    let mardisCampaignIndex=0;
+    function campaignDateValue(value){
+      if(!value)return '';
+      const d=new Date(value);if(Number.isNaN(d.getTime()))return '';
+      const local=new Date(d.getTime()-d.getTimezoneOffset()*60000);
+      return local.toISOString().slice(0,16);
+    }
+    function campaignIsInWindow(c,now=Date.now()){
+      if(!c||c.active===false)return false;
+      const start=c.starts_at?new Date(c.starts_at).getTime():-Infinity;
+      const end=c.ends_at?new Date(c.ends_at).getTime():Infinity;
+      return (!Number.isFinite(start)||now>=start)&&(!Number.isFinite(end)||now<=end);
+    }
+    function renderMardisCampaign(c){
+      const hero=$('mardisHomeHero');if(!hero||!c)return;
+      hero.classList.remove('mardis-banner-inactive');
+      const title=hero.querySelector('.hero-copy h2'),sub=hero.querySelector('.hero-copy p'),eyebrow=hero.querySelector('.hero-copy .eyebrow'),button=hero.querySelector('.hero-btn'),art=hero.querySelector('.hero-art');
+      if(title)title.textContent=c.title||'مردیس‌شاپ';
+      if(sub)sub.textContent=c.subtitle||'';
+      if(eyebrow)eyebrow.textContent=c.eyebrow||'پیشنهاد ویژه مردیس';
+      if(button){button.textContent=c.button_label||'مشاهده محصولات';button.href=c.button_url||'#productsSection';}
+      if(c.image_url){
+        hero.style.backgroundImage=`linear-gradient(115deg,rgba(60,41,66,.78),rgba(7,92,103,.72)),url("${String(c.image_url).replace(/["\\]/g,'')}")`;
+        hero.style.backgroundSize='cover';hero.style.backgroundPosition='center';
+      }else{hero.style.removeProperty('background-image');}
+      if(art){art.style.backgroundImage='';}
+    }
+    async function readMardisCampaigns(){
+      const {data,error}=await db.from('site_settings').select('value').eq('key',MARDIS_CAMPAIGNS_KEY).maybeSingle();
+      if(error)throw error;
+      return Array.isArray(data?.value)?data.value:[];
+    }
+    function activeMardisCampaigns(){
+      const now=Date.now();
+      return mardisCampaigns.filter(c=>campaignIsInWindow(c,now)).sort((a,b)=>(Number(b.priority)||0)-(Number(a.priority)||0));
+    }
+    function renderMardisCampaignDots(items,index){
+      const hero=$('mardisHomeHero');if(!hero)return;
+      let dots=hero.querySelector('.mardis-campaign-dots');
+      if(!dots){dots=document.createElement('div');dots.className='mardis-campaign-dots';dots.setAttribute('aria-label','انتخاب بنر');hero.appendChild(dots);}
+      dots.innerHTML=items.length>1?items.map((c,i)=>`<button type="button" class="${i===index?'active':''}" aria-label="نمایش بنر ${i+1}" data-campaign-slide="${i}"></button>`).join(''):'';
+    }
+    function showMardisCampaign(index=0){
+      const items=activeMardisCampaigns();
+      if(!items.length){renderMardisCampaignDots([],0);return false;}
+      mardisCampaignIndex=((index%items.length)+items.length)%items.length;
+      renderMardisCampaign(items[mardisCampaignIndex]);
+      renderMardisCampaignDots(items,mardisCampaignIndex);
+      return true;
+    }
+    async function refreshMardisCampaigns(){
+      try{mardisCampaigns=await readMardisCampaigns();}catch(error){console.warn('Campaign settings unavailable:',error.message);return;}
+      if(!showMardisCampaign(0))await loadPublicMardisBanner();
+      if(mardisCampaignTimer)clearInterval(mardisCampaignTimer);
+      mardisCampaignTimer=setInterval(()=>{
+        const items=activeMardisCampaigns();
+        if(!items.length){loadPublicMardisBanner().catch(()=>{});return;}
+        if(items.length>1)showMardisCampaign(mardisCampaignIndex+1);
+      },5000);
+    }
+    function renderMardisCampaignAdmin(){
+      const box=$('mardisCampaignAdminList');if(!box)return;
+      if(!mardisCampaigns.length){box.innerHTML='<p class="muted">هنوز کمپینی ثبت نشده است.</p>';return;}
+      box.innerHTML=mardisCampaigns.map(c=>`<div class="mardis-campaign-admin-item"><img src="${safe(c.image_url||'')}" alt=""><div class="meta"><strong>${safe(c.title)}</strong><small>اولویت ${safe(c.priority??0)} · ${c.active===false?'غیرفعال':'فعال'} · ${safe(c.starts_at?new Date(c.starts_at).toLocaleString('fa-IR'):'بدون شروع')} تا ${safe(c.ends_at?new Date(c.ends_at).toLocaleString('fa-IR'):'بدون پایان')}</small></div><button type="button" data-campaign-edit="${safe(c.id)}" class="secondary">ویرایش</button><button type="button" data-campaign-delete="${safe(c.id)}" class="danger">حذف</button></div>`).join('');
+    }
+    async function loadMardisCampaignsAdmin(){
+      try{mardisCampaigns=await readMardisCampaigns();renderMardisCampaignAdmin();}catch(error){if($('mardisCampaignAdminList'))$('mardisCampaignAdminList').textContent='خطا در دریافت کمپین‌ها: '+error.message;}
+    }
+    function resetMardisCampaignForm(){
+      editingMardisCampaignId=null;$('mardisCampaignForm')?.reset();
+      if($('mcaPriority'))$('mcaPriority').value='10';
+      if($('mcaActive'))$('mcaActive').checked=true;
+      if($('mcaSave'))$('mcaSave').textContent='ذخیره کمپین';
+    }
+    function editMardisCampaign(id){
+      const c=mardisCampaigns.find(x=>x.id===id);if(!c)return;
+      editingMardisCampaignId=id;
+      $('mcaTitle').value=c.title||'';$('mcaSubtitle').value=c.subtitle||'';$('mcaButton').value=c.button_label||'';
+      $('mcaUrl').value=c.button_url||'#productsSection';$('mcaImage').value=c.image_url||'';
+      $('mcaStart').value=campaignDateValue(c.starts_at);$('mcaEnd').value=campaignDateValue(c.ends_at);
+      $('mcaPriority').value=Number(c.priority)||0;$('mcaActive').checked=c.active!==false;
+      $('mcaSave').textContent='ذخیره تغییرات';$('mcaTitle').focus();
+    }
+    document.addEventListener('submit',async e=>{
+      if(e.target?.id!=='mardisCampaignForm')return;
+      e.preventDefault();
+      const image=$('mcaImage').value.trim(),url=$('mcaUrl').value.trim()||'#productsSection';
+      if(image&&!validStoryImage(image)){setMessage($('mcaMessage'),'آدرس تصویر باید معتبر و با HTTPS باشد.','error');return;}
+      if(/^https?:/i.test(url)&&!validStoryImage(url)){setMessage($('mcaMessage'),'لینک دکمه باید HTTPS باشد.','error');return;}
+      const start=$('mcaStart').value?new Date($('mcaStart').value).toISOString():null;
+      const end=$('mcaEnd').value?new Date($('mcaEnd').value).toISOString():null;
+      if(start&&end&&new Date(end)<=new Date(start)){setMessage($('mcaMessage'),'زمان پایان باید بعد از زمان شروع باشد.','error');return;}
+      const item={id:editingMardisCampaignId||crypto.randomUUID(),title:$('mcaTitle').value.trim(),subtitle:$('mcaSubtitle').value.trim(),button_label:$('mcaButton').value.trim(),button_url:url,image_url:image,starts_at:start,ends_at:end,priority:Number($('mcaPriority').value)||0,active:$('mcaActive').checked};
+      const items=[...mardisCampaigns.filter(c=>c.id!==item.id),item];
+      const button=e.target.querySelector('button[type="submit"]');if(button)button.disabled=true;
+      try{
+        const {error}=await db.from('site_settings').upsert({key:MARDIS_CAMPAIGNS_KEY,value:items,updated_at:new Date().toISOString()},{onConflict:'key'});
+        if(error)throw error;
+        mardisCampaigns=items;renderMardisCampaignAdmin();resetMardisCampaignForm();await refreshMardisCampaigns();
+        setMessage($('mcaMessage'),'کمپین ذخیره شد. زمان‌بندی به‌صورت خودکار اعمال می‌شود.','success');
+      }catch(error){setMessage($('mcaMessage'),'ذخیره کمپین ناموفق بود: '+error.message,'error');}
+      finally{if(button)button.disabled=false;}
+    });
+    document.addEventListener('click',async e=>{
+      const dot=e.target.closest('[data-campaign-slide]');
+      if(dot){showMardisCampaign(Number(dot.dataset.campaignSlide));return;}
+      const edit=e.target.closest('[data-campaign-edit]');
+      if(edit){editMardisCampaign(edit.dataset.campaignEdit);return;}
+      const del=e.target.closest('[data-campaign-delete]');
+      if(del){
+        const id=del.dataset.campaignDelete;
+        const items=mardisCampaigns.filter(c=>c.id!==id);
+        try{
+          const {error}=await db.from('site_settings').upsert({key:MARDIS_CAMPAIGNS_KEY,value:items,updated_at:new Date().toISOString()},{onConflict:'key'});
+          if(error)throw error;
+          mardisCampaigns=items;renderMardisCampaignAdmin();await refreshMardisCampaigns();
+          setMessage($('mcaMessage'),'کمپین حذف شد.','success');
+        }catch(error){setMessage($('mcaMessage'),'حذف کمپین ناموفق بود: '+error.message,'error');}
+      }
+    });
+    document.addEventListener('click',e=>{if(e.target?.id==='mcaCancel')resetMardisCampaignForm();});
+    setTimeout(()=>refreshMardisCampaigns().catch(()=>{}),0);
+
 
 
     const MARDIS_STORIES_KEY='homepage_stories';
@@ -1958,7 +2102,7 @@ nav[aria-label="منوی اصلی"] a:hover{filter:brightness(1.12);transform:tr
       if (error || allowed !== true) { setMessage($('loginMsg'), 'این حساب دسترسی مدیر ندارد.', 'error'); await db.auth.signOut(); return; }
       $('adminPanel').classList.remove('hidden'); $('adminToggle').classList.add('hidden');
       buildAdminWorkspace();
-      await Promise.all([loadProducts(), loadManageProducts(), loadOrders(), loadSocialLinks(), loadPaymentSettings(), loadMardisCoupons(), loadMardisBannerSettings(), loadMardisStoriesAdmin()]);
+      await Promise.all([loadProducts(), loadManageProducts(), loadOrders(), loadSocialLinks(), loadPaymentSettings(), loadMardisCoupons(), loadMardisBannerSettings(), loadMardisStoriesAdmin(), loadMardisCampaignsAdmin()]);
       await loadMardisAnalyticsItems();
       updateAdminMetrics(); startOrdersRealtime();
     }
