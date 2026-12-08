@@ -2102,10 +2102,21 @@ nav[aria-label="منوی اصلی"] a:hover{filter:brightness(1.12);transform:tr
       if(sub)sub.textContent=c.subtitle||'';
       if(eyebrow)eyebrow.textContent=c.eyebrow||'پیشنهاد ویژه مردیس';
       if(button){button.textContent=c.button_label||'مشاهده محصولات';button.href=c.button_url||'#productsSection';}
-      if(c.image_url&&!isNorouz){
-        hero.style.backgroundImage=`linear-gradient(115deg,rgba(60,41,66,.78),rgba(7,92,103,.72)),url("${String(c.image_url).replace(/["\\]/g,'')}")`;
-        hero.style.backgroundSize='cover';hero.style.backgroundPosition='center';
-      }else{hero.style.removeProperty('background-image');hero.style.removeProperty('background-size');hero.style.removeProperty('background-position');}
+      if(c.image_url){
+        const campaignImage=String(c.image_url).replace(/["\\]/g,'');
+        const overlay=isNorouz
+          ? 'linear-gradient(90deg,rgba(16,39,35,.48) 0%,rgba(16,48,42,.30) 48%,rgba(16,48,42,.10) 100%)'
+          : 'linear-gradient(115deg,rgba(60,41,66,.62),rgba(7,92,103,.48))';
+        /* تصویر انتخاب‌شده در پنل، برای کمپین نوروزی هم باید استفاده شود؛
+           inline important بر قانون پس‌زمینه ثابت CSS اولویت می‌گیرد. */
+        hero.style.setProperty('background-image',`${overlay},url("${campaignImage}")`,'important');
+        hero.style.setProperty('background-size','cover','important');
+        hero.style.setProperty('background-position',isNorouz?'center 48%':'center','important');
+      }else{
+        hero.style.removeProperty('background-image');
+        hero.style.removeProperty('background-size');
+        hero.style.removeProperty('background-position');
+      }
       if(art){art.style.backgroundImage='';}
     }
     async function readMardisCampaigns(){
