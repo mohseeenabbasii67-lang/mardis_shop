@@ -2757,17 +2757,20 @@ nav[aria-label="منوی اصلی"] a:hover{filter:brightness(1.12);transform:tr
     };
     $('orderTrackingForm')?.addEventListener('submit', async event => {
       event.preventDefault();
-      const orderId = $('trackingOrderId').value.trim();
-      const phone = $('trackingPhone').value.trim();
+      const toAsciiDigits = value => String(value ?? '')
+        .replace(/[۰-۹]/g, digit => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(digit)))
+        .replace(/[٠-٩]/g, digit => String('٠١٢٣٤٥٦٧٨٩'.indexOf(digit)));
+      const orderId = toAsciiDigits($('trackingOrderId').value).trim();
+      const phone = toAsciiDigits($('trackingPhone').value).replace(/\D/g, '');
       const button = $('trackOrderButton');
       const resultBox = $('trackingLookupResult');
       resultBox.classList.add('hidden');
       resultBox.innerHTML = '';
-      if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(orderId)) {
-        setMessage($('trackingLookupMessage'), 'شماره سفارش معتبر نیست. شناسه کامل درج‌شده در رسید را وارد کنید.', 'error');
+      if (!/^[1-9]\d{0,18}$/.test(orderId)) {
+        setMessage($('trackingLookupMessage'), 'شماره سفارش معتبر نیست. شماره عددی درج‌شده در رسید را وارد کنید.', 'error');
         return;
       }
-      if (phone.replace(/\D/g, '').length < 8) {
+      if (phone.length < 8 || phone.length > 15) {
         setMessage($('trackingLookupMessage'), 'شماره موبایل را بررسی کنید.', 'error');
         return;
       }
