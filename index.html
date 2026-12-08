@@ -1586,6 +1586,7 @@ nav[aria-label="منوی اصلی"] a:hover{filter:brightness(1.12);transform:tr
       $('bankPaymentBox').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     });
     let activePaymentOrderId = null;
+    let activePaymentOrderCode = null;
     let activePaymentPhone = '';
     let paymentSettings = { bank_name: '', card_number: '', card_holder: '', instructions: '' };
     const PAYMENT_SETTING_KEY = 'payment_details';
@@ -1707,7 +1708,9 @@ nav[aria-label="منوی اصلی"] a:hover{filter:brightness(1.12);transform:tr
           throw new Error(result.error || 'ثبت سفارش انجام نشد. لطفاً دوباره تلاش کنید.');
         }
         const orderId = result.order_id ?? result.order?.order_id ?? result.id ?? '';
+        const orderCode = result.order_code ?? result.order?.order_code ?? orderId;
         activePaymentOrderId = orderId;
+        activePaymentOrderCode = orderCode;
         activePaymentPhone = phone;
         await loadPaymentSettings();
         cart = [];
@@ -1715,7 +1718,7 @@ nav[aria-label="منوی اصلی"] a:hover{filter:brightness(1.12);transform:tr
         $('checkoutForm').reset();
         closeCart();
         setMessage($('checkoutMessage'), 'سفارش با موفقیت ثبت شد. رسید سفارش نمایش داده شده است.', 'success');
-        showOrderConfirmation(orderId, orderedLines);
+        showOrderConfirmation(orderCode, orderedLines);
         await Promise.all([loadProducts(), loadSocialLinks(), loadPaymentSettings()]);
       } catch (error) {
         setMessage($('checkoutMessage'), error.message || 'خطا در ارتباط با سرور ثبت سفارش.', 'error');
@@ -2556,6 +2559,7 @@ nav[aria-label="منوی اصلی"] a:hover{filter:brightness(1.12);transform:tr
         const itemRows = items || [];
         target.innerHTML = `
         <div class="notice">
+          <b>شماره سفارش:</b> ${safe(order?.order_code || order?.id)}<br>
           <b>نام مشتری:</b> ${safe(order?.customer_name)}<br>
           <b>شماره تماس:</b> ${safe(order?.phone)}<br>
           <b>نشانی:</b> ${safe(order?.address)}<br>
@@ -2706,7 +2710,7 @@ nav[aria-label="منوی اصلی"] a:hover{filter:brightness(1.12);transform:tr
 
     async function loadOrders() {
       const { data, error } = await db.from('orders')
-        .select('id,customer_name,phone,address,total_amount,status,created_at,tracking_number,shipped_at,payment_status,payment_reference,payment_submitted_at,is_reviewed,reviewed_at')
+        .select('id,order_code,customer_name,phone,address,total_amount,status,created_at,tracking_number,shipped_at,payment_status,payment_reference,payment_submitted_at,is_reviewed,reviewed_at')
         .order('created_at', { ascending: false });
       if (error) { $('orders').textContent = 'خطا در دریافت سفارش‌ها: ' + error.message; return; }
       const rows = data || [];
@@ -2728,7 +2732,7 @@ nav[aria-label="منوی اصلی"] a:hover{filter:brightness(1.12);transform:tr
       $('orders').innerHTML = `<div class="order-filter-bar" style="display:flex;flex-wrap:wrap;gap:6px;margin:12px 0">${filterButton('all','همه سفارش‌ها',activeRows.length)}${filterButton('new','بررسی‌نشده‌ها',newCount)}${filterButton('confirmed','سفارش‌های تأییدشده',confirmedCount)}${filterButton('shipped','سفارش‌های ارسالی',shippedCount)}${filterButton('cancelled','لغوشده‌ها',cancelledCount)}</div>` + (visibleRows.length
         ? `<div style="overflow-x:auto"><table><thead><tr><th>شماره</th><th>مشتری</th><th>مبلغ</th><th>وضعیت</th><th>تاریخ</th><th>جزئیات و عملیات</th></tr></thead><tbody>${visibleRows.map(o => `
           <tr class="${o.status === 'cancelled' ? 'order-row-cancelled' : (!o.is_reviewed ? 'order-row-new' : 'order-row-reviewed')}">
-            <td>${safe(o.id)}${!o.is_reviewed && o.status !== 'cancelled' ? '<br><span class="order-new-badge">جدید · بررسی‌نشده</span>' : (o.is_reviewed ? '<br><small style="color:#16805e">بررسی شده ✓</small>' : '')}</td>
+            <td>${safe(o.order_code || o.id)}${!o.is_reviewed && o.status !== 'cancelled' ? '<br><span class="order-new-badge">جدید · بررسی‌نشده</span>' : (o.is_reviewed ? '<br><small style="color:#16805e">بررسی شده ✓</small>' : '')}</td>
             <td>${safe(o.customer_name)}<br><small>${safe(o.phone)}</small></td>
             <td>${money(o.total_amount)}</td>
             <td>
@@ -2800,14 +2804,14 @@ nav[aria-label="منوی اصلی"] a:hover{filter:brightness(1.12);transform:tr
       const toAsciiDigits = value => String(value ?? '')
         .replace(/[۰-۹]/g, digit => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(digit)))
         .replace(/[٠-٩]/g, digit => String('٠١٢٣٤٥٦٧٨٩'.indexOf(digit)));
-      const orderId = toAsciiDigits($('trackingOrderId').value).trim();
+      const orderCode = toAsciiDigits($('trackingOrderId').value).trim().replace(/[\sـ]/g, '');
       const phone = toAsciiDigits($('trackingPhone').value).replace(/\D/g, '');
       const button = $('trackOrderButton');
       const resultBox = $('trackingLookupResult');
       resultBox.classList.add('hidden');
       resultBox.innerHTML = '';
-      if (!/^[1-9]\d{0,18}$/.test(orderId)) {
-        setMessage($('trackingLookupMessage'), 'شماره سفارش معتبر نیست. شماره عددی درج‌شده در رسید را وارد کنید.', 'error');
+      if (!/^[1-9]\d{0,8}-1[34]\d{2}$/.test(orderCode)) {
+        setMessage($('trackingLookupMessage'), 'کد سفارش معتبر نیست. آن را مانند 1-1405 دقیقاً از روی رسید وارد کنید.', 'error');
         return;
       }
       if (phone.length < 8 || phone.length > 15) {
@@ -2819,12 +2823,12 @@ nav[aria-label="منوی اصلی"] a:hover{filter:brightness(1.12);transform:tr
       setMessage($('trackingLookupMessage'), 'در حال دریافت وضعیت سفارش…');
       try {
         const { data, error } = await db.rpc('customer_track_order', {
-          p_order_id: orderId,
+          p_order_code: orderCode,
           p_phone: phone
         });
         if (error) throw error;
         if (!data || data.success !== true) {
-          setMessage($('trackingLookupMessage'), data?.error || 'سفارشی با این اطلاعات پیدا نشد. شماره سفارش و موبایل را بررسی کنید.', 'error');
+          setMessage($('trackingLookupMessage'), data?.error || 'سفارشی با این اطلاعات پیدا نشد. کد سفارش و موبایل را بررسی کنید.', 'error');
           return;
         }
         const statusLabel = TRACKING_ORDER_STATUS_LABELS[data.status] || 'در حال بررسی';
@@ -2832,7 +2836,7 @@ nav[aria-label="منوی اصلی"] a:hover{filter:brightness(1.12);transform:tr
         resultBox.innerHTML = `
           <div class="notice" style="margin-top:16px">
             <h3 style="margin-top:0">نتیجه پیگیری سفارش</h3>
-            <p><b>شماره سفارش:</b> <span dir="ltr">${safe(data.order_id)}</span></p>
+            <p><b>شماره سفارش:</b> <span dir="ltr">${safe(data.order_code || orderCode)}</span></p>
             <p><b>وضعیت سفارش:</b> ${safe(statusLabel)}</p>
             <p><b>مبلغ سفارش:</b> ${money(data.total_amount)}</p>
             <p><b>کد رهگیری مرسوله:</b> ${data.tracking_number ? `<strong dir="ltr">${safe(data.tracking_number)}</strong>` : 'هنوز ثبت نشده است.'}</p>
