@@ -1931,7 +1931,7 @@ nav[aria-label="منوی اصلی"] a:hover{filter:brightness(1.12);transform:tr
       views.coupons.innerHTML='<div class="admin-panel-card"><h3>مدیریت کدهای تخفیف</h3><p class="muted">کدها در دیتابیس ذخیره می‌شوند و اعتبار و سقف استفاده هنگام ثبت سفارش در سرور بررسی می‌شود.</p><form id="mardisCouponForm" class="admin-form-grid"><input id="mcCode" maxlength="40" placeholder="کد؛ مانند YALDA20" required><select id="mcType"><option value="percent">درصدی</option><option value="fixed">مبلغ ثابت (تومان)</option></select><input id="mcValue" type="number" min="0.01" step="0.01" placeholder="مقدار تخفیف" required><input id="mcMin" type="number" min="0" step="0.01" placeholder="حداقل مبلغ سفارش"><input id="mcLimit" type="number" min="1" step="1" placeholder="سقف استفاده (خالی = نامحدود)"><label>شروع اعتبار <input id="mcStart" type="datetime-local"></label><label>پایان اعتبار <input id="mcEnd" type="datetime-local"></label><label><input id="mcActive" type="checkbox" checked> فعال باشد</label><button type="submit">ذخیره کد تخفیف</button><button type="button" class="secondary" id="mcCancel">پاک‌کردن فرم</button></form><p id="mcMessage" class="muted" aria-live="polite"></p><div id="mardisCouponsTable">در حال دریافت کدها…</div></div>';
 
       views.stories.innerHTML='<div class="admin-panel-card"><h3>مدیریت استوری محصولات</h3><p class="muted">عکس را مستقیم از دستگاه انتخاب و بارگذاری کنید؛ فایل در فضای عمومی product-images و پوشه stories ذخیره می‌شود. در صورت تمایل می‌توانید به‌جای آپلود، نشانی HTTPS تصویر را وارد کنید. استوری‌ها پس از ۲۴ یا ۴۸ ساعت خودکار از ویترین حذف می‌شوند.</p><form id="mardisStoryForm" class="admin-form-grid"><input id="msTitle" maxlength="70" placeholder="عنوان کوتاه استوری" required><label style="grid-column:1/-1">انتخاب عکس استوری <input id="msFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif" required></label><img id="msPreview" alt="پیش‌نمایش تصویر استوری" style="display:none;max-width:180px;max-height:220px;object-fit:contain;border:1px solid #e5e7eb;border-radius:12px;padding:5px"><input id="msImage" type="url" maxlength="1000" placeholder="یا نشانی HTTPS تصویر (اختیاری)"><select id="msProduct"><option value="">بدون اتصال به محصول</option></select><select id="msDuration"><option value="24">نمایش ۲۴ ساعته</option><option value="48">نمایش ۴۸ ساعته</option></select><label><input id="msActive" type="checkbox" checked> استوری فعال باشد</label><button type="submit">آپلود و افزودن استوری</button></form><p id="msMessage" class="muted" aria-live="polite"></p><div id="mardisStoriesAdminList" class="mardis-story-admin-list">در حال دریافت استوری‌ها…</div></div>';
-      views.banner.innerHTML='<div class="admin-panel-card"><h3>مدیریت بنرهای مناسبتی و کمپین‌ها</h3><p class="muted">کمپین‌ها در site_settings با کلید homepage_campaigns ذخیره می‌شوند. بنر قدیمی homepage_banner به‌عنوان پیش‌فرض حفظ می‌شود.</p><form id="mardisCampaignForm" class="admin-form-grid"><input id="mcaTitle" maxlength="120" placeholder="عنوان بنر" required><input id="mcaSubtitle" maxlength="300" placeholder="توضیحات کوتاه"><input id="mcaButton" maxlength="50" placeholder="متن دکمه"><input id="mcaUrl" maxlength="500" placeholder="لینک دکمه؛ مانند #productsSection"><input id="mcaImage" maxlength="1000" type="url" placeholder="آدرس تصویر HTTPS"><label>شروع نمایش (شمسی) <input id="mcaStart" type="text" inputmode="numeric" placeholder="۱۴۰۵/۰۹/۱۵ ۱۲:۰۰" autocomplete="off"></label><label>پایان نمایش (شمسی) <input id="mcaEnd" type="text" inputmode="numeric" placeholder="۱۴۰۵/۰۹/۲۰ ۲۳:۵۹" autocomplete="off"></label><small class="muted" style="grid-column:1/-1">قالب تاریخ: سال/ماه/روز ساعت:دقیقه — ساعت اختیاری است.</small><label>اولویت <input id="mcaPriority" type="number" min="0" max="999" value="10"></label><label><input id="mcaActive" type="checkbox" checked> کمپین فعال باشد</label><button id="mcaSave" type="submit">ذخیره کمپین</button><button id="mcaCancel" type="button" class="secondary">پاک‌کردن فرم</button></form><p id="mcaMessage" class="muted" aria-live="polite"></p><div id="mardisCampaignAdminList" class="mardis-campaign-admin-list">در حال دریافت کمپین‌ها…</div></div><div class="admin-panel-card"><h3>بنر پیش‌فرض</h3><p class="muted">وقتی کمپین زمان‌بندی‌شده‌ای فعال نباشد، این بنر نمایش داده می‌شود.</p><form id="mardisBannerForm" class="admin-form-grid"><input id="mbTitle" maxlength="120" placeholder="عنوان بنر"><input id="mbSubtitle" maxlength="300" placeholder="زیرعنوان بنر"><input id="mbButton" maxlength="50" placeholder="متن دکمه"><input id="mbUrl" maxlength="500" placeholder="آدرس دکمه؛ مانند #productsSection"><input id="mbImage" maxlength="1000" placeholder="آدرس تصویر (اختیاری)"><label><input id="mbActive" type="checkbox" checked> نمایش بنر پیش‌فرض فعال باشد</label><button type="submit">ذخیره بنر پیش‌فرض</button></form><p id="mbMessage" class="muted" aria-live="polite"></p></div>';
+      views.banner.innerHTML='<div class="admin-panel-card"><h3>مدیریت بنرهای مناسبتی و کمپین‌ها</h3><p class="muted">کمپین‌ها در site_settings با کلید homepage_campaigns ذخیره می‌شوند. بنر قدیمی homepage_banner به‌عنوان پیش‌فرض حفظ می‌شود.</p><form id="mardisCampaignForm" class="admin-form-grid"><input id="mcaTitle" maxlength="120" placeholder="عنوان بنر" required><input id="mcaSubtitle" maxlength="300" placeholder="توضیحات کوتاه"><input id="mcaButton" maxlength="50" placeholder="متن دکمه"><input id="mcaUrl" maxlength="500" placeholder="لینک دکمه؛ مانند #productsSection"><label style="grid-column:1/-1">انتخاب تصویر کمپین از گالری یا دستگاه <input id="mcaImageFile" type="file" accept="image/*"></label><img id="mcaImagePreview" alt="پیش‌نمایش تصویر کمپین" style="display:none;max-width:220px;max-height:150px;object-fit:contain;border-radius:12px"><input id="mcaImage" maxlength="1000" type="url" placeholder="یا آدرس تصویر HTTPS"><label>شروع نمایش (شمسی) <input id="mcaStart" type="text" inputmode="numeric" placeholder="۱۴۰۵/۰۹/۱۵ ۱۲:۰۰" autocomplete="off"></label><label>پایان نمایش (شمسی) <input id="mcaEnd" type="text" inputmode="numeric" placeholder="۱۴۰۵/۰۹/۲۰ ۲۳:۵۹" autocomplete="off"></label><small class="muted" style="grid-column:1/-1">قالب تاریخ: سال/ماه/روز ساعت:دقیقه — ساعت اختیاری است.</small><label>اولویت <input id="mcaPriority" type="number" min="0" max="999" value="10"></label><label><input id="mcaActive" type="checkbox" checked> کمپین فعال باشد</label><button id="mcaSave" type="submit">ذخیره کمپین</button><button id="mcaCancel" type="button" class="secondary">پاک‌کردن فرم</button></form><p id="mcaMessage" class="muted" aria-live="polite"></p><div id="mardisCampaignAdminList" class="mardis-campaign-admin-list">در حال دریافت کمپین‌ها…</div></div><div class="admin-panel-card"><h3>بنر پیش‌فرض</h3><p class="muted">وقتی کمپین زمان‌بندی‌شده‌ای فعال نباشد، این بنر نمایش داده می‌شود.</p><form id="mardisBannerForm" class="admin-form-grid"><input id="mbTitle" maxlength="120" placeholder="عنوان بنر"><input id="mbSubtitle" maxlength="300" placeholder="زیرعنوان بنر"><input id="mbButton" maxlength="50" placeholder="متن دکمه"><input id="mbUrl" maxlength="500" placeholder="آدرس دکمه؛ مانند #productsSection"><label style="grid-column:1/-1">انتخاب تصویر بنر از گالری یا دستگاه <input id="mbImageFile" type="file" accept="image/*"></label><img id="mbImagePreview" alt="پیش‌نمایش تصویر بنر" style="display:none;max-width:220px;max-height:150px;object-fit:contain;border-radius:12px"><input id="mbImage" maxlength="1000" placeholder="یا آدرس تصویر HTTPS (اختیاری)"><label><input id="mbActive" type="checkbox" checked> نمایش بنر پیش‌فرض فعال باشد</label><button type="submit">ذخیره بنر پیش‌فرض</button></form><p id="mbMessage" class="muted" aria-live="polite"></p></div>';
       cards.forEach(card=>{
         const title=(card.querySelector('h2')?.textContent||'').trim();
         let target='settings';
@@ -1970,6 +1970,16 @@ nav[aria-label="منوی اصلی"] a:hover{filter:brightness(1.12);transform:tr
         preview.src=URL.createObjectURL(file);preview.style.display='block';
         setMessage($('msMessage'),'پیش‌نمایش آماده است. با زدن دکمه، عکس بارگذاری و استوری ثبت می‌شود.','success');
       });
+      const bindAdminImagePicker=(inputId,previewId,messageId)=>$(inputId)?.addEventListener('change',e=>{
+        const file=e.target.files?.[0],preview=$(previewId);if(!preview)return;
+        if(!file){preview.style.display='none';preview.removeAttribute('src');return;}
+        if(!file.type.startsWith('image/')){setMessage($(messageId),'لطفاً یک فایل تصویری انتخاب کنید.','error');e.target.value='';preview.style.display='none';return;}
+        if(file.size>8*1024*1024){setMessage($(messageId),'حجم تصویر باید حداکثر ۸ مگابایت باشد.','error');e.target.value='';preview.style.display='none';return;}
+        preview.src=URL.createObjectURL(file);preview.style.display='block';
+        setMessage($(messageId),'پیش‌نمایش آماده است؛ هنگام ذخیره، تصویر آپلود می‌شود.','success');
+      });
+      bindAdminImagePicker('mcaImageFile','mcaImagePreview','mcaMessage');
+      bindAdminImagePicker('mbImageFile','mbImagePreview','mbMessage');
       adminWorkspaceBuilt=true;
     }
     function startOrdersRealtime() {
@@ -2031,13 +2041,19 @@ nav[aria-label="منوی اصلی"] a:hover{filter:brightness(1.12);transform:tr
       hero.classList.toggle('mardis-banner-inactive',b.active===false);
     }
     document.addEventListener('submit',async e=>{if(e.target?.id!=='mardisBannerForm')return;
-      e.preventDefault();const url=$('mbUrl').value.trim()||'#productsSection',image=$('mbImage').value.trim();
-      if(image&&!/^https:\/\//i.test(image)){setMessage($('mbMessage'),'آدرس تصویر باید با https:// شروع شود.','error');return;}
+      e.preventDefault();const url=$('mbUrl').value.trim()||'#productsSection';let image=$('mbImage').value.trim();const imageFile=$('mbImageFile')?.files?.[0]||null;
+      if(imageFile&&(!imageFile.type.startsWith('image/')||imageFile.size>8*1024*1024)){setMessage($('mbMessage'),'تصویر باید معتبر و حداکثر ۸ مگابایت باشد.','error');return;}
+      if(!imageFile&&image&&!/^https:\/\//i.test(image)){setMessage($('mbMessage'),'آدرس تصویر باید با https:// شروع شود.','error');return;}
       if(/^https?:/i.test(url)&&!/^https:\/\//i.test(url)){setMessage($('mbMessage'),'آدرس دکمه باید امن و با https:// باشد.','error');return;}
-      const value={title:$('mbTitle').value.trim(),subtitle:$('mbSubtitle').value.trim(),button_label:$('mbButton').value.trim(),button_url:url,image_url:image,active:$('mbActive').checked};
-      const {error}=await db.from('site_settings').upsert({key:'homepage_banner',value,updated_at:new Date().toISOString()},{onConflict:'key'});
-      if(error){setMessage($('mbMessage'),'ذخیره بنر ناموفق بود: '+error.message,'error');return;}
-      applyMardisBanner(value);setMessage($('mbMessage'),'تنظیمات بنر ذخیره شد.','success');
+      const saveButton=e.target.querySelector('button[type="submit"]');if(saveButton)saveButton.disabled=true;
+      try{
+        if(imageFile){setMessage($('mbMessage'),'در حال آپلود تصویر بنر…','success');image=await uploadProductImage(imageFile);$('mbImage').value=image;}
+        const value={title:$('mbTitle').value.trim(),subtitle:$('mbSubtitle').value.trim(),button_label:$('mbButton').value.trim(),button_url:url,image_url:image,active:$('mbActive').checked};
+        const {error}=await db.from('site_settings').upsert({key:'homepage_banner',value,updated_at:new Date().toISOString()},{onConflict:'key'});
+        if(error)throw error;
+        applyMardisBanner(value);setMessage($('mbMessage'),'تنظیمات بنر ذخیره شد.','success');
+      }catch(error){setMessage($('mbMessage'),'ذخیره بنر ناموفق بود: '+(error?.message||error),'error');}
+      finally{if(saveButton)saveButton.disabled=false;}
     });
     async function loadPublicMardisBanner(){
       const {data,error}=await db.from('site_settings').select('value').eq('key','homepage_banner').maybeSingle();
@@ -2143,7 +2159,7 @@ nav[aria-label="منوی اصلی"] a:hover{filter:brightness(1.12);transform:tr
       const c=mardisCampaigns.find(x=>x.id===id);if(!c)return;
       editingMardisCampaignId=id;
       $('mcaTitle').value=c.title||'';$('mcaSubtitle').value=c.subtitle||'';$('mcaButton').value=c.button_label||'';
-      $('mcaUrl').value=c.button_url||'#productsSection';$('mcaImage').value=c.image_url||'';
+      $('mcaUrl').value=c.button_url||'#productsSection';$('mcaImage').value=c.image_url||'';if($('mcaImageFile'))$('mcaImageFile').value='';if($('mcaImagePreview')){if(c.image_url){$('mcaImagePreview').src=c.image_url;$('mcaImagePreview').style.display='block';}else{$('mcaImagePreview').style.display='none';$('mcaImagePreview').removeAttribute('src');}}
       $('mcaStart').value=campaignDateValue(c.starts_at);$('mcaEnd').value=campaignDateValue(c.ends_at);
       $('mcaPriority').value=Number(c.priority)||0;$('mcaActive').checked=c.active!==false;
       $('mcaSave').textContent='ذخیره تغییرات';$('mcaTitle').focus();
@@ -2151,17 +2167,19 @@ nav[aria-label="منوی اصلی"] a:hover{filter:brightness(1.12);transform:tr
     document.addEventListener('submit',async e=>{
       if(e.target?.id!=='mardisCampaignForm')return;
       e.preventDefault();
-      const image=$('mcaImage').value.trim(),url=$('mcaUrl').value.trim()||'#productsSection';
-      if(image&&!validStoryImage(image)){setMessage($('mcaMessage'),'آدرس تصویر باید معتبر و با HTTPS باشد.','error');return;}
+      let image=$('mcaImage').value.trim();const imageFile=$('mcaImageFile')?.files?.[0]||null,url=$('mcaUrl').value.trim()||'#productsSection';
+      if(imageFile){if(!imageFile.type.startsWith('image/')||imageFile.size>8*1024*1024){setMessage($('mcaMessage'),'تصویر باید معتبر و حداکثر ۸ مگابایت باشد.','error');return;}}
+      else if(image&&!validStoryImage(image)){setMessage($('mcaMessage'),'آدرس تصویر باید معتبر و با HTTPS باشد.','error');return;}
       if(/^https?:/i.test(url)&&!validStoryImage(url)){setMessage($('mcaMessage'),'لینک دکمه باید HTTPS باشد.','error');return;}
       let start=null,end=null;
       try{start=parseMardisJalaliDate($('mcaStart').value);end=parseMardisJalaliDate($('mcaEnd').value);}
       catch(error){setMessage($('mcaMessage'),error.message,'error');return;}
       if(start&&end&&new Date(end)<=new Date(start)){setMessage($('mcaMessage'),'زمان پایان باید بعد از زمان شروع باشد.','error');return;}
-      const item={id:editingMardisCampaignId||crypto.randomUUID(),title:$('mcaTitle').value.trim(),subtitle:$('mcaSubtitle').value.trim(),button_label:$('mcaButton').value.trim(),button_url:url,image_url:image,starts_at:start,ends_at:end,priority:Number($('mcaPriority').value)||0,active:$('mcaActive').checked};
-      const items=[...mardisCampaigns.filter(c=>c.id!==item.id),item];
       const button=e.target.querySelector('button[type="submit"]');if(button)button.disabled=true;
       try{
+        if(imageFile){setMessage($('mcaMessage'),'در حال آپلود تصویر کمپین…','success');image=await uploadProductImage(imageFile);$('mcaImage').value=image;}
+        const item={id:editingMardisCampaignId||crypto.randomUUID(),title:$('mcaTitle').value.trim(),subtitle:$('mcaSubtitle').value.trim(),button_label:$('mcaButton').value.trim(),button_url:url,image_url:image,starts_at:start,ends_at:end,priority:Number($('mcaPriority').value)||0,active:$('mcaActive').checked};
+        const items=[...mardisCampaigns.filter(c=>c.id!==item.id),item];
         const {error}=await db.from('site_settings').upsert({key:MARDIS_CAMPAIGNS_KEY,value:items,updated_at:new Date().toISOString()},{onConflict:'key'});
         if(error)throw error;
         mardisCampaigns=items;renderMardisCampaignAdmin();resetMardisCampaignForm();await refreshMardisCampaigns();
@@ -2226,20 +2244,31 @@ nav[aria-label="منوی اصلی"] a:hover{filter:brightness(1.12);transform:tr
       if(error){$('mardisStoriesAdminList').textContent='خطا در دریافت استوری‌ها: '+error.message;return;}
       const items=Array.isArray(data?.value)?data.value:[];
       const host=$('mardisStoriesAdminList');
-      host.innerHTML=items.length?items.map((s,i)=>'<div class="mardis-story-admin-item"><img src="'+safe(s.image_url)+'" alt=""><span><b>'+safe(s.title)+'</b><br><small>'+((s.active!==false)?'فعال':'غیرفعال')+' · '+(s.expires_at&&Date.parse(s.expires_at)>Date.now()?'دارای اعتبار':'منقضی')+'</small></span><button type="button" class="secondary" data-story-delete="'+i+'">حذف</button></div>').join(''):'<p class="muted">هنوز استوری‌ای ثبت نشده است.</p>';
+      host.innerHTML=items.length?items.map((s,i)=>'<div class="mardis-story-admin-item"><img src="'+safe(s.image_url)+'" alt=""><span><b>'+safe(s.title)+'</b><br><small>'+((s.active!==false)?'فعال':'غیرفعال')+' · '+(s.expires_at&&Date.parse(s.expires_at)>Date.now()?'دارای اعتبار':'منقضی')+'</small></span><button type="button" class="secondary" data-story-republish="'+i+'">انتشار مجدد</button><button type="button" class="danger" data-story-delete="'+i+'">حذف</button></div>').join(''):'<p class="muted">هنوز استوری‌ای ثبت نشده است.</p>';
       host.querySelectorAll('[data-story-delete]').forEach(b=>b.addEventListener('click',()=>deleteMardisStory(Number(b.dataset.storyDelete))));
+      host.querySelectorAll('[data-story-republish]').forEach(b=>b.addEventListener('click',()=>republishMardisStory(Number(b.dataset.storyRepublish))));
     }
     async function saveMardisStories(items){
       const {error}=await db.from('site_settings').upsert({key:MARDIS_STORIES_KEY,value:items,updated_at:new Date().toISOString()},{onConflict:'key'});
       if(error)throw error;
     }
     async function deleteMardisStory(index){
+      if(!confirm('این استوری برای همیشه از فهرست استوری‌ها حذف شود؟'))return;
       const {data,error}=await db.from('site_settings').select('value').eq('key',MARDIS_STORIES_KEY).maybeSingle();
       if(error){setMessage($('msMessage'),'دریافت استوری‌ها ناموفق بود: '+error.message,'error');return;}
       const items=Array.isArray(data?.value)?data.value:[];
       items.splice(index,1);
       try{await saveMardisStories(items);await loadMardisStoriesAdmin();await loadMardisStories();setMessage($('msMessage'),'استوری حذف شد.','success');}
       catch(e){setMessage($('msMessage'),'حذف ناموفق بود: '+e.message,'error');}
+    }
+    async function republishMardisStory(index){
+      const {data,error}=await db.from('site_settings').select('value').eq('key',MARDIS_STORIES_KEY).maybeSingle();
+      if(error){setMessage($('msMessage'),'دریافت استوری‌ها ناموفق بود: '+error.message,'error');return;}
+      const items=Array.isArray(data?.value)?data.value:[],story=items[index];if(!story)return;
+      const duration=24;
+      items[index]={...story,active:true,created_at:new Date().toISOString(),expires_at:new Date(Date.now()+duration*3600000).toISOString()};
+      try{await saveMardisStories(items);await loadMardisStoriesAdmin();await loadMardisStories();setMessage($('msMessage'),'استوری دوباره منتشر شد و تا ۲۴ ساعت در ویترین نمایش داده می‌شود.','success');}
+      catch(e){setMessage($('msMessage'),'انتشار مجدد ناموفق بود: '+e.message,'error');}
     }
     async function handleMardisStorySubmit(e){
       e.preventDefault();
