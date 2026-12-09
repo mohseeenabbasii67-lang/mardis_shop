@@ -2814,8 +2814,8 @@ nav[aria-label="منوی اصلی"] a:hover{filter:brightness(1.12);transform:tr
         setMessage($('trackingLookupMessage'), 'کد سفارش معتبر نیست. آن را بدون خط فاصله، مانند 140512، دقیقاً از روی رسید وارد کنید.', 'error');
         return;
       }
-      if (phone.length < 8 || phone.length > 15) {
-        setMessage($('trackingLookupMessage'), 'شماره موبایل را بررسی کنید.', 'error');
+      if (phone.length < 7 || phone.length > 15) {
+        setMessage($('trackingLookupMessage'), 'شماره‌ای را وارد کنید که هنگام ثبت همین سفارش ثبت کرده‌اید؛ حداقل ۷ رقم لازم است.', 'error');
         return;
       }
       button.disabled = true;
@@ -2846,7 +2846,7 @@ nav[aria-label="منوی اصلی"] a:hover{filter:brightness(1.12);transform:tr
         resultBox.classList.remove('hidden');
         setMessage($('trackingLookupMessage'), 'اطلاعات سفارش با موفقیت دریافت شد.', 'success');
       } catch (error) {
-        setMessage($('trackingLookupMessage'), 'در دریافت اطلاعات خطایی رخ داد. اگر فایل SQL پیگیری را اجرا نکرده‌اید، ابتدا آن را در Supabase اجرا کنید. ' + (error?.message || ''), 'error');
+        setMessage($('trackingLookupMessage'), 'ارتباط با سرویس پیگیری ناموفق بود: ' + (error?.message || 'خطای نامشخص'), 'error');
       } finally {
         button.disabled = false;
         button.textContent = 'پیگیری سفارش';
