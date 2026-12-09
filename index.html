@@ -2594,7 +2594,14 @@ nav[aria-label="منوی اصلی"] a:hover{filter:brightness(1.12);transform:tr
         <div class="notice" style="margin-top:16px">
           <h3 style="margin:0 0 8px">اطلاعات ارسال</h3>
           <div class="row">
-            <label style="flex:2">کد رهگیری مرسوله<input type="text" maxlength="100" id="tracking-${safe(orderId)}" value="${safe(order?.tracking_number || '')}" placeholder="کد رهگیری پستی"></label>
+            <label style="flex:1">شرکت حمل‌ونقل
+              <select id="shipping-provider-${safe(orderId)}">
+                <option value="" ${!order?.shipping_provider ? 'selected' : ''}>انتخاب شرکت ارسال</option>
+                <option value="post" ${order?.shipping_provider === 'post' ? 'selected' : ''}>پست جمهوری اسلامی ایران</option>
+                <option value="tipax" ${order?.shipping_provider === 'tipax' ? 'selected' : ''}>تیپاکس</option>
+              </select>
+            </label>
+            <label style="flex:2">کد رهگیری مرسوله<input type="text" maxlength="100" id="tracking-${safe(orderId)}" value="${safe(order?.tracking_number || '')}" placeholder="کد رهگیری مرسوله"></label>
             <label style="flex:1">تاریخ ارسال (شمسی)<input type="text" inputmode="numeric" autocomplete="off" maxlength="10" id="shipped-${safe(orderId)}" value="${order?.shipped_at ? safe(isoToTehranJalali(order.shipped_at).split(' - ')[0]) : ''}" placeholder="۱۴۰۵/۰۹/۰۴"></label>
           </div>
           <button type="button" data-save-shipping="${safe(orderId)}">ذخیره اطلاعات ارسال</button>
@@ -2650,6 +2657,7 @@ nav[aria-label="منوی اصلی"] a:hover{filter:brightness(1.12);transform:tr
 
     async function saveOrderShipping(orderId, button) {
       const tracking = $('tracking-' + orderId)?.value.trim() || '';
+      const provider = $('shipping-provider-' + orderId)?.value || '';
       const jalaliDate = $('shipped-' + orderId)?.value || '';
       let shippedAt = null;
       try {
@@ -2664,10 +2672,11 @@ nav[aria-label="منوی اصلی"] a:hover{filter:brightness(1.12);transform:tr
         const oldText = button.textContent;
         button.disabled = true; button.textContent = 'در حال ذخیره…';
         try {
-          const { data, error } = await db.rpc('admin_update_order_shipping', {
+          const { data, error } = await db.rpc('admin_update_order_shipping_v2', {
             p_order_id: Number(orderId),
             p_tracking_number: tracking || null,
-            p_shipped_at: shippedAt
+            p_shipped_at: shippedAt,
+            p_shipping_provider: provider || null
           });
           if (error || data?.success !== true) {
             setMessage($('adminMsg'), 'ذخیره اطلاعات ارسال انجام نشد: ' + (error?.message || data?.error || 'پاسخ نامعتبر از سرور'), 'error'); return;
@@ -2710,7 +2719,7 @@ nav[aria-label="منوی اصلی"] a:hover{filter:brightness(1.12);transform:tr
 
     async function loadOrders() {
       const { data, error } = await db.from('orders')
-        .select('id,order_code,customer_name,phone,address,total_amount,status,created_at,tracking_number,shipped_at,payment_status,payment_reference,payment_submitted_at,is_reviewed,reviewed_at')
+        .select('id,order_code,customer_name,phone,address,total_amount,status,created_at,tracking_number,shipped_at,shipping_provider,payment_status,payment_reference,payment_submitted_at,is_reviewed,reviewed_at')
         .order('created_at', { ascending: false });
       if (error) { $('orders').textContent = 'خطا در دریافت سفارش‌ها: ' + error.message; return; }
       const rows = data || [];
@@ -2839,9 +2848,14 @@ nav[aria-label="منوی اصلی"] a:hover{filter:brightness(1.12);transform:tr
             <p><b>شماره سفارش:</b> <span dir="ltr">${safe(data.order_code || orderCode)}</span></p>
             <p><b>وضعیت سفارش:</b> ${safe(statusLabel)}</p>
             <p><b>مبلغ سفارش:</b> ${money(data.total_amount)}</p>
+            <p><b>شرکت حمل‌ونقل:</b> ${
+              data.shipping_provider === 'post' ? 'پست جمهوری اسلامی ایران' :
+              data.shipping_provider === 'tipax' ? 'تیپاکس' : 'هنوز ثبت نشده است.'
+            }</p>
             <p><b>کد رهگیری مرسوله:</b> ${data.tracking_number ? `<strong dir="ltr">${safe(data.tracking_number)}</strong>` : 'هنوز ثبت نشده است.'}</p>
             ${shippedDate ? `<p><b>تاریخ ارسال:</b> ${safe(shippedDate)}</p>` : ''}
-            ${data.status === 'shipped' && data.tracking_number ? '<p class="muted">کد رهگیری را می‌توانید در سامانه شرکت حمل‌ونقل مربوط وارد کنید.</p>' : ''}
+            ${data.status === 'shipped' && data.tracking_number && data.shipping_provider === 'post' ? '<p><a href="https://tracking.post.ir/" target="_blank" rel="noopener noreferrer">پیگیری مرسوله در سامانه پست</a></p>' : ''}
+            ${data.status === 'shipped' && data.tracking_number && data.shipping_provider === 'tipax' ? '<p><a href="https://tipaxco.com/tracking/" target="_blank" rel="noopener noreferrer">پیگیری مرسوله در سامانه تیپاکس</a></p>' : ''}
           </div>`;
         resultBox.classList.remove('hidden');
         setMessage($('trackingLookupMessage'), 'اطلاعات سفارش با موفقیت دریافت شد.', 'success');
