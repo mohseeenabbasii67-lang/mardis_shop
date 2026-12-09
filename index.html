@@ -2804,69 +2804,6 @@ nav[aria-label="منوی اصلی"] a:hover{filter:brightness(1.12);transform:tr
       };
     }
 
-    const TRACKING_ORDER_STATUS_LABELS = {
-      pending: 'در انتظار بررسی', confirmed: 'تأیید شده', processing: 'در حال آماده‌سازی',
-      shipped: 'ارسال شده', delivered: 'تحویل داده شده', cancelled: 'لغو شده'
-    };
-    $('orderTrackingForm')?.addEventListener('submit', async event => {
-      event.preventDefault();
-      const toAsciiDigits = value => String(value ?? '')
-        .replace(/[۰-۹]/g, digit => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(digit)))
-        .replace(/[٠-٩]/g, digit => String('٠١٢٣٤٥٦٧٨٩'.indexOf(digit)));
-      const orderCode = toAsciiDigits($('trackingOrderId').value).trim().replace(/[\sـ]/g, '');
-      const phone = toAsciiDigits($('trackingPhone').value).replace(/\D/g, '');
-      const button = $('trackOrderButton');
-      const resultBox = $('trackingLookupResult');
-      resultBox.classList.add('hidden');
-      resultBox.innerHTML = '';
-      if (!/^1[34]\d{4,11}$/.test(orderCode)) {
-        setMessage($('trackingLookupMessage'), 'کد سفارش معتبر نیست. آن را بدون خط فاصله، مانند 140512، دقیقاً از روی رسید وارد کنید.', 'error');
-        return;
-      }
-      if (phone.length < 7 || phone.length > 15) {
-        setMessage($('trackingLookupMessage'), 'شماره‌ای را وارد کنید که هنگام ثبت همین سفارش ثبت کرده‌اید؛ حداقل ۷ رقم لازم است.', 'error');
-        return;
-      }
-      button.disabled = true;
-      button.textContent = 'در حال جستجو…';
-      setMessage($('trackingLookupMessage'), 'در حال دریافت وضعیت سفارش…');
-      try {
-        const { data, error } = await db.rpc('customer_track_order', {
-          p_order_code: orderCode,
-          p_phone: phone
-        });
-        if (error) throw error;
-        if (!data || data.success !== true) {
-          setMessage($('trackingLookupMessage'), data?.error || 'سفارشی با این اطلاعات پیدا نشد. کد سفارش و موبایل را بررسی کنید.', 'error');
-          return;
-        }
-        const statusLabel = TRACKING_ORDER_STATUS_LABELS[data.status] || 'در حال بررسی';
-        const shippedDate = data.shipped_at ? new Date(data.shipped_at).toLocaleDateString('fa-IR') : '';
-        resultBox.innerHTML = `
-          <div class="notice" style="margin-top:16px">
-            <h3 style="margin-top:0">نتیجه پیگیری سفارش</h3>
-            <p><b>شماره سفارش:</b> <span dir="ltr">${safe(data.order_code || orderCode)}</span></p>
-            <p><b>وضعیت سفارش:</b> ${safe(statusLabel)}</p>
-            <p><b>مبلغ سفارش:</b> ${money(data.total_amount)}</p>
-            <p><b>شرکت حمل‌ونقل:</b> ${
-              data.shipping_provider === 'post' ? 'پست جمهوری اسلامی ایران' :
-              data.shipping_provider === 'tipax' ? 'تیپاکس' : 'هنوز ثبت نشده است.'
-            }</p>
-            <p><b>کد رهگیری مرسوله:</b> ${data.tracking_number ? `<strong dir="ltr">${safe(data.tracking_number)}</strong>` : 'هنوز ثبت نشده است.'}</p>
-            ${shippedDate ? `<p><b>تاریخ ارسال:</b> ${safe(shippedDate)}</p>` : ''}
-            ${data.status === 'shipped' && data.tracking_number && data.shipping_provider === 'post' ? '<p><a href="https://tracking.post.ir/" target="_blank" rel="noopener noreferrer">پیگیری مرسوله در سامانه پست</a></p>' : ''}
-            ${data.status === 'shipped' && data.tracking_number && data.shipping_provider === 'tipax' ? '<p><a href="https://tipaxco.com/tracking/" target="_blank" rel="noopener noreferrer">پیگیری مرسوله در سامانه تیپاکس</a></p>' : ''}
-          </div>`;
-        resultBox.classList.remove('hidden');
-        setMessage($('trackingLookupMessage'), 'اطلاعات سفارش با موفقیت دریافت شد.', 'success');
-      } catch (error) {
-        setMessage($('trackingLookupMessage'), 'ارتباط با سرویس پیگیری ناموفق بود: ' + (error?.message || 'خطای نامشخص'), 'error');
-      } finally {
-        button.disabled = false;
-        button.textContent = 'پیگیری سفارش';
-      }
-    });
-
     renderCart();
     db.auth.onAuthStateChange(event => { if (event === 'PASSWORD_RECOVERY') showRecoveryForm(); });
 
