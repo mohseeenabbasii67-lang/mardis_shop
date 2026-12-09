@@ -1553,6 +1553,16 @@ nav[aria-label="منوی اصلی"] a:hover{filter:brightness(1.12);transform:tr
         saveCart();
       }
     });
+    // نمایش یکسان کد سفارش به صورت سال-شماره (مثلاً 1405-11)
+    function formatOrderCodeForDisplay(value) {
+      const code = String(value ?? '').trim();
+      const yearFirst = code.match(/^(1[34]\\d{2})-([1-9]\\d{0,8})$/);
+      if (yearFirst) return `${yearFirst[1]}-${yearFirst[2]}`;
+      const sequenceFirst = code.match(/^([1-9]\\d{0,8})-(1[34]\\d{2})$/);
+      if (sequenceFirst) return `${sequenceFirst[2]}-${sequenceFirst[1]}`;
+      return code;
+    }
+
     function showOrderConfirmation(orderId, orderedLines) {
       const lines = orderedLines.map(line => {
         const product = cartProduct(line.product_id);
@@ -1561,7 +1571,7 @@ nav[aria-label="منوی اصلی"] a:hover{filter:brightness(1.12);transform:tr
         return { name, quantity: line.quantity, unitPrice, subtotal: unitPrice * line.quantity };
       });
       const total = lines.reduce((sum, line) => sum + line.subtotal, 0);
-      $('confirmationOrderId').textContent = String(orderId || 'ثبت‌شده');
+      $('confirmationOrderId').textContent = formatOrderCodeForDisplay(orderId || 'ثبت‌شده');
       $('confirmationItems').innerHTML = lines.map(line =>
         `<div class="confirmation-item"><span>${safe(line.name)} × ${line.quantity.toLocaleString('fa-IR')}</span><b>${money(line.subtotal)}</b></div>`
       ).join('') + `<div class="confirmation-total"><span>جمع تقریبی اقلام</span><span>${money(total)}</span></div>`;
@@ -2559,7 +2569,7 @@ nav[aria-label="منوی اصلی"] a:hover{filter:brightness(1.12);transform:tr
         const itemRows = items || [];
         target.innerHTML = `
         <div class="notice">
-          <b>شماره سفارش:</b> ${safe(order?.order_code || order?.id)}<br>
+          <b>شماره سفارش:</b> ${safe(formatOrderCodeForDisplay(order?.order_code || order?.id))}<br>
           <b>نام مشتری:</b> ${safe(order?.customer_name)}<br>
           <b>شماره تماس:</b> ${safe(order?.phone)}<br>
           <b>نشانی:</b> ${safe(order?.address)}<br>
@@ -2732,7 +2742,7 @@ nav[aria-label="منوی اصلی"] a:hover{filter:brightness(1.12);transform:tr
       $('orders').innerHTML = `<div class="order-filter-bar" style="display:flex;flex-wrap:wrap;gap:6px;margin:12px 0">${filterButton('all','همه سفارش‌ها',activeRows.length)}${filterButton('new','بررسی‌نشده‌ها',newCount)}${filterButton('confirmed','سفارش‌های تأییدشده',confirmedCount)}${filterButton('shipped','سفارش‌های ارسالی',shippedCount)}${filterButton('cancelled','لغوشده‌ها',cancelledCount)}</div>` + (visibleRows.length
         ? `<div style="overflow-x:auto"><table><thead><tr><th>شماره</th><th>مشتری</th><th>مبلغ</th><th>وضعیت</th><th>تاریخ</th><th>جزئیات و عملیات</th></tr></thead><tbody>${visibleRows.map(o => `
           <tr class="${o.status === 'cancelled' ? 'order-row-cancelled' : (!o.is_reviewed ? 'order-row-new' : 'order-row-reviewed')}">
-            <td>${safe(o.order_code || o.id)}${!o.is_reviewed && o.status !== 'cancelled' ? '<br><span class="order-new-badge">جدید · بررسی‌نشده</span>' : (o.is_reviewed ? '<br><small style="color:#16805e">بررسی شده ✓</small>' : '')}</td>
+            <td>${safe(formatOrderCodeForDisplay(o.order_code || o.id))}${!o.is_reviewed && o.status !== 'cancelled' ? '<br><span class="order-new-badge">جدید · بررسی‌نشده</span>' : (o.is_reviewed ? '<br><small style="color:#16805e">بررسی شده ✓</small>' : '')}</td>
             <td>${safe(o.customer_name)}<br><small>${safe(o.phone)}</small></td>
             <td>${money(o.total_amount)}</td>
             <td>
@@ -2836,7 +2846,7 @@ nav[aria-label="منوی اصلی"] a:hover{filter:brightness(1.12);transform:tr
         resultBox.innerHTML = `
           <div class="notice" style="margin-top:16px">
             <h3 style="margin-top:0">نتیجه پیگیری سفارش</h3>
-            <p><b>شماره سفارش:</b> <span dir="ltr">${safe(data.order_code || orderCode)}</span></p>
+            <p><b>شماره سفارش:</b> <span dir="ltr">${safe(formatOrderCodeForDisplay(data.order_code || orderCode))}</span></p>
             <p><b>وضعیت سفارش:</b> ${safe(statusLabel)}</p>
             <p><b>مبلغ سفارش:</b> ${money(data.total_amount)}</p>
             <p><b>کد رهگیری مرسوله:</b> ${data.tracking_number ? `<strong dir="ltr">${safe(data.tracking_number)}</strong>` : 'هنوز ثبت نشده است.'}</p>
