@@ -1752,6 +1752,9 @@ body.login-modal-open{overflow:hidden}
         }, 40);
       }
     }
+    // توابع داخل script type=module به‌صورت خودکار global نیستند؛
+    // این اتصال برای onclick دکمه ورود لازم است.
+    window.toggleLoginModal = toggleLoginModal;
 
     $('loginModalClose').onclick = () => {
       if (!$('mfaPanel').classList.contains('hidden')) {
