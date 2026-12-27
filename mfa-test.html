@@ -962,7 +962,32 @@ nav[aria-label="منوی اصلی"] a:hover{filter:brightness(1.12);transform:tr
     .mfa-secret-wrap{display:grid;gap:8px;margin:12px 0;padding:10px;background:#f5f0f5;border-radius:10px;overflow-wrap:anywhere}
     .mfa-secret-wrap code{font-size:1rem;font-weight:700;user-select:all}
     .mfa-warning{color:#9a3c35}
-  </style>
+  
+/* پنجره شناور ورود مدیر مردیس‌شاپ */
+#loginPanel{
+  position:fixed!important; z-index:2400!important;
+  top:clamp(76px,10vh,118px)!important; left:50%!important;
+  transform:translateX(-50%)!important;
+  width:min(560px,calc(100vw - 28px))!important;
+  max-height:calc(100dvh - 100px)!important; overflow-y:auto!important;
+  margin:0!important; box-sizing:border-box; background:#fff!important;
+  border:1px solid #eadfe6!important; border-top:5px solid #cfa45d!important;
+  border-radius:20px!important; padding:24px!important;
+  box-shadow:0 0 0 100vmax rgba(20,18,28,.54),0 22px 65px rgba(20,18,28,.28)!important;
+  overscroll-behavior:contain;
+}
+#loginPanel.hidden{display:none!important}
+#loginPanel .login-modal-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 18px}
+#loginPanel .login-modal-heading h2{margin:0;color:#633b58;font-size:21px}
+#loginPanel .login-modal-close{flex:0 0 38px;width:38px;height:38px;padding:0;margin:0;border-radius:50%;background:#f6edf1;color:#633b58;font-size:25px;line-height:1}
+#loginPanel #loginForm input,#loginPanel #mfaForm input{box-sizing:border-box;width:100%}
+body.login-modal-open{overflow:hidden}
+@media(max-width:520px){
+ #loginPanel{top:max(66px,7vh)!important;width:calc(100vw - 22px)!important;max-height:calc(100dvh - 82px)!important;padding:17px!important;border-radius:17px!important}
+ #loginPanel .login-modal-heading h2{font-size:18px}
+}
+
+</style>
 
 </head>
 <body>
@@ -975,7 +1000,7 @@ nav[aria-label="منوی اصلی"] a:hover{filter:brightness(1.12);transform:tr
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.1 10.1a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 1.9-1.4L22 8H6"/><circle cx="10" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/></svg>
         <span>سبد خرید</span><b id="cartBadge" class="cart-badge">۰</b>
       </button>
-      <button id="adminToggle" type="button" aria-controls="loginPanel" aria-expanded="false" onclick="const panel=document.getElementById('loginPanel');const opened=panel.classList.toggle('hidden')===false;this.classList.toggle('is-open',opened);this.setAttribute('aria-expanded',String(opened));">ورود مدیر</button>
+      <button id="adminToggle" type="button" aria-controls="loginPanel" aria-expanded="false" onclick="toggleLoginModal()">ورود مدیر</button>
     </div>
   </header>
   <nav aria-label="منوی اصلی"><a href="#">خانه</a><a href="#productsSection">محصولات</a><a href="tracking.html">پیگیری سفارش</a><a href="#features">مزایای خرید</a><a href="#aboutSection">درباره مردیس</a><a href="#contactSection">تماس با ما</a><a href="#purchaseRules">قوانین خرید</a><a href="#shippingReturns">ارسال و مرجوعی</a>
@@ -1132,8 +1157,8 @@ nav[aria-label="منوی اصلی"] a:hover{filter:brightness(1.12);transform:tr
       <p class="muted">شرایط دقیق بررسی مرجوعی، امکان تعویض و هزینه‌های احتمالی با توجه به نوع کالا و مقررات مربوط، پیش از اقدام با پشتیبانی هماهنگ می‌شود. این توضیحات حقوق قانونی مصرف‌کننده را محدود نمی‌کند.</p>
     </div></details>
 
-    <section id="loginPanel" class="card hidden">
-      <h2>ورود مدیر فروشگاه</h2>
+    <section id="loginPanel" class="card hidden" role="dialog" aria-modal="true" aria-labelledby="loginPanelTitle">
+      <div class="login-modal-heading"><h2 id="loginPanelTitle">ورود مدیر فروشگاه</h2><button type="button" id="loginModalClose" class="login-modal-close" aria-label="بستن پنجره ورود">×</button></div>
       <form id="loginForm"><input id="email" type="email" placeholder="ایمیل مدیر" autocomplete="username" required><input id="password" type="password" placeholder="رمز عبور" autocomplete="current-password" required><button id="loginButton">ورود به پنل</button></form>
       <button type="button" id="forgotButton" class="linkbtn">رمز عبورم را فراموش کرده‌ام</button><p id="loginMsg" class="muted" aria-live="polite"></p>
       <section id="mfaPanel" class="mfa-panel hidden" aria-live="polite">
@@ -1147,6 +1172,7 @@ nav[aria-label="منوی اصلی"] a:hover{filter:brightness(1.12);transform:tr
         </div>
         <label id="mfaFactorLabel" for="mfaFactorSelect" class="hidden">انتخاب برنامه احراز هویت</label>
         <select id="mfaFactorSelect" class="hidden" aria-label="انتخاب عامل احراز هویت"></select>
+        <button id="mfaEnrollButton" type="button" class="secondary hidden">شروع راه‌اندازی ورود دومرحله‌ای</button>
         <form id="mfaForm">
           <label for="mfaCode">کد شش‌رقمی برنامه احراز هویت</label>
           <input id="mfaCode" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" minlength="6" maxlength="6" placeholder="000000" required>
@@ -1493,7 +1519,7 @@ nav[aria-label="منوی اصلی"] a:hover{filter:brightness(1.12);transform:tr
       $('mfaCode').value = '';
     }
 
-    function displayMfaPanel({ title, description, qrCode = '', secret = '', message = '', showRestart = false, factors = [] }) {
+    function displayMfaPanel({ title, description, qrCode = '', secret = '', message = '', showRestart = false, showEnroll = false, factors = [] }) {
       $('adminPanel').classList.add('hidden');
       $('loginPanel').classList.remove('hidden');
       $('adminToggle').classList.add('hidden');
@@ -1509,6 +1535,7 @@ nav[aria-label="منوی اصلی"] a:hover{filter:brightness(1.12);transform:tr
       $('mfaSecretWrap').classList.toggle('hidden', !secret);
       $('mfaSecret').textContent = secret;
       $('mfaRestartButton').classList.toggle('hidden', !showRestart);
+      $('mfaEnrollButton').classList.toggle('hidden', !showEnroll);
       const select = $('mfaFactorSelect');
       const label = $('mfaFactorLabel');
       select.replaceChildren();
@@ -1529,9 +1556,9 @@ nav[aria-label="منوی اصلی"] a:hover{filter:brightness(1.12);transform:tr
       } else {
         select.onchange = null;
       }
-      $('mfaForm').classList.remove('hidden');
+      $('mfaForm').classList.toggle('hidden', showEnroll);
       $('mfaCode').value = '';
-      $('mfaCode').focus();
+      if (!showEnroll) $('mfaCode').focus();
     }
 
     async function beginTotpEnrollment({ backup = false } = {}) {
@@ -1594,13 +1621,26 @@ nav[aria-label="منوی اصلی"] a:hover{filter:brightness(1.12);transform:tr
         return false;
       }
 
+      displayMfaPanel({
+        title: 'راه‌اندازی ورود دومرحله‌ای مدیر',
+        description: 'برای شروع، دکمه زیر را بزنید. پس از آن QR و کلید محرمانه فقط برای ثبت عامل شما نمایش داده می‌شود.',
+        message: 'تا زمانی که دکمه شروع را نزنید، هیچ عامل MFA جدیدی در حساب ساخته نمی‌شود.',
+        showEnroll: true
+      });
+      return false;
+    }
+
+    $('mfaEnrollButton').onclick = async () => {
+      const button = $('mfaEnrollButton');
+      button.disabled = true;
       try {
         await beginTotpEnrollment();
       } catch (error) {
-        setMessage($('loginMsg'), 'آماده‌سازی ورود دومرحله‌ای انجام نشد: ' + (error?.message || error), 'error');
+        setMessage($('mfaMsg'), 'آماده‌سازی ورود دومرحله‌ای انجام نشد: ' + (error?.message || error), 'error');
+      } finally {
+        button.disabled = false;
       }
-      return false;
-    }
+    };
 
     $('mfaRestartButton').onclick = async () => {
       if (!mfaPending || mfaPending.mode !== 'restart' || !Array.isArray(mfaPending.factorIds)) return;
@@ -1688,6 +1728,44 @@ nav[aria-label="منوی اصلی"] a:hover{filter:brightness(1.12);transform:tr
       $('mfaCancelButton').textContent = 'لغو و خروج از حساب';
       setMessage($('loginMsg'), 'از حساب خارج شدید. برای ورود دوباره اطلاعات مدیر را وارد کنید.');
     };
+
+
+    const loginPanelObserver = new MutationObserver(() => {
+      const visible = !$('loginPanel').classList.contains('hidden');
+      document.body.classList.toggle('login-modal-open', visible);
+      $('adminToggle').setAttribute('aria-expanded', String(visible));
+    });
+    loginPanelObserver.observe($('loginPanel'), { attributes: true, attributeFilter: ['class'] });
+
+    function toggleLoginModal(forceOpen) {
+      const panel = $('loginPanel');
+      const toggle = $('adminToggle');
+      const shouldOpen = typeof forceOpen === 'boolean' ? forceOpen : panel.classList.contains('hidden');
+      panel.classList.toggle('hidden', !shouldOpen);
+      toggle.classList.toggle('is-open', shouldOpen);
+      toggle.setAttribute('aria-expanded', String(shouldOpen));
+      document.body.classList.toggle('login-modal-open', shouldOpen);
+      if (shouldOpen) {
+        window.setTimeout(() => {
+          const loginVisible = !$('loginForm').classList.contains('hidden');
+          (loginVisible ? $('email') : $('mfaCode'))?.focus();
+        }, 40);
+      }
+    }
+
+    $('loginModalClose').onclick = () => {
+      if (!$('mfaPanel').classList.contains('hidden')) {
+        $('mfaCancelButton').click();
+      } else {
+        toggleLoginModal(false);
+      }
+    };
+
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !$('loginPanel').classList.contains('hidden')) {
+        $('loginModalClose').click();
+      }
+    });
 
     $('loginForm').onsubmit = async event => {
       event.preventDefault();
