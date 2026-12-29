@@ -1595,7 +1595,11 @@ body.login-modal-open{overflow:hidden}
         setMessage($('loginMsg'), 'دریافت وضعیت عامل احراز هویت انجام نشد: ' + factorsError.message, 'error');
         return false;
       }
-      const totpFactors = Array.isArray(factors?.totp) ? factors.totp : [];
+      if (!Array.isArray(factors?.all)) {
+        setMessage($('loginMsg'), 'فهرست کامل عامل‌های MFA دریافت نشد؛ برای جلوگیری از ساخت عامل تکراری، راه‌اندازی متوقف شد.', 'error');
+        return false;
+      }
+      const totpFactors = factors.all.filter(factor => factor.factor_type === 'totp');
       const verifiedFactors = totpFactors.filter(factor => factor.status === 'verified');
       const unverifiedFactors = totpFactors.filter(factor => factor.status !== 'verified');
 
@@ -1800,7 +1804,8 @@ body.login-modal-open{overflow:hidden}
         if (assurance?.currentLevel !== 'aal2') throw new Error('برای افزودن عامل پشتیبان ابتدا دوباره MFA را تأیید کنید.');
         const { data: factors, error: factorsError } = await db.auth.mfa.listFactors();
         if (factorsError) throw factorsError;
-        const count = Array.isArray(factors?.totp) ? factors.totp.length : 0;
+        if (!Array.isArray(factors?.all)) throw new Error('فهرست کامل عامل‌های MFA دریافت نشد.');
+        const count = factors.all.length;
         if (count >= 10) throw new Error('حداکثر تعداد عامل‌های MFA ثبت شده است.');
         await beginTotpEnrollment({ backup: true });
       } catch (error) {
