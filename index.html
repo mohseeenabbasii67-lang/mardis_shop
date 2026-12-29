@@ -1027,6 +1027,7 @@ nav[aria-label="منوی اصلی"] a:hover{filter:brightness(1.12);transform:tr
       <p id="bankPaymentInstructions" class="muted">در حال دریافت اطلاعات پرداخت…</p>
       <p><b>بانک:</b> <span id="paymentBankName">—</span></p>
       <p><b>شماره کارت:</b> <strong id="paymentCardNumber" dir="ltr">—</strong> <button type="button" id="copyPaymentCard" class="secondary" style="width:auto">کپی شماره کارت</button></p>
+      <p><b>شماره شبا:</b> <strong id="paymentIban" dir="ltr">—</strong> <button type="button" id="copyPaymentIban" class="secondary" style="width:auto">کپی شبا</button></p>
       <p><b>به نام:</b> <span id="paymentCardHolder">—</span></p>
       <form id="paymentReferenceForm">
         <label>کد پیگیری یا شماره مرجع پرداخت
@@ -1153,6 +1154,7 @@ nav[aria-label="منوی اصلی"] a:hover{filter:brightness(1.12);transform:tr
           <div class="grid">
             <label>نام بانک<input id="paymentSettingsBank" maxlength="80" placeholder="مثلاً بانک ملت"></label>
             <label>شماره کارت ۱۶ رقمی<input id="paymentSettingsCard" inputmode="numeric" maxlength="19" placeholder="6037-xxxx-xxxx-xxxx"></label>
+            <label>شماره شبا<input id="paymentSettingsIban" dir="ltr" maxlength="29" placeholder="IR000000000000000000000000"></label>
             <label>نام صاحب کارت<input id="paymentSettingsHolder" maxlength="120" placeholder="نام و نام خانوادگی"></label>
           </div>
           <label>راهنمای پرداخت<textarea id="paymentSettingsInstructions" maxlength="1000" placeholder="پس از واریز، کد پیگیری را در فرم ثبت سفارش وارد کنید."></textarea></label>
@@ -1649,7 +1651,7 @@ nav[aria-label="منوی اصلی"] a:hover{filter:brightness(1.12);transform:tr
     let activePaymentOrderId = null;
     let activePaymentOrderCode = null;
     let activePaymentPhone = '';
-    let paymentSettings = { bank_name: '', card_number: '', card_holder: '', instructions: '' };
+    let paymentSettings = { bank_name: '', card_number: '', iban: '', card_holder: '', instructions: '' };
     const PAYMENT_SETTING_KEY = 'payment_details';
     function normalizeCardNumber(value) {
       const digits = String(value || '')
@@ -1660,6 +1662,7 @@ nav[aria-label="منوی اصلی"] a:hover{filter:brightness(1.12);transform:tr
     function renderPaymentDetails() {
       $('paymentBankName').textContent = paymentSettings.bank_name || '—';
       $('paymentCardNumber').textContent = paymentSettings.card_number || '—';
+      $('paymentIban').textContent = paymentSettings.iban || '—';
       $('paymentCardHolder').textContent = paymentSettings.card_holder || '—';
       $('bankPaymentInstructions').textContent = paymentSettings.instructions || 'پس از واریز، کد پیگیری را در همین فرم وارد کنید.';
       $('bankPaymentBox').classList.toggle('hidden', !normalizeCardNumber(paymentSettings.card_number) || !paymentSettings.card_holder);
@@ -1671,10 +1674,17 @@ nav[aria-label="منوی اصلی"] a:hover{filter:brightness(1.12);transform:tr
       if ($('paymentSettingsBank')) {
         $('paymentSettingsBank').value = paymentSettings.bank_name || '';
         $('paymentSettingsCard').value = paymentSettings.card_number || '';
+        $('paymentSettingsIban').value = paymentSettings.iban || '';
         $('paymentSettingsHolder').value = paymentSettings.card_holder || '';
         $('paymentSettingsInstructions').value = paymentSettings.instructions || '';
       }
     }
+    $('copyPaymentIban')?.addEventListener('click', async () => {
+      const iban = String(paymentSettings.iban || '').replace(/\\s+/g, '').toUpperCase();
+      if (!iban) return;
+      try { await navigator.clipboard.writeText(iban); setMessage($('paymentReferenceMessage'), 'شماره شبا کپی شد.', 'success'); }
+      catch { setMessage($('paymentReferenceMessage'), 'امکان کپی خودکار نیست؛ شماره شبا را دستی انتخاب کنید.', 'error'); }
+    });
     $('copyPaymentCard')?.addEventListener('click', async () => {
       const card = normalizeCardNumber(paymentSettings.card_number);
       if (!card) return;
@@ -1688,6 +1698,7 @@ nav[aria-label="منوی اصلی"] a:hover{filter:brightness(1.12);transform:tr
       const settings = {
         bank_name: $('paymentSettingsBank').value.trim(),
         card_number: card,
+        iban: $('paymentSettingsIban').value.trim().replace(/\\s+/g, '').toUpperCase(),
         card_holder: $('paymentSettingsHolder').value.trim(),
         instructions: $('paymentSettingsInstructions').value.trim()
       };
