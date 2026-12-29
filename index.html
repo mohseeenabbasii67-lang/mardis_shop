@@ -1680,7 +1680,7 @@ nav[aria-label="منوی اصلی"] a:hover{filter:brightness(1.12);transform:tr
       }
     }
     $('copyPaymentIban')?.addEventListener('click', async () => {
-      const iban = String(paymentSettings.iban || '').replace(/\\s+/g, '').toUpperCase();
+      const iban = String(paymentSettings.iban || '').replace(/\s+/g, '').toUpperCase();
       if (!iban) return;
       try { await navigator.clipboard.writeText(iban); setMessage($('paymentReferenceMessage'), 'شماره شبا کپی شد.', 'success'); }
       catch { setMessage($('paymentReferenceMessage'), 'امکان کپی خودکار نیست؛ شماره شبا را دستی انتخاب کنید.', 'error'); }
@@ -1695,10 +1695,12 @@ nav[aria-label="منوی اصلی"] a:hover{filter:brightness(1.12);transform:tr
       event.preventDefault();
       const card = normalizeCardNumber($('paymentSettingsCard').value);
       if (card && card.length !== 16) { setMessage($('paymentSettingsMessage'), 'شماره کارت باید دقیقاً ۱۶ رقم باشد.', 'error'); return; }
+      const iban = $('paymentSettingsIban').value.trim().replace(/\s+/g, '').toUpperCase();
+      if (iban && !/^IR[0-9]{24}$/.test(iban)) { setMessage($('paymentSettingsMessage'), 'شماره شبا باید با IR شروع شود و پس از آن ۲۴ رقم داشته باشد.', 'error'); return; }
       const settings = {
         bank_name: $('paymentSettingsBank').value.trim(),
         card_number: card,
-        iban: $('paymentSettingsIban').value.trim().replace(/\\s+/g, '').toUpperCase(),
+        iban: $('paymentSettingsIban').value.trim().replace(/\s+/g, '').toUpperCase(),
         card_holder: $('paymentSettingsHolder').value.trim(),
         instructions: $('paymentSettingsInstructions').value.trim()
       };
