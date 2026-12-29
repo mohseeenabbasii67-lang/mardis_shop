@@ -1036,7 +1036,14 @@ nav[aria-label="منوی اصلی"] a:hover{filter:brightness(1.12);transform:tr
         <button id="submitPaymentReference" type="submit">ارسال اطلاعات پرداخت</button>
         <p id="paymentReferenceMessage" class="muted" aria-live="polite"></p>
       </form>
-      <small class="muted">لطفاً فقط پس از انجام واقعی واریز، کد پیگیری را ثبت کنید. ثبت کد به معنی تأیید پرداخت نیست.</small>
+      <form id="paymentReceiptForm" style="margin-top:14px">
+        <label>تصویر رسید پرداخت (JPG، PNG یا WEBP؛ حداکثر ۵ مگابایت)
+          <input id="paymentReceiptFile" type="file" accept="image/jpeg,image/png,image/webp" required>
+        </label>
+        <button id="submitPaymentReceipt" type="submit">ارسال امن تصویر رسید</button>
+        <p id="paymentReceiptMessage" class="muted" aria-live="polite"></p>
+      </form>
+      <small class="muted">ثبت کد پیگیری یا بارگذاری رسید به معنی تأیید پرداخت نیست؛ پس از بررسی و تطبیق واریز، مدیر وضعیت را تأیید می‌کند.</small>
     </section>
     <div class="confirmation-actions"><button type="button" id="confirmationClose">بازگشت به فروشگاه</button><button type="button" id="confirmationContact" class="secondary">اطلاعات تماس پشتیبانی</button></div>
   </div>
@@ -1711,6 +1718,42 @@ nav[aria-label="منوی اصلی"] a:hover{filter:brightness(1.12);transform:tr
       if (error) { setMessage($('paymentSettingsMessage'), 'ذخیره اطلاعات پرداخت ناموفق بود: ' + error.message, 'error'); return; }
       paymentSettings = settings; renderPaymentDetails();
       setMessage($('paymentSettingsMessage'), 'اطلاعات پرداخت ذخیره شد.', 'success');
+    });
+    $('paymentReceiptForm')?.addEventListener('submit', async event => {
+      event.preventDefault();
+      const file = $('paymentReceiptFile')?.files?.[0];
+      if (!activePaymentOrderCode || !activePaymentPhone || !file) {
+        setMessage($('paymentReceiptMessage'), 'اطلاعات سفارش یا تصویر رسید پیدا نشد. از صفحه تأیید سفارش دوباره وارد شوید.', 'error');
+        return;
+      }
+      if (!['image/jpeg','image/png','image/webp'].includes(file.type) || file.size < 1 || file.size > 5 * 1024 * 1024) {
+        setMessage($('paymentReceiptMessage'), 'فقط تصویر JPG، PNG یا WEBP با حجم حداکثر ۵ مگابایت پذیرفته می‌شود.', 'error');
+        return;
+      }
+      const button = $('submitPaymentReceipt');
+      button.disabled = true;
+      const formData = new FormData();
+      formData.append('order_code', String(activePaymentOrderCode));
+      formData.append('phone', activePaymentPhone);
+      formData.append('receipt', file, file.name);
+      try {
+        const response = await fetch(SUPABASE_URL + '/functions/v1/submit-payment-receipt', {
+          method: 'POST',
+          headers: { apikey: SUPABASE_ANON_KEY },
+          body: formData
+        });
+        const result = await response.json().catch(() => null);
+        if (!response.ok || result?.success !== true) {
+          setMessage($('paymentReceiptMessage'), result?.error || 'بارگذاری رسید انجام نشد. دوباره تلاش کنید.', 'error');
+          return;
+        }
+        $('paymentReceiptForm').reset();
+        setMessage($('paymentReceiptMessage'), 'رسید با موفقیت ثبت شد و در انتظار بررسی مدیر است.', 'success');
+      } catch (error) {
+        setMessage($('paymentReceiptMessage'), 'ارتباط با سرور برقرار نشد. اتصال اینترنت را بررسی و دوباره تلاش کنید.', 'error');
+      } finally {
+        button.disabled = false;
+      }
     });
     $('paymentReferenceForm')?.addEventListener('submit', async event => {
       event.preventDefault();
@@ -2631,6 +2674,25 @@ nav[aria-label="منوی اصلی"] a:hover{filter:brightness(1.12);transform:tr
 
         const order = (window.__mardisOrders || []).find(o => String(o.id) === String(orderId));
         const itemRows = items || [];
+        let receiptSection = '<div class="notice" style="margin-top:16px"><h3 style="margin:0 0 8px">رسید پرداخت</h3><p class="muted">هنوز تصویری برای این سفارش ثبت نشده است.</p></div>';
+        if (order?.payment_receipt_path) {
+          const { data: signedReceipt, error: signedReceiptError } = await db.storage
+            .from('payment-receipts')
+            .createSignedUrl(order.payment_receipt_path, 300);
+          if (signedReceiptError || !signedReceipt?.signedUrl) {
+            receiptSection = '<div class="notice" style="margin-top:16px"><h3>رسید پرداخت</h3><p class="muted">دریافت لینک امن رسید ممکن نشد. سطح دسترسی مدیر را بررسی کنید.</p></div>';
+          } else {
+            const receiptDate = order.payment_receipt_submitted_at
+              ? new Date(order.payment_receipt_submitted_at).toLocaleString('fa-IR') : '—';
+            receiptSection = `<div class="notice" style="margin-top:16px">
+              <h3 style="margin:0 0 8px">رسید پرداخت</h3>
+              <p><b>زمان ثبت:</b> ${safe(receiptDate)}</p>
+              <p><b>نوع فایل:</b> ${safe(order.payment_receipt_mime_type || '—')} · <b>حجم:</b> ${order.payment_receipt_size_bytes ? (Number(order.payment_receipt_size_bytes) / 1024).toFixed(0) + ' KB' : '—'}</p>
+              <a href="${safe(signedReceipt.signedUrl)}" target="_blank" rel="noopener noreferrer">باز کردن تصویر رسید</a>
+              <img src="${safe(signedReceipt.signedUrl)}" alt="رسید پرداخت سفارش" loading="lazy" style="display:block;max-width:100%;max-height:420px;object-fit:contain;margin-top:12px;border-radius:12px">
+            </div>`;
+          }
+        }
         target.innerHTML = `
         <div class="notice">
           <b>شماره سفارش:</b> ${safe(order?.order_code || order?.id)}<br>
@@ -2665,6 +2727,7 @@ nav[aria-label="منوی اصلی"] a:hover{filter:brightness(1.12);transform:tr
           </label>
           <button type="button" data-save-payment-status="${safe(orderId)}">ذخیره وضعیت پرداخت</button>
         </div>
+        ${receiptSection}
         <div class="notice" style="margin-top:16px">
           <h3 style="margin:0 0 8px">اطلاعات ارسال</h3>
           <div class="row">
@@ -2793,7 +2856,7 @@ nav[aria-label="منوی اصلی"] a:hover{filter:brightness(1.12);transform:tr
 
     async function loadOrders() {
       const { data, error } = await db.from('orders')
-        .select('id,order_code,customer_name,phone,address,total_amount,status,created_at,tracking_number,shipped_at,shipping_provider,payment_status,payment_reference,payment_submitted_at,is_reviewed,reviewed_at')
+        .select('id,order_code,customer_name,phone,address,total_amount,status,created_at,tracking_number,shipped_at,shipping_provider,payment_status,payment_reference,payment_submitted_at,payment_receipt_path,payment_receipt_submitted_at,payment_receipt_mime_type,payment_receipt_size_bytes,payment_receipt_upload_count,is_reviewed,reviewed_at')
         .order('created_at', { ascending: false });
       if (error) { $('orders').textContent = 'خطا در دریافت سفارش‌ها: ' + error.message; return; }
       const rows = data || [];
