@@ -929,6 +929,8 @@ nav[aria-label="منوی اصلی"] a:hover{filter:brightness(1.12);transform:tr
 .product .product-actions button:active{transform:scale(.98)}
 .product .add-cart:disabled{background:#aeb9b7;box-shadow:none}
 @media(max-width:700px){#products{gap:11px}.product-media{height:175px}.product>.info{padding:10px}.product .info>b{font-size:12px}.product .price{font-size:14px}.product .product-actions{gap:5px}.product .product-actions button{font-size:10px;min-height:39px;padding:8px 4px}.product-stock small{font-size:9px}}
+/* قانون نهایی قاب مربعی؛ بعد از تمام استایل‌های کارت قرار می‌گیرد تا ارتفاع ثابت قبلی آن را خنثی نکند */
+@media(max-width:700px){.product-media{height:auto!important;aspect-ratio:1/1;min-height:0}.product-media img{width:100%;height:100%;object-fit:contain;padding:12px}.product-no-image{width:100%;height:100%}}
 @media(min-width:1100px){#products{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.product,.product-media img,.product .product-actions button{transition:none}}
 
