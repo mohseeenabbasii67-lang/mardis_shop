@@ -349,7 +349,7 @@ nav[aria-label="منوی اصلی"] a:hover{filter:brightness(1.12);transform:tr
 .media-brand{position:absolute;bottom:9px;left:11px;font-size:9px;letter-spacing:2px;color:#8d7a82;background:#ffffffbd;border:1px solid #fff;padding:3px 7px;border-radius:20px}
 .product>.badge{position:absolute;z-index:2;top:12px;border-radius:20px;padding:5px 10px;font-size:10px;box-shadow:0 4px 12px #37202b18}
 .product>.unique-ribbon{right:12px;background:#e8f5ef;color:#176b5e}
-.product>.discount-ribbon{left:12px;background:#fff0d4;color:#8b4b2b}
+.product>.discount-ribbon{left:12px;background:linear-gradient(135deg,#f8dfaa,#e8b85c);color:#593b26;border:1px solid #d5a34d;font-weight:900;letter-spacing:-.2px;box-shadow:0 5px 14px #9a6b3030}
 .product>.info{display:flex;flex-direction:column;align-items:stretch;flex:1;padding:15px 16px 17px}
 .product .info>b{font-size:15px;line-height:1.8;color:#493246;min-height:28px}
 .product-category{display:inline-flex;align-self:flex-start;background:#f7edf1;color:#84546a!important;border-radius:20px;padding:3px 9px;font-size:10px!important;margin:5px 0 7px!important}
@@ -893,7 +893,7 @@ nav[aria-label="منوی اصلی"] a:hover{filter:brightness(1.12);transform:tr
 .media-brand{position:absolute;bottom:9px;left:11px;font-size:9px;letter-spacing:2px;color:#8d7a82;background:#ffffffbd;border:1px solid #fff;padding:3px 7px;border-radius:20px}
 .product>.badge{position:absolute;z-index:2;top:12px;border-radius:20px;padding:5px 10px;font-size:10px;box-shadow:0 4px 12px #37202b18}
 .product>.unique-ribbon{right:12px;background:#e8f5ef;color:#176b5e}
-.product>.discount-ribbon{left:12px;background:#fff0d4;color:#8b4b2b}
+.product>.discount-ribbon{left:12px;background:linear-gradient(135deg,#f8dfaa,#e8b85c);color:#593b26;border:1px solid #d5a34d;font-weight:900;letter-spacing:-.2px;box-shadow:0 5px 14px #9a6b3030}
 .product>.info{display:flex;flex-direction:column;align-items:stretch;flex:1;padding:15px 16px 17px}
 .product .info>b{font-size:15px;line-height:1.8;color:#493246;min-height:28px}
 .product-category{display:inline-flex;align-self:flex-start;background:#f7edf1;color:#84546a!important;border-radius:20px;padding:3px 9px;font-size:10px!important;margin:5px 0 7px!important}
@@ -1490,7 +1490,8 @@ nav[aria-label="منوی اصلی"] a:hover{filter:brightness(1.12);transform:tr
         ? `<img src="${safe(product.image_url)}" alt="${safe(product.name)}" loading="lazy">`
         : '<div class="product-no-image">تصویر محصول</div>';
       const uniqueBadge = product.is_unique ? '<span class="badge unique-ribbon">تک‌نسخه‌ای</span>' : '';
-      const discountBadge = discounted ? '<span class="badge discount-ribbon">تخفیف ویژه</span>' : '';
+      const discountPercent = discounted ? Math.max(1, Math.round((Number(product.price) - Number(product.discount_price)) / Number(product.price) * 100)) : 0;
+      const discountBadge = discounted ? `<span class="badge discount-ribbon" aria-label="${discountPercent.toLocaleString('fa-IR')} درصد تخفیف">${discountPercent.toLocaleString('fa-IR')}٪ تخفیف</span>` : '';
       const oldPrice = discounted ? `<span class="old-price">${money(product.price)}</span>` : '';
       return `<article class="product">${uniqueBadge}${discountBadge}<div class="product-media">${image}<span class="media-brand">MARDIS</span></div><div class="info"><b>${safe(product.name)}</b><p class="muted product-category">${safe(product.category || 'محصول مردیس')}</p><p class="product-description">${safe(productDescription(product))}</p><div class="price">${money(shownPrice)} ${oldPrice}</div><div class="product-stock">${Number(product.stock || 0) < 1 ? '<span class="badge stock-out">ناموجود</span>' : Number(product.stock || 0) <= 3 ? '<span class="badge stock-low">موجودی محدود</span>' : '<span class="badge stock-ok">موجود</span>'}<small class="muted">موجودی: ${Number(product.stock || 0).toLocaleString('fa-IR')}</small></div><div class="product-actions"><a class="details-btn" href="/product.html?id=${encodeURIComponent(product.id)}" style="display:grid;place-items:center;text-align:center;text-decoration:none;padding:10px 6px;font-size:12px;border-radius:10px">مشاهده محصول</a><button type="button" class="add-cart" data-add-cart="${safe(product.id)}" ${Number(product.stock || 0) < 1 ? 'disabled' : ''}>${Number(product.stock || 0) < 1 ? 'فعلاً ناموجود' : 'افزودن به سبد'}</button></div></div></article>`;
     }
