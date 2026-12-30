@@ -1353,6 +1353,243 @@ footer a{color:#fff5f8!important}
 }
 </style>
 
+
+<style id="mardis-premium-product-cards-v2">
+/* کارت‌های محصولات مردیس‌شاپ: رزگلد ظریف، تصویر منظم و خوانایی بهتر */
+#products{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:16px!important;
+  align-items:stretch!important;
+}
+#products .product{
+  position:relative!important;
+  display:flex!important;
+  flex-direction:column!important;
+  min-width:0!important;
+  overflow:hidden!important;
+  isolation:isolate!important;
+  border:1px solid #ead8df!important;
+  border-radius:19px!important;
+  background:linear-gradient(160deg,#fff 0%,#fffdfd 72%,#fff8fa 100%)!important;
+  box-shadow:0 7px 22px rgba(104,65,84,.075)!important;
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease!important;
+}
+#products .product::before,
+#products .product::after{
+  content:none!important;
+  display:none!important;
+}
+#products .product:hover{
+  transform:translateY(-4px)!important;
+  border-color:#d6aabd!important;
+  box-shadow:0 14px 30px rgba(104,65,84,.14)!important;
+}
+#products .product-media{
+  position:relative!important;
+  display:grid!important;
+  place-items:center!important;
+  height:218px!important;
+  min-height:218px!important;
+  overflow:hidden!important;
+  padding:12px!important;
+  border:0!important;
+  border-bottom:1px solid #f0e4e9!important;
+  border-radius:0!important;
+  background:linear-gradient(145deg,#fffafd 0%,#fbf3f6 55%,#f8f2ed 100%)!important;
+}
+#products .product-media img{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-height:100%!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  padding:5px!important;
+  background:transparent!important;
+  mix-blend-mode:normal!important;
+  transition:transform .28s ease!important;
+}
+#products .product:hover .product-media img{
+  transform:scale(1.035)!important;
+}
+#products .product-no-image{
+  border-radius:12px!important;
+  background:linear-gradient(145deg,#fff7fa,#f7edf2)!important;
+  color:#987587!important;
+}
+#products .media-brand{
+  bottom:9px!important;
+  left:9px!important;
+  padding:3px 7px!important;
+  border:1px solid #ead9e0!important;
+  border-radius:20px!important;
+  background:rgba(255,255,255,.88)!important;
+  color:#987587!important;
+  font-size:8px!important;
+  letter-spacing:1.5px!important;
+}
+#products .product>.badge{
+  z-index:3!important;
+  top:10px!important;
+  padding:5px 9px!important;
+  border-radius:18px!important;
+  font-size:10px!important;
+  line-height:1.5!important;
+  box-shadow:0 3px 10px rgba(82,49,65,.09)!important;
+}
+#products .product>.unique-ribbon{
+  right:10px!important;
+  background:linear-gradient(135deg,#f8eaf0,#efd5df)!important;
+  color:#70465b!important;
+  border:1px solid #e8cbd7!important;
+}
+#products .product>.discount-ribbon{
+  left:10px!important;
+  background:linear-gradient(135deg,#f4e3c7,#e6c18d)!important;
+  color:#654b35!important;
+  border:1px solid #e6c99f!important;
+}
+#products .product>.info{
+  display:flex!important;
+  flex:1 1 auto!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  min-width:0!important;
+  padding:13px 13px 14px!important;
+  background:transparent!important;
+}
+#products .product .info>b{
+  display:block!important;
+  min-height:46px!important;
+  margin:0!important;
+  color:#563747!important;
+  font-size:13px!important;
+  font-weight:800!important;
+  line-height:1.85!important;
+  overflow-wrap:anywhere!important;
+}
+#products .product .product-category{
+  align-self:flex-start!important;
+  margin:5px 0 7px!important;
+  padding:3px 9px!important;
+  border:1px solid #efdee6!important;
+  border-radius:20px!important;
+  background:#fbf1f5!important;
+  color:#94677d!important;
+  font-size:10px!important;
+}
+#products .product .product-description{
+  min-height:43px!important;
+  margin:2px 0 6px!important;
+  color:#84717b!important;
+  font-size:11px!important;
+  line-height:1.85!important;
+}
+#products .product .price{
+  display:flex!important;
+  align-items:baseline!important;
+  flex-wrap:wrap!important;
+  gap:5px!important;
+  margin:8px 0 9px!important;
+  color:#92516f!important;
+  font-size:15px!important;
+  font-weight:900!important;
+  line-height:1.8!important;
+}
+#products .product .old-price{
+  color:#a99aa1!important;
+  font-size:10px!important;
+  font-weight:500!important;
+  text-decoration:line-through!important;
+}
+#products .product .product-stock{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  flex-wrap:wrap!important;
+  gap:5px!important;
+  margin:2px 0 8px!important;
+}
+#products .product .product-stock .badge{
+  padding:4px 8px!important;
+  border-radius:16px!important;
+  font-size:9px!important;
+}
+#products .product .product-stock small{
+  color:#96858d!important;
+  font-size:9px!important;
+}
+#products .product .product-actions{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+  gap:7px!important;
+  margin-top:auto!important;
+  padding-top:9px!important;
+}
+#products .product .product-actions button,
+#products .product .product-actions a{
+  display:grid!important;
+  place-items:center!important;
+  min-width:0!important;
+  min-height:40px!important;
+  margin:0!important;
+  padding:8px 5px!important;
+  border-radius:11px!important;
+  font-family:inherit!important;
+  font-size:10px!important;
+  font-weight:800!important;
+  line-height:1.6!important;
+  text-align:center!important;
+  text-decoration:none!important;
+  white-space:normal!important;
+  transition:transform .18s ease,filter .18s ease,box-shadow .18s ease!important;
+}
+#products .product .product-actions .details-btn{
+  border:1px solid #ead5df!important;
+  background:linear-gradient(135deg,#fffafd,#f8edf2)!important;
+  color:#80536a!important;
+}
+#products .product .product-actions .add-cart{
+  border:1px solid #965c76!important;
+  background:linear-gradient(135deg,#b77b95,#87536f)!important;
+  color:#fff!important;
+  box-shadow:0 4px 11px rgba(135,83,111,.19)!important;
+}
+#products .product .product-actions button:hover,
+#products .product .product-actions a:hover{
+  filter:brightness(1.045)!important;
+  transform:translateY(-1px)!important;
+}
+#products .product .product-actions .add-cart:disabled{
+  border-color:#d8cbd1!important;
+  background:#e9e1e5!important;
+  color:#8d7f86!important;
+  box-shadow:none!important;
+}
+@media(max-width:900px){
+  #products{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:13px!important}
+  #products .product-media{height:200px!important;min-height:200px!important}
+}
+@media(max-width:600px){
+  #products{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+  #products .product{border-radius:15px!important}
+  #products .product-media{height:165px!important;min-height:165px!important;padding:8px!important}
+  #products .product>.info{padding:10px 9px 11px!important}
+  #products .product .info>b{min-height:43px!important;font-size:11px!important;line-height:1.8!important}
+  #products .product .product-description{min-height:38px!important;font-size:10px!important}
+  #products .product .price{font-size:13px!important;margin:6px 0 7px!important}
+  #products .product .product-actions{gap:5px!important}
+  #products .product .product-actions button,
+  #products .product .product-actions a{min-height:38px!important;padding:6px 3px!important;font-size:9px!important;border-radius:9px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #products .product,#products .product-media img,
+  #products .product .product-actions button,
+  #products .product .product-actions a{transition:none!important}
+}
+</style>
+
 </head>
 <body>
   <div class="topbar"><span>پشتیبانی مردیس‌شاپ: ۰۹۳۳۷۲۲۴۵۰۰ | ۰۹۳۶۹۴۳۶۵۶۲</span><span>ارسال به تمام شهرهای ایران</span><span>فروشگاه آنلاین مردیس</span></div>
