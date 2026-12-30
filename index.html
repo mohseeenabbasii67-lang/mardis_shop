@@ -1590,6 +1590,43 @@ footer a{color:#fff5f8!important}
 }
 </style>
 
+
+<style id="mardis-stable-default-banner-v1">
+/* بنر پیش‌فرض ثابت مردیس؛ کمپین‌های فعال همچنان امکان جایگزینی دارند */
+#mardisHomeHero:not(.mardis-custom-banner){
+  position:relative;overflow:hidden;isolation:isolate;
+  min-height:310px;padding:38px clamp(18px,4vw,54px);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+  border:1px solid #e8c7d0;border-radius:26px;
+  background:radial-gradient(ellipse at 18% 18%,rgba(255,255,255,.96),transparent 42%),
+             radial-gradient(ellipse at 84% 82%,rgba(232,196,207,.42),transparent 48%),
+             linear-gradient(135deg,#fff8f7 0%,#f8e9ed 52%,#fffaf8 100%);
+  box-shadow:0 16px 38px rgba(112,70,91,.12);
+}
+#mardisHomeHero:not(.mardis-custom-banner) .hero-art{opacity:.13;transform:scale(.92)}
+#mardisHomeHero .hero-copy{
+  width:min(100%,620px);max-width:620px;margin:0 auto;padding:15px clamp(15px,3vw,28px);
+  text-align:center;border:1px solid rgba(199,131,155,.34);border-radius:18px;
+  background:rgba(255,250,250,.88);box-shadow:0 7px 22px rgba(75,42,58,.09);
+  backdrop-filter:blur(5px);position:relative;z-index:2;
+}
+#mardisHomeHero .hero-copy .eyebrow{color:#986078;font-size:12px;letter-spacing:.04em}
+#mardisHomeHero .hero-copy h2{
+  margin:5px 0 8px;color:#563447;font-size:clamp(22px,3vw,34px);
+  line-height:1.55;font-weight:800;text-shadow:none;white-space:pre-line;
+}
+#mardisHomeHero .hero-copy p{margin:0 auto 12px;max-width:510px;color:#765466;font-size:clamp(13px,1.5vw,15px);line-height:2}
+#mardisHomeHero .hero-copy .hero-btn{font-size:14px;padding:10px 22px}
+#mardisHomeHero .hero-points{position:relative;z-index:2;gap:9px}
+@media(max-width:700px){
+  #mardisHomeHero:not(.mardis-custom-banner){min-height:245px;padding:22px 12px;border-radius:20px;gap:8px}
+  #mardisHomeHero .hero-copy{width:100%;max-width:100%;padding:11px 12px;border-radius:15px}
+  #mardisHomeHero .hero-copy h2{font-size:clamp(19px,5vw,25px);line-height:1.6}
+  #mardisHomeHero .hero-copy p{font-size:12px;line-height:1.9}
+  #mardisHomeHero .hero-points{font-size:10px;gap:5px}
+}
+</style>
+
 </head>
 <body>
   <div class="topbar"><span>پشتیبانی مردیس‌شاپ: ۰۹۳۳۷۲۲۴۵۰۰ | ۰۹۳۶۹۴۳۶۵۶۲</span><span>ارسال به تمام شهرهای ایران</span><span>فروشگاه آنلاین مردیس</span></div>
