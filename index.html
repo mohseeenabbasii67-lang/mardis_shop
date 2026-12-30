@@ -1168,6 +1168,55 @@ input,select,textarea{border-color:#e8d5df!important;background-color:#fffafd!im
 @media(max-width:700px){body{background:#fcf6f9!important}header{background:#fffafd!important}nav[aria-label="منوی اصلی"]{background:linear-gradient(100deg,#563447,#87536d)!important}.hero{border-radius:22px!important}.product{border-radius:18px!important}.product:before{inset:4px!important;border-radius:13px!important}.product .add-cart{box-shadow:0 4px 10px #824b6820!important}}
 </style>
 
+
+<style id="mardis-wide-rose-banner">
+/* بنر عریض رزگلد؛ تصویر روی تمام قاب قرار می‌گیرد و دیگر در ستون باریک بریده نمی‌شود */
+#mardisHomeHero.mardis-custom-banner{
+  width:calc(100% + 56px);
+  max-width:none;
+  margin-left:-28px;
+  margin-right:-28px;
+  min-height:340px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+  padding:42px clamp(22px,5vw,70px);
+  border:1px solid #e8c7d0;
+  border-radius:26px;
+  background-color:#fff8f7;
+  background-image:linear-gradient(90deg,rgba(255,250,249,.12),rgba(255,250,249,.12)),var(--mardis-banner-image);
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  box-shadow:0 16px 38px rgba(112,70,91,.14);
+}
+#mardisHomeHero.mardis-custom-banner .hero-art{display:none!important}
+#mardisHomeHero.mardis-custom-banner .hero-copy{
+  width:min(100%,760px);
+  max-width:760px;
+  text-align:center;
+  padding:10px 18px;
+  border-radius:20px;
+  background:rgba(255,250,250,.78);
+  backdrop-filter:blur(3px);
+  box-shadow:0 5px 22px rgba(91,53,70,.08);
+}
+#mardisHomeHero.mardis-custom-banner .hero-copy .eyebrow{color:#8b5368;background:#fff3f5;border-color:#e8c7d0}
+#mardisHomeHero.mardis-custom-banner .hero-copy h2{color:#59394a;text-shadow:none}
+#mardisHomeHero.mardis-custom-banner .hero-copy p{color:#674b58;text-shadow:none}
+#mardisHomeHero.mardis-custom-banner .hero-btn{background:linear-gradient(135deg,#efd0d8,#c7839b);color:#573748}
+#mardisHomeHero.mardis-custom-banner .hero-points{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;color:#684858}
+#mardisHomeHero.mardis-custom-banner .hero-points span{background:rgba(255,250,250,.82);border:1px solid #ead3da;border-radius:22px;padding:5px 12px}
+@media(max-width:700px){
+ #mardisHomeHero.mardis-custom-banner{width:calc(100% + 16px);margin-left:-8px;margin-right:-8px;min-height:290px;padding:24px 12px;border-radius:19px;gap:9px;background-position:center}
+ #mardisHomeHero.mardis-custom-banner .hero-copy{padding:9px 10px}
+ #mardisHomeHero.mardis-custom-banner .hero-copy h2{font-size:clamp(23px,6vw,30px)}
+ #mardisHomeHero.mardis-custom-banner .hero-copy p{font-size:13px;line-height:1.7;margin-bottom:12px}
+ #mardisHomeHero.mardis-custom-banner .hero-points{gap:6px;font-size:11px}
+}
+</style>
 </head>
 <body>
   <div class="topbar"><span>پشتیبانی مردیس‌شاپ: ۰۹۳۳۷۲۲۴۵۰۰ | ۰۹۳۶۹۴۳۶۵۶۲</span><span>ارسال به تمام شهرهای ایران</span><span>فروشگاه آنلاین مردیس</span></div>
@@ -2462,7 +2511,7 @@ input,select,textarea{border-color:#e8d5df!important;background-color:#fffafd!im
       const title=hero.querySelector('.hero-copy h2'),sub=hero.querySelector('.hero-copy p'),eyebrow=hero.querySelector('.hero-copy .eyebrow'),button=hero.querySelector('.hero-btn'),art=hero.querySelector('.hero-art');
       if(eyebrow&&b.eyebrow)eyebrow.textContent=b.eyebrow;if(title&&b.title)title.textContent=b.title;if(sub&&b.subtitle)sub.textContent=b.subtitle;
       if(button){button.textContent=b.button_label||'مشاهده محصولات';button.href=b.button_url||'#productsSection';}
-      if(art&&b.image_url){art.style.backgroundImage=`linear-gradient(135deg,rgba(12,27,48,.35),rgba(12,27,48,.15)),url("${String(b.image_url).replace(/["\\]/g,'')}")`;art.style.backgroundSize='cover';art.style.backgroundPosition='center';}
+      if(b.image_url){hero.style.setProperty('--mardis-banner-image',`url("${String(b.image_url).replace(/["\\]/g,'')}")`);hero.classList.add('mardis-custom-banner');if(art){art.style.backgroundImage='none';art.setAttribute('aria-hidden','true');}}else{hero.style.removeProperty('--mardis-banner-image');hero.classList.remove('mardis-custom-banner');}
       hero.classList.toggle('mardis-banner-inactive',b.active===false);
     }
     document.addEventListener('submit',async e=>{if(e.target?.id!=='mardisBannerForm')return;
