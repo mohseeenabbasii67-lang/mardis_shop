@@ -1349,8 +1349,17 @@ input,select,textarea{border-color:#e8d5df!important;background-color:#fffafd!im
 
     <section id="loginPanel" class="card hidden">
       <h2>ورود مدیر فروشگاه</h2>
-      <form id="loginForm"><input id="email" type="email" placeholder="ایمیل مدیر" autocomplete="username" required><input id="password" type="password" placeholder="رمز عبور" autocomplete="current-password" required><button id="loginButton">ورود به پنل</button></form>
+      <form id="loginForm" onsubmit="document.getElementById('loginMsg').textContent='در حال آماده‌سازی ورود…'"><input id="email" type="email" placeholder="ایمیل مدیر" autocomplete="username" required><input id="password" type="password" placeholder="رمز عبور" autocomplete="current-password" required><button id="loginButton" type="submit">ورود به پنل</button></form>
       <button type="button" id="forgotButton" class="linkbtn">رمز عبورم را فراموش کرده‌ام</button><p id="loginMsg" class="muted" aria-live="polite"></p>
+    </section>
+    <section id="mfaPanel" class="card hidden">
+      <h2>تأیید دومرحله‌ای مدیر</h2>
+      <p class="muted">کد شش‌رقمی فعلی را از برنامه Authenticator وارد کن.</p>
+      <form id="mfaForm">
+        <input id="mfaCode" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" minlength="6" maxlength="6" placeholder="کد ۶ رقمی" required>
+        <button id="mfaButton" type="submit">تأیید و ورود</button>
+      </form>
+      <p id="mfaMsg" class="muted" aria-live="polite"></p>
     </section>
     <section id="resetPanel" class="card hidden">
       <h2>تعیین رمز عبور جدید</h2><p class="muted">رمز جدید را وارد و برای تأیید دوباره تکرار کن.</p>
@@ -1482,6 +1491,88 @@ input,select,textarea{border-color:#e8d5df!important;background-color:#fffafd!im
     const SUPABASE_ANON_KEY = 'sb_publishable_5o05x-xTjWYSTGXDBdE-Ug_jwZwASAI';
     const db = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
     const $ = id => document.getElementById(id);
+    const pendingMfa = { factorId: null };
+
+    // Bind login immediately after Supabase client creation so later page code
+    // cannot leave the login button silently inactive.
+    $('loginForm').addEventListener('submit', async event => {
+      event.preventDefault();
+      const button = $('loginButton');
+      button.disabled = true;
+      button.textContent = 'در حال بررسی…';
+      setMessage($('loginMsg'), 'در حال بررسی اطلاعات ورود…');
+      try {
+        const { error: signInError } = await db.auth.signInWithPassword({
+          email: $('email').value.trim(),
+          password: $('password').value
+        });
+        if (signInError) throw signInError;
+
+        const { data: assurance, error: assuranceError } =
+          await db.auth.mfa.getAuthenticatorAssuranceLevel();
+        if (assuranceError) throw assuranceError;
+
+        if (assurance?.currentLevel === 'aal1' && assurance?.nextLevel === 'aal2') {
+          const { data: factorData, error: factorError } = await db.auth.mfa.listFactors();
+          if (factorError) throw factorError;
+          const factor = (factorData?.totp || []).find(item => item.status === 'verified');
+          if (!factor) {
+            await db.auth.signOut();
+            throw new Error('عامل تأیید دومرحله‌ای تأییدشده برای این حساب پیدا نشد. تنظیمات ورود مدیر باید بررسی شود.');
+          }
+          pendingMfa.factorId = factor.id;
+          $('loginPanel').classList.add('hidden');
+          $('mfaPanel').classList.remove('hidden');
+          $('mfaCode').value = '';
+          setMessage($('mfaMsg'), 'کد شش‌رقمی برنامه Authenticator را وارد کن.');
+          $('mfaCode').focus();
+          return;
+        }
+
+        $('loginPanel').classList.add('hidden');
+        await showAdmin();
+      } catch (error) {
+        setMessage($('loginMsg'), 'ورود انجام نشد: ' + (error?.message || 'خطای نامشخص'), 'error');
+      } finally {
+        button.disabled = false;
+        button.textContent = 'ورود به پنل';
+      }
+    });
+
+    $('mfaForm').addEventListener('submit', async event => {
+      event.preventDefault();
+      const button = $('mfaButton');
+      const code = $('mfaCode').value.trim().replace(/\s+/g, '');
+      if (!pendingMfa.factorId) {
+        setMessage($('mfaMsg'), 'مرحله ورود منقضی شده است؛ دوباره با ایمیل و رمز وارد شو.', 'error');
+        $('mfaPanel').classList.add('hidden');
+        $('loginPanel').classList.remove('hidden');
+        return;
+      }
+      if (!/^\d{6}$/.test(code)) {
+        setMessage($('mfaMsg'), 'کد باید دقیقاً ۶ رقم باشد.', 'error');
+        return;
+      }
+      button.disabled = true;
+      button.textContent = 'در حال تأیید…';
+      setMessage($('mfaMsg'), 'در حال بررسی کد امنیتی…');
+      try {
+        const { error } = await db.auth.mfa.challengeAndVerify({
+          factorId: pendingMfa.factorId,
+          code
+        });
+        if (error) throw error;
+        pendingMfa.factorId = null;
+        $('mfaPanel').classList.add('hidden');
+        await showAdmin();
+      } catch (error) {
+        setMessage($('mfaMsg'), 'کد تأیید نشد: ' + (error?.message || 'کد را بررسی و دوباره وارد کن.'), 'error');
+      } finally {
+        button.disabled = false;
+        button.textContent = 'تأیید و ورود';
+      }
+    });
+
     const money = n => Number(n || 0).toLocaleString('fa-IR') + ' تومان';
     const safe = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     const PRODUCT_META_PREFIX = '\n\n<!--MARDIS_META:';
@@ -1679,12 +1770,6 @@ input,select,textarea{border-color:#e8d5df!important;background-color:#fffafd!im
       const { error } = await db.auth.resetPasswordForEmail(email, { redirectTo: siteRedirectUrl() });
       if (error) setMessage($('loginMsg'), 'ارسال لینک انجام نشد: ' + error.message, 'error');
       else setMessage($('loginMsg'), 'اگر این ایمیل در سامانه ثبت شده باشد، لینک بازیابی برای آن ارسال می‌شود. پوشه Spam را هم بررسی کن.', 'success');
-    };
-    $('loginForm').onsubmit = async event => {
-      event.preventDefault(); setMessage($('loginMsg'), 'در حال ورود…');
-      const { error } = await db.auth.signInWithPassword({ email: $('email').value.trim(), password: $('password').value });
-      if (error) { setMessage($('loginMsg'), 'ورود انجام نشد: ' + error.message, 'error'); return; }
-      $('loginPanel').classList.add('hidden'); await showAdmin();
     };
     $('resetForm').onsubmit = async event => {
       event.preventDefault();
