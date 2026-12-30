@@ -370,6 +370,34 @@ nav[aria-label="منوی اصلی"] a:hover{filter:brightness(1.12);transform:tr
 @media(prefers-reduced-motion:reduce){.product,.product-media img,.product .product-actions button{transition:none}}
 
 
+    /* قاب ظریف طلایی کارت محصولات؛ هماهنگ با هویت زرشکی و سبزآبی مردیس */
+    .product{
+      border:1px solid #e8d4b5;
+      box-shadow:0 8px 22px rgba(99,59,88,.08), inset 0 0 0 1px rgba(255,255,255,.85);
+      background:linear-gradient(155deg,#fff 0%,#fffdfa 72%,#fff9f0 100%);
+    }
+    .product::before{
+      content:"";
+      position:absolute;
+      inset:5px;
+      border:1px solid rgba(218,177,111,.42);
+      border-radius:15px;
+      pointer-events:none;
+      z-index:3;
+    }
+    .product:hover{
+      border-color:#d9b477;
+      box-shadow:0 14px 30px rgba(99,59,88,.13),0 0 0 2px rgba(232,184,92,.10);
+    }
+    .product .details-btn{
+      background:#fffaf2;
+      color:#70465b;
+      border:1px solid #e7d4b7;
+    }
+    @media(max-width:700px){
+      .product::before{inset:4px;border-radius:11px}
+    }
+
     /* وضعیت رسیدگی سفارش‌ها */
     .order-row-new{background:#fff6df!important;box-shadow:inset -4px 0 0 #e5a72d}
     .order-new-badge{display:inline-block;background:#f4c45e;color:#503600;border-radius:20px;padding:3px 8px;font-size:11px;font-weight:900;margin-top:5px}
