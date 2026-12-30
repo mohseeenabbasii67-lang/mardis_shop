@@ -1033,7 +1033,64 @@ nav[aria-label="منوی اصلی"] a:hover{filter:brightness(1.12);transform:tr
     height:27% !important;
   }
 }
-</style>
+
+    /* تم لطیف و زنانه مردیس‌شاپ؛ فقط لایه ظاهری، بدون تغییر منطق فروشگاه */
+    :root{
+      --navy:#563447;
+      --teal:#9b5875;
+      --teal2:#c47d98;
+      --gold:#dfbd82;
+      --ink:#493542;
+      --muted:#887783;
+      --line:#eee1e7;
+    }
+    body{background:linear-gradient(180deg,#fff9fb 0%,#fbf5f7 55%,#f8f2f5 100%);color:var(--ink)}
+    .topbar{background:#563447;color:#fff4f7}
+    header{background:#fffafd;border-bottom-color:#f0e2e8}
+    .brand h1{color:#563447}
+    .brand-mark{background:linear-gradient(145deg,#c47d98,#70465b);box-shadow:0 7px 16px #9b58752b}
+    .searchbox{background:#fff7fa;border-color:#ecdce4}
+    .search-icon{color:#8e5a72}
+    .header-actions button{background:linear-gradient(135deg,#efd7df,#d9a9bb);color:#563447;box-shadow:0 5px 12px #9b58751c}
+    nav{background:#fffafd;border-bottom-color:#e8cbd7}
+    nav a{color:#68485a}
+    nav a:hover{color:#ad6684}
+    .hero{
+      background:
+        radial-gradient(circle at 78% 18%,#f4cbd933 0,transparent 25%),
+        radial-gradient(circle at 12% 95%,#f1dcb82e 0,transparent 27%),
+        linear-gradient(118deg,#563447 0%,#87536d 56%,#68465d 100%);
+      box-shadow:0 20px 45px #56344720
+    }
+    .eyebrow{color:#f3dce5}
+    .hero-btn{background:linear-gradient(135deg,#f3dfc0,#dfbd82);color:#563447}
+    .hero-points span:before{background:#dfbd82;color:#563447}
+    .card{border-color:#f0e2e8;box-shadow:0 10px 30px #70465b0b}
+    h2,.section-heading h2{color:#684257}
+    .dark-eyebrow{color:#a65f7d}
+    .products-count{background:#f8eaf0;color:#87536d}
+    .product{border-color:#ead9e1;box-shadow:0 7px 20px #70465b0d}
+    .product:hover{border-color:#d9afbf;box-shadow:0 16px 28px #70465b1c}
+    .product .info>b{color:#563447}
+    .price{color:#94516f}
+    .product .add-cart{background:linear-gradient(135deg,#ad6c88,#824b68);box-shadow:0 5px 12px #824b6822}
+    .product .details-btn{background:#fff6f9;color:#80506a;border-color:#ead3de}
+    .feature{border-color:#f0e1e7;color:#684257;box-shadow:0 5px 15px #70465b0b}
+    .info-tile{background:#fff8fa;border-color:#efdee6}
+    .info-tile h3{color:#684257}
+    .contact-link,.social-links-public a{background:#f7e8ef;color:#824b68}
+    #aboutSection{background:linear-gradient(115deg,#fffafd 0%,#fbf0f5 100%);border-right-color:#c47d98}
+    #contactSection{background:linear-gradient(115deg,#fffafd 0%,#f7f0f5 100%);border-right-color:#c49aaa}
+    #purchaseRules{background:linear-gradient(115deg,#fff 0%,#fbf6ed 100%);border-right-color:#dfbd82}
+    #aboutSection h2:after,#contactSection h2:after,#purchaseRules h2:after{background:linear-gradient(90deg,#c47d98,#dfbd82)}
+    footer{background:#563447}
+    footer strong{color:#efd4df}
+    @media(max-width:520px){
+      .hero{background:linear-gradient(145deg,#563447 0%,#87536d 58%,#68465d 100%)}
+      .header-actions button{background:linear-gradient(135deg,#efd7df,#d9a9bb)}
+    }
+
+    </style>
 
 
 
