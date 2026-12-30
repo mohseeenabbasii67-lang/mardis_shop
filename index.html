@@ -398,6 +398,25 @@ nav[aria-label="منوی اصلی"] a:hover{filter:brightness(1.12);transform:tr
       .product::before{inset:4px;border-radius:11px}
     }
 
+    /* قاب عکس مربعی محصولات در موبایل؛ قاب طلایی کل کارت حفظ می‌شود */
+    @media(max-width:700px){
+      .product-media{
+        height:auto;
+        aspect-ratio:1 / 1;
+        min-height:0;
+      }
+      .product-media img{
+        width:100%;
+        height:100%;
+        object-fit:contain;
+        padding:12px;
+      }
+      .product-no-image{
+        width:100%;
+        height:100%;
+      }
+    }
+
     /* وضعیت رسیدگی سفارش‌ها */
     .order-row-new{background:#fff6df!important;box-shadow:inset -4px 0 0 #e5a72d}
     .order-new-badge{display:inline-block;background:#f4c45e;color:#503600;border-radius:20px;padding:3px 8px;font-size:11px;font-weight:900;margin-top:5px}
