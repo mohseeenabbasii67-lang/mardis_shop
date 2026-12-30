@@ -1917,9 +1917,17 @@ footer a{color:#fff5f8!important}
         finished = true;
         var box = document.getElementById('products');
         if (box) {
-          box.innerHTML = '<div class="notice error" style="direction:rtl;text-align:right">' +
-            '<strong>بارگذاری فروشگاه متوقف شده است.</strong><br>' + message +
-            '<br><small>لطفاً از این قسمت تصویر بفرستید تا علت را دقیق‌تر بررسی کنیم.</small></div>';
+          // خطاهای کتابخانه/مرورگر ممکن است شامل متن غیرقابل‌اعتماد باشند؛ آن‌ها را فقط به‌صورت متن درج کن.
+          box.classList.add('notice', 'error');
+          box.style.direction = 'rtl';
+          box.style.textAlign = 'right';
+          var title = document.createElement('strong');
+          title.textContent = 'بارگذاری فروشگاه متوقف شده است.';
+          var detail = document.createElement('span');
+          detail.textContent = String(message == null ? '' : message);
+          var note = document.createElement('small');
+          note.textContent = 'لطفاً از این قسمت تصویر بفرستید تا علت را دقیق‌تر بررسی کنیم.';
+          box.replaceChildren(title, document.createElement('br'), detail, document.createElement('br'), note);
         }
       }
       window.addEventListener('error', function (event) {
