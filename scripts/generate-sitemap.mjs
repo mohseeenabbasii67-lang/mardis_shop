@@ -37,14 +37,13 @@ async function getActiveProducts() {
 }
 
 const products = await getActiveProducts();
-const today = new Date().toISOString().slice(0, 10);
 const urls = [
-  `  <url><loc>https://mardisshop.ir/</loc><lastmod>${today}</lastmod></url>`,
+  '  <url><loc>https://mardisshop.ir/</loc></url>',
   ...products
     .filter((product) => Number.isSafeInteger(Number(product.id)) && Number(product.id) > 0)
     .map((product) => {
       const loc = `https://mardisshop.ir/product.html?id=${encodeURIComponent(product.id)}`;
-      return `  <url><loc>${xmlEscape(loc)}</loc><lastmod>${today}</lastmod></url>`;
+      return `  <url><loc>${xmlEscape(loc)}</loc></url>`;
     }),
 ];
 
