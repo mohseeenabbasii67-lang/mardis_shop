@@ -1,7 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://mardisshop.ir/</loc>
-    <lastmod>2026-12-29</lastmod>
-  </url>
+  <url><loc>https://mardisshop.ir/</loc></url>
+  <url><loc>https://mardisshop.ir/product.html?id=1</loc></url>
+  <url><loc>https://mardisshop.ir/product.html?id=5</loc></url>
+  <url><loc>https://mardisshop.ir/product.html?id=6</loc></url>
+  <url><loc>https://mardisshop.ir/product.html?id=7</loc></url>
+  <url><loc>https://mardisshop.ir/product.html?id=8</loc></url>
+  <url><loc>https://mardisshop.ir/product.html?id=9</loc></url>
+  <url><loc>https://mardisshop.ir/product.html?id=10</loc></url>
 </urlset>
