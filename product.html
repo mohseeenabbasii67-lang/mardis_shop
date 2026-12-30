@@ -66,7 +66,7 @@
       const images = [...new Set([product.image_url,...(Array.isArray(product.image_urls)?product.image_urls:[])].filter(Boolean))];
       const title = product.name + ' | خرید از مردیس‌شاپ';
       const summary = (description || ('مشاهده مشخصات، قیمت و وضعیت موجودی ' + product.name + ' در مردیس‌شاپ.')).replace(/\s+/g,' ').slice(0,155);
-      const canonical = location.origin + location.pathname + '?id=' + encodeURIComponent(product.id);
+      const canonical = 'https://mardisshop.ir/product.html?id=' + encodeURIComponent(product.id);
       document.title = title;
       setMeta('meta[name="description"]',summary);
       setMeta('meta[property="og:title"]',title);
