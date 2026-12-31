@@ -76,7 +76,8 @@ jobs:
             total_amount numeric,
             tracking_number text,
             shipped_at timestamptz,
-            shipping_provider text
+            shipping_provider text,
+            created_at timestamptz NOT NULL DEFAULT now()
           );
           CREATE FUNCTION public.customer_track_order(text, text) RETURNS jsonb LANGUAGE sql AS 'SELECT ''{}''::jsonb';
           CREATE FUNCTION public.submit_order_payment_reference(bigint, text, text) RETURNS jsonb LANGUAGE sql AS 'SELECT ''{}''::jsonb';
