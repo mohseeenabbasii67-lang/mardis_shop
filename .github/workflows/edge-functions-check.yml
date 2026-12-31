@@ -1,16 +1,18 @@
-name: Edge Function Type Checks
+name: Edge Function and Migration Checks
 
 on:
   pull_request:
     branches: [main]
     paths:
       - "supabase/functions/**"
+      - "supabase/migrations/**"
       - "supabase/config.toml"
       - ".github/workflows/edge-functions-check.yml"
   push:
     branches: [main, "preview/**"]
     paths:
       - "supabase/functions/**"
+      - "supabase/migrations/**"
       - "supabase/config.toml"
       - ".github/workflows/edge-functions-check.yml"
 
@@ -31,3 +33,75 @@ jobs:
           deno check supabase/functions/submit-payment-reference/index.ts
           deno check supabase/functions/submit-payment-receipt/index.ts
           deno check supabase/functions/mardis-ai/index.ts
+
+  migration-check:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: mardis_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d mardis_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      PGPASSWORD: postgres
+      PGHOST: localhost
+      PGPORT: 5432
+      PGUSER: postgres
+      PGDATABASE: mardis_test
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Prepare isolated PostgreSQL roles and RPC stubs
+        run: |
+          psql -v ON_ERROR_STOP=1 <<'SQL'
+          CREATE SCHEMA private;
+          CREATE ROLE anon NOLOGIN;
+          CREATE ROLE authenticated NOLOGIN;
+          CREATE ROLE service_role NOLOGIN;
+          CREATE FUNCTION public.customer_track_order(text, text) RETURNS jsonb LANGUAGE sql AS 'SELECT ''{}''::jsonb';
+          CREATE FUNCTION public.submit_order_payment_reference(bigint, text, text) RETURNS jsonb LANGUAGE sql AS 'SELECT ''{}''::jsonb';
+          SQL
+      - name: Apply migrations to disposable database
+        run: |
+          psql -v ON_ERROR_STOP=1 -f supabase/migrations/202612310001_public_api_rate_limits.sql
+          psql -v ON_ERROR_STOP=1 -f supabase/migrations/202612310002_lockdown_customer_rpcs.sql
+      - name: Verify rate-limit behavior and privileges
+        run: |
+          psql -v ON_ERROR_STOP=1 <<'SQL'
+          DO $$
+          DECLARE
+            test_hash text := repeat('a', 64);
+          BEGIN
+            IF public.consume_public_api_rate_limit(test_hash, 2, 600) IS DISTINCT FROM true THEN
+              RAISE EXCEPTION 'first request should be allowed';
+            END IF;
+            IF public.consume_public_api_rate_limit(test_hash, 2, 600) IS DISTINCT FROM true THEN
+              RAISE EXCEPTION 'second request should be allowed';
+            END IF;
+            IF public.consume_public_api_rate_limit(test_hash, 2, 600) IS DISTINCT FROM false THEN
+              RAISE EXCEPTION 'third request should be blocked';
+            END IF;
+            IF public.consume_public_api_rate_limit('invalid', 2, 600) IS DISTINCT FROM false THEN
+              RAISE EXCEPTION 'invalid key should be rejected';
+            END IF;
+            IF has_function_privilege('anon', 'public.consume_public_api_rate_limit(text,integer,integer)', 'EXECUTE') THEN
+              RAISE EXCEPTION 'anon must not execute rate-limit function';
+            END IF;
+            IF NOT has_function_privilege('service_role', 'public.consume_public_api_rate_limit(text,integer,integer)', 'EXECUTE') THEN
+              RAISE EXCEPTION 'service_role must execute rate-limit function';
+            END IF;
+            IF has_function_privilege('anon', 'public.customer_track_order(text,text)', 'EXECUTE') THEN
+              RAISE EXCEPTION 'anon must not execute tracking RPC directly';
+            END IF;
+            IF has_function_privilege('authenticated', 'public.submit_order_payment_reference(bigint,text,text)', 'EXECUTE') THEN
+              RAISE EXCEPTION 'authenticated must not execute payment RPC directly';
+            END IF;
+          END;
+          SQL
