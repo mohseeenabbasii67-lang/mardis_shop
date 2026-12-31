@@ -79,7 +79,7 @@ jobs:
             shipping_provider text,
             created_at timestamptz NOT NULL DEFAULT now()
           );
-          CREATE FUNCTION public.customer_track_order(text, text) RETURNS jsonb LANGUAGE sql AS 'SELECT ''{}''::jsonb';
+          CREATE FUNCTION public.customer_track_order(p_order_code text, p_phone text) RETURNS jsonb LANGUAGE sql AS 'SELECT ''{}''::jsonb';
           CREATE FUNCTION public.submit_order_payment_reference(bigint, text, text) RETURNS jsonb LANGUAGE sql AS 'SELECT ''{}''::jsonb';
           SQL
       - name: Apply migrations to disposable database
@@ -138,6 +138,8 @@ jobs:
             IF result->>'payment_status' <> 'pending_review' THEN RAISE EXCEPTION 'tracking response must include payment status'; END IF;
             IF result->>'created_at' IS NULL THEN RAISE EXCEPTION 'tracking response must include creation date'; END IF;
             IF result->>'tracking_number' <> 'TRK-12345' THEN RAISE EXCEPTION 'tracking number should be returned'; END IF;
+            IF has_function_privilege('anon', 'public.customer_track_order(text,text)', 'EXECUTE') THEN RAISE EXCEPTION 'anon must not execute tracking RPC after migration'; END IF;
+            IF NOT has_function_privilege('service_role', 'public.customer_track_order(text,text)', 'EXECUTE') THEN RAISE EXCEPTION 'service_role must execute tracking RPC after migration'; END IF;
           END;
           $tracking_test$;
           SQL
