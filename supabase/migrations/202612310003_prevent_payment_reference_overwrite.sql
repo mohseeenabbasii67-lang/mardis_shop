@@ -33,7 +33,8 @@ BEGIN
         RETURN jsonb_build_object('success', false, 'error', 'سفارش با این شماره تماس پیدا نشد.');
     END IF;
 
-    IF v_order.payment_status NOT IN ('unpaid', 'rejected') THEN
+    IF v_order.payment_status IS DISTINCT FROM 'unpaid'
+       AND v_order.payment_status IS DISTINCT FROM 'rejected' THEN
         RETURN jsonb_build_object('success', false, 'error', 'وضعیت پرداخت این سفارش اجازه ثبت یا تغییر کد پیگیری را نمی‌دهد.');
     END IF;
 
