@@ -1,5 +1,5 @@
 -- Prevent customers from replacing a payment reference while it is awaiting review.
--- Admins can set payment_status to 'rejected' or 'unpaid' to permit a corrected submission.
+-- Only unpaid/rejected orders may submit; admins can reject to permit correction.
 CREATE OR REPLACE FUNCTION public.submit_order_payment_reference(p_order_id bigint, p_phone text, p_reference text)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -33,12 +33,8 @@ BEGIN
         RETURN jsonb_build_object('success', false, 'error', 'سفارش با این شماره تماس پیدا نشد.');
     END IF;
 
-    IF v_order.payment_status = 'paid' THEN
-        RETURN jsonb_build_object('success', false, 'error', 'پرداخت این سفارش قبلاً تأیید شده است.');
-    END IF;
-
-    IF v_order.payment_status = 'pending_review' THEN
-        RETURN jsonb_build_object('success', false, 'error', 'کد پرداخت این سفارش ثبت شده و در انتظار بررسی است. برای اصلاح آن با پشتیبانی تماس بگیرید.');
+    IF v_order.payment_status NOT IN ('unpaid', 'rejected') THEN
+        RETURN jsonb_build_object('success', false, 'error', 'وضعیت پرداخت این سفارش اجازه ثبت یا تغییر کد پیگیری را نمی‌دهد.');
     END IF;
 
     UPDATE public.orders
