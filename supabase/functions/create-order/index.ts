@@ -72,6 +72,50 @@ function getSecretKey(): string | null {
   return legacyKey && legacyKey.length > 0 ? legacyKey : null;
 }
 
+
+async function consumeRateLimit(
+  supabaseUrl: string,
+  secretKey: string,
+  req: Request,
+  scope: string,
+  limit: number,
+  windowSeconds: number,
+): Promise<boolean | null> {
+  // Prefer the platform-provided client IP header; the first forwarded address
+  // is used only as the existing Supabase deployment fallback.
+  const ip = req.headers.get("cf-connecting-ip") ||
+    (req.headers.get("x-forwarded-for") || "").split(",")[0].trim();
+  if (!ip) return null;
+
+  const digest = await crypto.subtle.digest(
+    "SHA-256",
+    new TextEncoder().encode(`${secretKey}:${scope}:${ip}`),
+  );
+  const keyHash = Array.from(new Uint8Array(digest))
+    .map((byte) => byte.toString(16).padStart(2, "0")).join("");
+
+  const response = await fetch(
+    `${supabaseUrl.replace(/\\/+$/, "")}/rest/v1/rpc/consume_public_api_rate_limit`,
+    {
+      method: "POST",
+      headers: {
+        apikey: secretKey,
+        Authorization: `Bearer ${secretKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        p_key_hash: keyHash,
+        p_limit: limit,
+        p_window_seconds: windowSeconds,
+      }),
+      signal: AbortSignal.timeout(8000),
+    },
+  );
+  if (!response.ok) return null;
+  const allowed: unknown = await response.json().catch(() => null);
+  return allowed === true;
+}
+
 function cleanText(value: unknown): string {
   return typeof value === "string" ? value.trim() : "";
 }
@@ -128,6 +172,23 @@ Deno.serve(async (req: Request): Promise<Response> => {
       return jsonResponse(
         { success: false, error: "تنظیمات امن سرور کامل نیست." },
         500,
+      );
+    }
+
+    const rateAllowed = await consumeRateLimit(
+      supabaseUrl, secretKey, req, "create-order", 10, 600,
+    );
+    if (rateAllowed === null) {
+      console.error("create-order rate-limit service unavailable or client IP missing.");
+      return jsonResponse(
+        { success: false, error: "سرویس ثبت سفارش موقتاً در دسترس نیست. کمی بعد دوباره تلاش کنید." },
+        503,
+      );
+    }
+    if (!rateAllowed) {
+      return jsonResponse(
+        { success: false, error: "تعداد درخواست‌ها بیش از حد مجاز است. چند دقیقه دیگر دوباره تلاش کنید." },
+        429,
       );
     }
 
