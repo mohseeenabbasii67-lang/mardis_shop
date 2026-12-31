@@ -1702,7 +1702,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 :root[data-storefront-theme="dark"] .product-description,:root[data-storefront-theme="dark"] .product-stock,:root[data-storefront-theme="dark"] .muted{color:#c2c8d0!important}
 :root[data-storefront-theme="dark"] input,:root[data-storefront-theme="dark"] select,:root[data-storefront-theme="dark"] textarea{background:#303946!important;color:#f2e7cb!important;border-color:#596575!important}
 :root[data-storefront-theme="dark"] #aboutSection,:root[data-storefront-theme="dark"] #contactSection,:root[data-storefront-theme="dark"] #purchaseRules{background:#29313c!important;color:#f2e7cb!important}
-#mardisHomeHero.mardis-custom-banner{background-image:var(--store-banner)!important}
+#mardisHomeHero.mardis-custom-banner:not([data-campaign-image="true"]){background-image:var(--store-banner)!important}
 @media(max-width:700px){body{background:var(--store-page)!important}}
 </style>
 
@@ -3173,6 +3173,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
       if(sub)sub.textContent=c.subtitle||'';
       if(eyebrow)eyebrow.textContent=c.eyebrow||'پیشنهاد ویژه مردیس';
       if(button){button.textContent=c.button_label||'مشاهده محصولات';button.href=c.button_url||'#productsSection';}
+      hero.dataset.campaignImage=c.image_url?'true':'false';
       if(c.image_url){
         const campaignImage=String(c.image_url).replace(/["\\]/g,'');
         const overlay=isNorouz
