@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 520" role="img" aria-labelledby="title desc">
+<title id="title">MARDIS SHOP — اقیانوسی</title><desc id="desc">بنر فروشگاه مردیس شاپ با تم اقیانوسی</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#102c4b"/><stop offset="1" stop-color="#397da8"/></linearGradient><radialGradient id="glow"><stop stop-color="#b9dfdf" stop-opacity=".48"/><stop offset="1" stop-color="#b9dfdf" stop-opacity="0"/></radialGradient><pattern id="dots" width="34" height="34" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#d9f1ff" opacity=".2"/></pattern></defs>
+<rect width="1600" height="520" rx="34" fill="url(#bg)"/><rect width="1600" height="520" rx="34" fill="url(#dots)"/>
+<circle cx="260" cy="255" r="300" fill="url(#glow)"/><circle cx="1390" cy="40" r="240" fill="url(#glow)" opacity=".7"/>
+<path d="M0 420 Q260 300 500 450 T1000 420 T1600 380 V520 H0Z" fill="#102c4b" opacity=".34"/>
+<g fill="none" stroke="#b9dfdf" stroke-width="2" opacity=".6"><circle cx="260" cy="250" r="170"/><circle cx="260" cy="250" r="190" stroke-dasharray="5 12"/><path d="M125 250h270M260 115v270"/></g>
+<g transform="translate(250 250)" fill="#d9f1ff" opacity=".9"><path d="M0-90 20-24 88-45 48 10 92 62 20 40 0 108-20 40-92 62-48 10-88-45-20-24Z" opacity=".24"/><circle r="52" fill="none" stroke="#d9f1ff" stroke-width="2"/><circle r="7"/></g>
+<g text-anchor="end" font-family="Tahoma,Arial,sans-serif"><text x="1450" y="180" font-size="28" letter-spacing="9" fill="#b9dfdf">MARDIS SHOP</text><text x="1450" y="270" font-size="58" font-weight="700" fill="#d9f1ff">مردیس‌شاپ</text><text x="1450" y="330" font-size="28" fill="#ffffff">انتخابی هوشمندانه برای خریدی بهتر</text><path d="M1100 370h350" stroke="#b9dfdf" stroke-width="2" opacity=".85"/><text x="1450" y="425" font-size="22" fill="#d9f1ff">کیفیت • زیبایی • خرید مطمئن</text></g>
+<rect x="42" y="42" width="1516" height="436" rx="26" fill="none" stroke="#b9dfdf" stroke-opacity=".42" stroke-width="2"/>
+</svg>
