@@ -15,13 +15,13 @@
 <g transform="translate(1410 250)" fill="#f8e8df" stroke="#c98b83" stroke-width="3"><path d="M0 70C-55 0 -5 -40 20 20C35 -45 95 -25 65 35C130 0 150 70 70 90C60 155 0 150 -10 100C-75 125 -90 55 0 70Z"/><path d="M25 70Q35 35 55 55Q70 80 40 105" fill="none"/></g>
 <g text-anchor="middle" font-family="Georgia,serif"><text x="820" y="190" font-size="105" font-weight="bold" fill="#063b2e" stroke="#f5d78b" stroke-width="2" paint-order="stroke">MARDIS SHOP</text></g>
 <path d="M500 220H1140" stroke="url(#gold)" stroke-width="4"/>
-<text x="820" y="285" text-anchor="middle" font-family="Tahoma,Arial,sans-serif" font-size="39" font-weight="bold" fill="#064332">مردیس شاپ انتخابی هوشمندانه برای خریدی بهتر</text>
+<text x="820" y="285" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="Noto Sans Arabic,Tahoma,Arial,sans-serif" font-size="39" font-weight="bold" fill="#064332">مردیس شاپ انتخابی هوشمندانه برای خریدی بهتر</text>
 <path d="M490 320H1150" stroke="url(#gold)" stroke-width="3"/>
 <g font-family="Tahoma,Arial,sans-serif" font-size="25" font-weight="bold" text-anchor="middle">
- <g transform="translate(455 365)"><rect width="255" height="72" rx="36" fill="#fff9ed" stroke="#bd8734" stroke-width="3"/><text x="127" y="46" fill="#064332">ضمانت کیفیت</text></g>
- <g transform="translate(725 365)"><rect width="255" height="72" rx="36" fill="#fff9ed" stroke="#bd8734" stroke-width="3"/><text x="127" y="46" fill="#064332">پشتیبانی واقعی</text></g>
- <g transform="translate(995 365)"><rect width="235" height="72" rx="36" fill="#fff9ed" stroke="#bd8734" stroke-width="3"/><text x="117" y="46" fill="#064332">ارسال سریع</text></g>
- <g transform="translate(1245 365)"><rect width="255" height="72" rx="36" fill="#fff9ed" stroke="#bd8734" stroke-width="3"/><text x="127" y="46" fill="#064332">پرداخت امن</text></g>
+ <g transform="translate(455 365)"><rect width="255" height="72" rx="36" fill="#fff9ed" stroke="#bd8734" stroke-width="3"/><text x="127" y="46" direction="rtl" unicode-bidi="plaintext" font-family="Noto Sans Arabic,Tahoma,Arial,sans-serif" fill="#064332">ضمانت کیفیت</text></g>
+ <g transform="translate(725 365)"><rect width="255" height="72" rx="36" fill="#fff9ed" stroke="#bd8734" stroke-width="3"/><text x="127" y="46" direction="rtl" unicode-bidi="plaintext" font-family="Noto Sans Arabic,Tahoma,Arial,sans-serif" fill="#064332">پشتیبانی واقعی</text></g>
+ <g transform="translate(995 365)"><rect width="235" height="72" rx="36" fill="#fff9ed" stroke="#bd8734" stroke-width="3"/><text x="117" y="46" direction="rtl" unicode-bidi="plaintext" font-family="Noto Sans Arabic,Tahoma,Arial,sans-serif" fill="#064332">ارسال سریع</text></g>
+ <g transform="translate(1245 365)"><rect width="255" height="72" rx="36" fill="#fff9ed" stroke="#bd8734" stroke-width="3"/><text x="127" y="46" direction="rtl" unicode-bidi="plaintext" font-family="Noto Sans Arabic,Tahoma,Arial,sans-serif" fill="#064332">پرداخت امن</text></g>
 </g>
 <g fill="url(#gold)"><circle cx="470" cy="95" r="5"/><circle cx="1170" cy="95" r="5"/><circle cx="820" cy="55" r="7"/></g>
 </svg>
