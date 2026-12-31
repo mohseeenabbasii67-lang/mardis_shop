@@ -269,6 +269,7 @@ Deno.serve(async (req: Request): Promise<Response> => {
           // Supabase secret key is used only server-side.
           // Do not add it to browser code.
           "apikey": secretKey,
+          "Authorization": `Bearer ${secretKey}`,
           "Content-Type": "application/json",
           "Accept": "application/json",
         },
