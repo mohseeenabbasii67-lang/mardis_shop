@@ -81,8 +81,8 @@ async function consumeRateLimit(
   limit: number,
   windowSeconds: number,
 ): Promise<boolean | null> {
-  // Prefer the platform-provided client IP header; the first forwarded address
-  // is used only as the existing Supabase deployment fallback.
+  // Trust only the platform-provided client IP header. Do not fall back to
+  // x-forwarded-for because clients may be able to spoof forwarded values.
   const ip = req.headers.get("cf-connecting-ip")?.trim() || "";
   if (!ip) return null;
 
