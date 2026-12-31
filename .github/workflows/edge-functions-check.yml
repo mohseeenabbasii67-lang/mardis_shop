@@ -15,6 +15,7 @@ on:
       - "supabase/functions/**"
       - "supabase/migrations/**"
       - "supabase/config.toml"
+      - "scripts/check-public-edge-contracts.py"
       - ".github/workflows/edge-functions-check.yml"
 
 jobs:
