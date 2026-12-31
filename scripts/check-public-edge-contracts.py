@@ -6,6 +6,7 @@ def read(path):
     return (ROOT / path).read_text(encoding="utf-8")
 tracking = read("supabase/functions/customer-track-order/index.ts")
 payment = read("supabase/functions/submit-payment-reference/index.ts")
+receipt = read("supabase/functions/submit-payment-receipt/index.ts")
 order = read("supabase/functions/create-order/index.ts")
 tracking_page = read("tracking.html")
 storefront = read("index.html")
@@ -35,6 +36,12 @@ for name, source, rpc_name, scope, limit in [
             f"{name}: reads server-side credentials from environment only")
 require("consume_public_api_rate_limit" in order and "cf-connecting-ip" in order,
         "order creation is rate-limited using platform client-IP")
+require('"cf-connecting-ip"' in receipt and '"x-forwarded-for"' not in receipt,
+        "receipt upload trusts only the platform client-IP header")
+require("if (!clientIp)" in receipt and "AbortSignal.timeout(8000)" in receipt,
+        "receipt rate limiting fails closed on missing IP or timeout")
+require("if (!rateResponse.ok)" in receipt and "status: 503" in receipt,
+        "receipt rate-limit service failures return service unavailable")
 require('req.headers.get("x-forwarded-for")' not in order,
         "order creation does not trust client-supplied forwarded-IP")
 require("/functions/v1/customer-track-order" in tracking_page,
