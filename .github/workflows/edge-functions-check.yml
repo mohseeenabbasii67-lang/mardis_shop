@@ -121,7 +121,8 @@ jobs:
             (1, '09123456789', 'unpaid', NULL),
             (2, '09123456789', 'rejected', 'old-rejected-ref'),
             (3, '09123456789', 'pending_review', 'existing-pending-ref'),
-            (4, '09123456789', 'paid', 'paid-ref');
+            (4, '09123456789', 'paid', 'paid-ref'),
+            (5, '09123456789', 'cancelled', 'cancelled-ref');
           DO $payment_test$
           DECLARE
             result jsonb;
@@ -142,6 +143,10 @@ jobs:
             result := public.submit_order_payment_reference(4, '09123456789', 'replacement-ref-444');
             IF result->>'success' <> 'false' THEN RAISE EXCEPTION 'paid order must reject replacement'; END IF;
             IF (SELECT payment_reference FROM public.orders WHERE id=4) <> 'paid-ref' THEN RAISE EXCEPTION 'paid reference must remain unchanged'; END IF;
+
+            result := public.submit_order_payment_reference(5, '09123456789', 'replacement-ref-555');
+            IF result->>'success' <> 'false' THEN RAISE EXCEPTION 'unsupported state must fail closed'; END IF;
+            IF (SELECT payment_reference FROM public.orders WHERE id=5) <> 'cancelled-ref' THEN RAISE EXCEPTION 'unsupported state reference must remain unchanged'; END IF;
           END;
           $payment_test$;
           SQL
