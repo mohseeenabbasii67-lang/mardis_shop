@@ -1762,6 +1762,82 @@ table{min-width:560px}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
 }
 
+
+/* Compact square product cards: preserve full product visibility and readable essentials. */
+@media (min-width:351px){
+  .products-panel .grid .product{
+    aspect-ratio:1 / 1;
+    min-height:0;
+    height:auto;
+    overflow:hidden;
+  }
+  .products-panel .grid .product>img{
+    flex:0 0 47%;
+    height:47%;
+    min-height:0;
+    max-height:none;
+    width:100%;
+    object-fit:contain;
+    padding:clamp(6px,1vw,12px);
+  }
+  .products-panel .grid .product>.info{
+    flex:1 1 53%;
+    min-height:0;
+    overflow:hidden;
+    padding:clamp(7px,1vw,12px);
+    gap:2px;
+  }
+  .products-panel .grid .product .info>b{
+    display:-webkit-box;
+    -webkit-box-orient:vertical;
+    -webkit-line-clamp:2;
+    overflow:hidden;
+    min-height:0;
+    line-height:1.55;
+    font-size:clamp(11px,1vw,14px);
+  }
+  .products-panel .grid .product .info>p:not(.muted){
+    display:none;
+  }
+  .products-panel .grid .product .info>p.muted{
+    margin:0;
+    font-size:10px;
+  }
+  .products-panel .grid .product .price{
+    margin:3px 0;
+    font-size:clamp(11px,1.15vw,15px);
+  }
+  .products-panel .grid .product .badge{
+    margin:1px 0;
+    padding:2px 6px;
+    font-size:10px;
+  }
+  .products-panel .grid .product .add-cart{
+    padding:7px 8px;
+    margin-top:auto;
+    font-size:11px;
+  }
+  .products-panel .grid .product .product-actions{
+    padding-top:4px;
+    gap:5px;
+  }
+  .products-panel .grid .product .product-actions button{
+    padding:6px 4px;
+    font-size:10px;
+  }
+}
+@media (max-width:350px){
+  .products-panel .grid .product{
+    aspect-ratio:1 / 1;
+    min-height:0;
+  }
+  .products-panel .grid .product>img{height:43%;flex:0 0 43%;object-fit:contain;padding:6px}
+  .products-panel .grid .product>.info{padding:7px;min-height:0;overflow:hidden}
+  .products-panel .grid .product .info>b{font-size:11px;line-height:1.5;min-height:0}
+  .products-panel .grid .product .info>p:not(.muted){display:none}
+  .products-panel .grid .product .price{font-size:11px;margin:2px 0}
+}
+
 </style>
 
 <style id="mardis-mobile-header-banner-fallback">
