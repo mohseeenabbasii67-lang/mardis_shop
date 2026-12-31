@@ -88,27 +88,39 @@ Deno.serve(async (req: Request): Promise<Response> => {
     return jsonResponse({ success: false, error: "تنظیمات امن سرور کامل نیست." }, 500, origin);
   }
 
-  const forwardedIp = req.headers.get("cf-connecting-ip") ||
-    (req.headers.get("x-forwarded-for") || "").split(",")[0].trim();
-  if (!forwardedIp) {
-    return jsonResponse({ success: false, error: "درخواست قابل بررسی نیست. دوباره تلاش کنید." }, 429, origin);
+  // Trust only the platform-provided client IP header; never use a
+  // client-controlled x-forwarded-for fallback for rate-limit identity.
+  const clientIp = req.headers.get("cf-connecting-ip")?.trim() || "";
+  if (!clientIp) {
+    return jsonResponse({ success: false, error: "سرویس موقتاً در دسترس نیست." }, 503, origin);
   }
   const hashBuffer = await crypto.subtle.digest(
     "SHA-256",
-    new TextEncoder().encode(`${secretKey}:${forwardedIp}`),
+    new TextEncoder().encode(`${secretKey}:${clientIp}`),
   );
   const ipHash = Array.from(new Uint8Array(hashBuffer))
     .map(byte => byte.toString(16).padStart(2, "0")).join("");
-  const rateResponse = await fetch(`${supabaseUrl}/rest/v1/rpc/consume_payment_receipt_rate_limit`, {
-    method: "POST",
-    headers: {
-      apikey: secretKey,
-      Authorization: `Bearer ${secretKey}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({ p_ip_hash: ipHash }),
-  });
-  const rateAllowed = rateResponse.ok ? await rateResponse.json().catch(() => false) : false;
+  let rateResponse: Response;
+  try {
+    rateResponse = await fetch(`${supabaseUrl}/rest/v1/rpc/consume_payment_receipt_rate_limit`, {
+      method: "POST",
+      headers: {
+        apikey: secretKey,
+        Authorization: `Bearer ${secretKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ p_ip_hash: ipHash }),
+      signal: AbortSignal.timeout(8000),
+    });
+  } catch (error) {
+    console.error("Receipt rate-limit request failed:", error);
+    return jsonResponse({ success: false, error: "سرویس موقتاً در دسترس نیست." }, 503, origin);
+  }
+  if (!rateResponse.ok) {
+    console.error("Receipt rate-limit service returned:", rateResponse.status);
+    return jsonResponse({ success: false, error: "سرویس موقتاً در دسترس نیست." }, 503, origin);
+  }
+  const rateAllowed = await rateResponse.json().catch(() => false);
   if (rateAllowed !== true) {
     return jsonResponse({ success: false, error: "تعداد درخواست‌ها زیاد است. چند دقیقه دیگر دوباره تلاش کنید." }, 429, origin);
   }
