@@ -75,7 +75,7 @@ jobs:
       - name: Verify rate-limit behavior and privileges
         run: |
           psql -v ON_ERROR_STOP=1 <<'SQL'
-          DO $$
+          DO $rate_test$
           DECLARE
             test_hash text := repeat('a', 64);
           BEGIN
@@ -104,5 +104,5 @@ jobs:
               RAISE EXCEPTION 'authenticated must not execute payment RPC directly';
             END IF;
           END;
-          $;
+          $rate_test$;
           SQL
