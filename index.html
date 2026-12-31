@@ -1676,6 +1676,36 @@ footer a{color:#fff5f8!important}
 
 </style>
 
+
+<style id="mardis-global-storefront-themes">
+:root{--store-accent:#ad6c88;--store-accent-2:#d9a9bb;--store-soft:#fff5f8;--store-border:#ead3de;--store-ink:#684257;--store-page:#fcf6f9;--store-deep:#563447;--store-banner:url('assets/themes/mardis-banner-rose.svg')}
+body{background:var(--store-page)!important;color:var(--store-ink)}
+header,.topbar{background:var(--store-soft)!important;border-color:var(--store-border)!important;color:var(--store-ink)!important}
+nav[aria-label="منوی اصلی"]{background:linear-gradient(100deg,var(--store-deep),var(--store-accent))!important}
+.hero{background:linear-gradient(125deg,var(--store-deep),var(--store-accent))!important;border-color:var(--store-border)!important}
+.hero-btn,.product .add-cart,.add-cart,.primary-button{background:linear-gradient(135deg,var(--store-accent-2),var(--store-accent))!important;color:#fff!important;border-color:var(--store-accent)!important}
+h2,.section-heading h2,.info-accordion summary,.product .info>b,.product-category{color:var(--store-ink)!important}
+.price{color:var(--store-accent)!important}
+.card,.products-panel,.info-accordion,.product,.feature,.info-tile,.mardis-stories{border-color:var(--store-border)!important}
+.card,.products-panel,.info-accordion,.product,.feature,.info-tile{background:linear-gradient(145deg,#fff,var(--store-soft))!important}
+.category-chip,.category-chips button,.products-count,.contact-link,.social-links-public a{background:var(--store-soft)!important;color:var(--store-ink)!important;border-color:var(--store-border)!important}
+.category-chip.active,.category-chips button.active{background:var(--store-accent)!important;color:#fff!important}
+#aboutSection,#contactSection,#purchaseRules{background:linear-gradient(115deg,#fff,var(--store-soft))!important;border-right-color:var(--store-accent)!important}
+footer{background:linear-gradient(115deg,var(--store-deep),var(--store-ink))!important}
+footer strong,footer h2{color:var(--store-soft)!important}
+input,select,textarea{border-color:var(--store-border)!important}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline-color:var(--store-accent)!important}
+:root[data-storefront-theme="dark"] body{background:#202733!important;color:#eee4d0!important}
+:root[data-storefront-theme="dark"] header,:root[data-storefront-theme="dark"] .topbar{background:#252e3a!important;color:#f2e7cb!important}
+:root[data-storefront-theme="dark"] .card,:root[data-storefront-theme="dark"] .products-panel,:root[data-storefront-theme="dark"] .info-accordion,:root[data-storefront-theme="dark"] .product,:root[data-storefront-theme="dark"] .feature,:root[data-storefront-theme="dark"] .info-tile{background:linear-gradient(145deg,#303946,#252e3a)!important;color:#f2e7cb!important;border-color:#46505f!important}
+:root[data-storefront-theme="dark"] h2,:root[data-storefront-theme="dark"] .section-heading h2,:root[data-storefront-theme="dark"] .product .info>b,:root[data-storefront-theme="dark"] .product-category,:root[data-storefront-theme="dark"] .info-accordion summary{color:#f2e7cb!important}
+:root[data-storefront-theme="dark"] .product-description,:root[data-storefront-theme="dark"] .product-stock,:root[data-storefront-theme="dark"] .muted{color:#c2c8d0!important}
+:root[data-storefront-theme="dark"] input,:root[data-storefront-theme="dark"] select,:root[data-storefront-theme="dark"] textarea{background:#303946!important;color:#f2e7cb!important;border-color:#596575!important}
+:root[data-storefront-theme="dark"] #aboutSection,:root[data-storefront-theme="dark"] #contactSection,:root[data-storefront-theme="dark"] #purchaseRules{background:#29313c!important;color:#f2e7cb!important}
+#mardisHomeHero.mardis-custom-banner{background-image:var(--store-banner)!important}
+@media(max-width:700px){body{background:var(--store-page)!important}}
+</style>
+
 </head>
 <body>
   <div class="topbar"><span>پشتیبانی مردیس‌شاپ: ۰۹۳۳۷۲۲۴۵۰۰ | ۰۹۳۶۹۴۳۶۵۶۲</span><span>ارسال به تمام شهرهای ایران</span><span>فروشگاه آنلاین مردیس</span></div>
@@ -2007,6 +2037,31 @@ footer a{color:#fff5f8!important}
     const SUPABASE_ANON_KEY = 'sb_publishable_5o05x-xTjWYSTGXDBdE-Ug_jwZwASAI';
     const db = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
     const $ = id => document.getElementById(id);
+    const MARDIS_STOREFRONT_THEMES = {
+      rose:{label:'رزگلد',accent:'#ad6c88',accent2:'#d9a9bb',soft:'#fff5f8',border:'#ead3de',ink:'#684257',page:'#fcf6f9',deep:'#563447',banner:'assets/themes/mardis-banner-rose.svg'},
+      emerald:{label:'زمردی',accent:'#246b50',accent2:'#65a985',soft:'#eff8f1',border:'#d4e8da',ink:'#24563f',page:'#f4faf5',deep:'#174b39',banner:'assets/themes/mardis-banner-emerald.svg'},
+      lilac:{label:'یاسی',accent:'#6965a8',accent2:'#aaa3dc',soft:'#f5f2fc',border:'#e2def2',ink:'#514d86',page:'#faf8ff',deep:'#494574',banner:'assets/themes/mardis-banner-lilac.svg'},
+      ocean:{label:'اقیانوسی',accent:'#315d91',accent2:'#79afd4',soft:'#eff6fc',border:'#d7e6f3',ink:'#345477',page:'#f5f9fd',deep:'#203f68',banner:'assets/themes/mardis-banner-ocean.svg'},
+      caramel:{label:'کاراملی',accent:'#9a633b',accent2:'#c18a59',soft:'#fbf4eb',border:'#ecdfcf',ink:'#704c32',page:'#fffaf3',deep:'#65432f',banner:'assets/themes/mardis-banner-caramel.svg'},
+      dark:{label:'دارک لوکس',accent:'#d0ad64',accent2:'#e1c17e',soft:'#29313c',border:'#46505f',ink:'#f2e7cb',page:'#202733',deep:'#171d28',banner:'assets/themes/mardis-banner-dark.svg'}
+    };
+    function applyPublicStorefrontTheme(theme){
+      const key=Object.prototype.hasOwnProperty.call(MARDIS_STOREFRONT_THEMES,theme)?theme:'rose';
+      const p=MARDIS_STOREFRONT_THEMES[key],root=document.documentElement;
+      root.dataset.storefrontTheme=key;
+      Object.entries({ '--store-accent':p.accent,'--store-accent-2':p.accent2,'--store-soft':p.soft,'--store-border':p.border,'--store-ink':p.ink,'--store-page':p.page,'--store-deep':p.deep,'--store-banner':"url('"+p.banner+"')" }).forEach(([name,value])=>root.style.setProperty(name,value));
+      const hero=document.getElementById('mardisHomeHero');
+      if(hero&&!hero.classList.contains('mardis-custom-banner'))hero.style.backgroundImage="var(--store-banner)";
+      window.__mardisStorefrontTheme=key;
+    }
+    async function loadPublicStorefrontTheme(){
+      applyPublicStorefrontTheme('rose');
+      try{const {data,error}=await db.from('site_settings').select('value').eq('key','storefront_theme').maybeSingle();if(!error&&data?.value?.theme)applyPublicStorefrontTheme(data.value.theme);}
+      catch(error){console.warn('Storefront theme unavailable:',error?.message||error);}
+    }
+
+    loadPublicStorefrontTheme();
+    window.addEventListener('focus',loadPublicStorefrontTheme);
     const pendingMfa = { factorId: null };
 
     // Bind login immediately after Supabase client creation so later page code
@@ -2874,7 +2929,7 @@ footer a{color:#fff5f8!important}
       views.ai.innerHTML='<div class="admin-panel-card"><h3>دستیار هوشمند مردیس</h3><p class="muted">درباره فروش، سفارش‌ها، موجودی و عملکرد محصولات سؤال بپرسید.</p><div class="admin-ai-box"><textarea id="mardisAiQuestion" maxlength="1200" placeholder="مثلاً: وضعیت فروش این ماه چطور بوده و چه محصولاتی نیاز به توجه دارند؟"></textarea><button type="button" id="mardisAiAsk">پرسیدن از دستیار</button><div id="mardisAiAnswer" class="admin-ai-answer" aria-live="polite">دستیار تحلیلی داخلی آماده است؛ بدون کلید API و بدون ارسال داده به سرویس خارجی.</div><p class="admin-ai-note">این دستیار با آمار موجود فروشگاه تحلیل‌های قاعده‌محور می‌سازد و به API خارجی متصل نیست.</p></div></div>';
       views.coupons.innerHTML='<div class="admin-panel-card"><h3>مدیریت کدهای تخفیف</h3><p class="muted">کدها در دیتابیس ذخیره می‌شوند و اعتبار و سقف استفاده هنگام ثبت سفارش در سرور بررسی می‌شود.</p><form id="mardisCouponForm" class="admin-form-grid"><input id="mcCode" maxlength="40" placeholder="کد؛ مانند YALDA20" required><select id="mcType"><option value="percent">درصدی</option><option value="fixed">مبلغ ثابت (تومان)</option></select><input id="mcValue" type="number" min="0.01" step="0.01" placeholder="مقدار تخفیف" required><input id="mcMin" type="number" min="0" step="0.01" placeholder="حداقل مبلغ سفارش"><input id="mcLimit" type="number" min="1" step="1" placeholder="سقف استفاده (خالی = نامحدود)"><label>شروع اعتبار <input id="mcStart" type="datetime-local"></label><label>پایان اعتبار <input id="mcEnd" type="datetime-local"></label><label><input id="mcActive" type="checkbox" checked> فعال باشد</label><button type="submit">ذخیره کد تخفیف</button><button type="button" class="secondary" id="mcCancel">پاک‌کردن فرم</button></form><p id="mcMessage" class="muted" aria-live="polite"></p><div id="mardisCouponsTable">در حال دریافت کدها…</div></div>';
 
-      views.appearance.innerHTML='<div class="admin-panel-card"><h3>شخصی‌سازی ظاهر پنل</h3><p class="muted">یکی از تم‌های آماده را انتخاب کنید. تغییرات فقط روی پنل مدیریت اعمال می‌شود و ظاهر فروشگاه مشتریان را تغییر نمی‌دهد.</p><div class="admin-theme-grid"><button type="button" class="admin-theme-choice" data-theme-choice="rose"><span class="admin-theme-swatches"><i></i><i></i><i></i></span><b>رزگلد</b><small>صورتی، سفید و طلایی</small></button><button type="button" class="admin-theme-choice" data-theme-choice="emerald"><span class="admin-theme-swatches"><i></i><i></i><i></i></span><b>زمردی</b><small>سبز، سفید و طلایی</small></button><button type="button" class="admin-theme-choice" data-theme-choice="lilac"><span class="admin-theme-swatches"><i></i><i></i><i></i></span><b>یاسی</b><small>بنفش و یاسی روشن</small></button><button type="button" class="admin-theme-choice" data-theme-choice="ocean"><span class="admin-theme-swatches"><i></i><i></i><i></i></span><b>اقیانوسی</b><small>آبی و آبی روشن</small></button><button type="button" class="admin-theme-choice" data-theme-choice="caramel"><span class="admin-theme-swatches"><i></i><i></i><i></i></span><b>کاراملی</b><small>قهوه‌ای، کرم و بژ</small></button><button type="button" class="admin-theme-choice" data-theme-choice="dark"><span class="admin-theme-swatches"><i></i><i></i><i></i></span><b>دارک لوکس</b><small>ذغالی و طلایی</small></button></div><div class="admin-theme-preview"><div class="admin-theme-preview-top">پیش‌نمایش پنل مدیریت <span>● ● ●</span></div><div class="admin-theme-preview-body"><div class="admin-theme-preview-side">مردیس<br>نمای کلی<br>سفارش‌ها<br>تنظیمات</div><div class="admin-theme-preview-content"><strong>سلام، خوش آمدید</strong><div class="admin-theme-preview-stats"><i></i><i></i><i></i></div><span>کارت‌ها و دکمه‌ها با تم انتخابی هماهنگ می‌شوند.</span></div></div></div><p id="adminThemeMessage" class="muted" aria-live="polite">تم فعلی: رزگلد</p><div class="row admin-theme-actions"><button type="button" id="applyAdminTheme">اعمال تم انتخاب‌شده</button><button type="button" class="secondary" id="resetAdminTheme">بازگشت به تم پیش‌فرض</button></div><p class="muted">تم انتخابی به‌صورت مشترک در تنظیمات فروشگاه ذخیره می‌شود و برای همه مدیران، در همه دستگاه‌ها اعمال خواهد شد.</p></div>';
+      views.appearance.innerHTML='<div class="admin-panel-card"><h3>شخصی‌سازی ظاهر کل فروشگاه</h3><p class="muted">یکی از شش تم را انتخاب کنید؛ رنگ‌بندی فروشگاه و بنر پیش‌فرض هماهنگ با آن برای همه بازدیدکنندگان تغییر می‌کند.</p><div class="admin-theme-grid"><button type="button" class="admin-theme-choice" data-theme-choice="rose"><span class="admin-theme-swatches"><i></i><i></i><i></i></span><b>رزگلد</b><small>صورتی، سفید و طلایی</small></button><button type="button" class="admin-theme-choice" data-theme-choice="emerald"><span class="admin-theme-swatches"><i></i><i></i><i></i></span><b>زمردی</b><small>سبز، سفید و طلایی</small></button><button type="button" class="admin-theme-choice" data-theme-choice="lilac"><span class="admin-theme-swatches"><i></i><i></i><i></i></span><b>یاسی</b><small>بنفش و یاسی روشن</small></button><button type="button" class="admin-theme-choice" data-theme-choice="ocean"><span class="admin-theme-swatches"><i></i><i></i><i></i></span><b>اقیانوسی</b><small>آبی و آبی روشن</small></button><button type="button" class="admin-theme-choice" data-theme-choice="caramel"><span class="admin-theme-swatches"><i></i><i></i><i></i></span><b>کاراملی</b><small>قهوه‌ای، کرم و بژ</small></button><button type="button" class="admin-theme-choice" data-theme-choice="dark"><span class="admin-theme-swatches"><i></i><i></i><i></i></span><b>دارک لوکس</b><small>ذغالی و طلایی</small></button></div><div class="admin-theme-preview"><div class="admin-theme-preview-top">پیش‌نمایش پنل مدیریت <span>● ● ●</span></div><div class="admin-theme-preview-body"><div class="admin-theme-preview-side">مردیس<br>نمای کلی<br>سفارش‌ها<br>تنظیمات</div><div class="admin-theme-preview-content"><strong>سلام، خوش آمدید</strong><div class="admin-theme-preview-stats"><i></i><i></i><i></i></div><span>کارت‌ها و دکمه‌ها با تم انتخابی هماهنگ می‌شوند.</span></div></div></div><p id="adminThemeMessage" class="muted" aria-live="polite">تم فعلی: رزگلد</p><div class="row admin-theme-actions"><button type="button" id="applyAdminTheme">اعمال تم انتخاب‌شده</button><button type="button" class="secondary" id="resetAdminTheme">بازگشت به تم پیش‌فرض</button></div><p class="muted">تم انتخابی در تنظیمات فروشگاه ذخیره می‌شود و برای همه بازدیدکنندگان، در همه دستگاه‌ها نمایش داده خواهد شد. تصویر کمپین‌های زمان‌دارِ اختصاصی، طبق تنظیمات همان کمپین باقی می‌ماند.</p></div>';
       views.stories.innerHTML='<div class="admin-panel-card"><h3>مدیریت استوری محصولات</h3><p class="muted">عکس را مستقیم از دستگاه انتخاب و بارگذاری کنید؛ فایل در فضای عمومی product-images و پوشه stories ذخیره می‌شود. در صورت تمایل می‌توانید به‌جای آپلود، نشانی HTTPS تصویر را وارد کنید. استوری‌ها پس از ۲۴ یا ۴۸ ساعت خودکار از ویترین حذف می‌شوند.</p><form id="mardisStoryForm" class="admin-form-grid"><input id="msTitle" maxlength="70" placeholder="عنوان کوتاه استوری" required><label style="grid-column:1/-1">انتخاب عکس استوری <input id="msFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif" required></label><img id="msPreview" alt="پیش‌نمایش تصویر استوری" style="display:none;max-width:180px;max-height:220px;object-fit:contain;border:1px solid #e5e7eb;border-radius:12px;padding:5px"><input id="msImage" type="url" maxlength="1000" placeholder="یا نشانی HTTPS تصویر (اختیاری)"><select id="msProduct"><option value="">بدون اتصال به محصول</option></select><select id="msDuration"><option value="24">نمایش ۲۴ ساعته</option><option value="48">نمایش ۴۸ ساعته</option></select><label><input id="msActive" type="checkbox" checked> استوری فعال باشد</label><button type="submit">آپلود و افزودن استوری</button></form><p id="msMessage" class="muted" aria-live="polite"></p><div id="mardisStoriesAdminList" class="mardis-story-admin-list">در حال دریافت استوری‌ها…</div></div>';
       views.banner.innerHTML='<div class="admin-panel-card"><h3>مدیریت بنرهای مناسبتی و کمپین‌ها</h3><p class="muted">کمپین‌ها در site_settings با کلید homepage_campaigns ذخیره می‌شوند. بنر قدیمی homepage_banner به‌عنوان پیش‌فرض حفظ می‌شود.</p><form id="mardisCampaignForm" class="admin-form-grid"><input id="mcaTitle" maxlength="120" placeholder="عنوان بنر" required><input id="mcaSubtitle" maxlength="300" placeholder="توضیحات کوتاه"><input id="mcaButton" maxlength="50" placeholder="متن دکمه"><input id="mcaUrl" maxlength="500" placeholder="لینک دکمه؛ مانند #productsSection"><label style="grid-column:1/-1">انتخاب تصویر کمپین از گالری یا دستگاه <input id="mcaImageFile" type="file" accept="image/jpeg,image/png,image/webp"></label><img id="mcaImagePreview" alt="پیش‌نمایش تصویر کمپین" style="display:none;max-width:220px;max-height:150px;object-fit:contain;border-radius:12px"><input id="mcaImage" maxlength="1000" type="url" placeholder="یا آدرس تصویر HTTPS"><label>شروع نمایش (شمسی) <input id="mcaStart" type="text" inputmode="numeric" placeholder="۱۴۰۵/۰۹/۱۵ ۱۲:۰۰" autocomplete="off"></label><label>پایان نمایش (شمسی) <input id="mcaEnd" type="text" inputmode="numeric" placeholder="۱۴۰۵/۰۹/۲۰ ۲۳:۵۹" autocomplete="off"></label><small class="muted" style="grid-column:1/-1">قالب تاریخ: سال/ماه/روز ساعت:دقیقه — ساعت اختیاری است.</small><label>اولویت <input id="mcaPriority" type="number" min="0" max="999" value="10"></label><label><input id="mcaActive" type="checkbox" checked> کمپین فعال باشد</label><button id="mcaSave" type="submit">ذخیره کمپین</button><button id="mcaCancel" type="button" class="secondary">پاک‌کردن فرم</button></form><p id="mcaMessage" class="muted" aria-live="polite"></p><div id="mardisCampaignAdminList" class="mardis-campaign-admin-list">در حال دریافت کمپین‌ها…</div></div><div class="admin-panel-card"><h3>بنر پیش‌فرض</h3><p class="muted">وقتی کمپین زمان‌بندی‌شده‌ای فعال نباشد، این بنر نمایش داده می‌شود.</p><form id="mardisBannerForm" class="admin-form-grid"><input id="mbTitle" maxlength="120" placeholder="عنوان بنر"><input id="mbSubtitle" maxlength="300" placeholder="زیرعنوان بنر"><input id="mbButton" maxlength="50" placeholder="متن دکمه"><input id="mbUrl" maxlength="500" placeholder="آدرس دکمه؛ مانند #productsSection"><label style="grid-column:1/-1">انتخاب تصویر بنر از گالری یا دستگاه <input id="mbImageFile" type="file" accept="image/jpeg,image/png,image/webp"></label><img id="mbImagePreview" alt="پیش‌نمایش تصویر بنر" style="display:none;max-width:220px;max-height:150px;object-fit:contain;border-radius:12px"><input id="mbImage" maxlength="1000" placeholder="یا آدرس تصویر HTTPS (اختیاری)"><label><input id="mbActive" type="checkbox" checked> نمایش بنر پیش‌فرض فعال باشد</label><button type="submit">ذخیره بنر پیش‌فرض</button></form><p id="mbMessage" class="muted" aria-live="polite"></p></div>';
       cards.forEach(card=>{
@@ -2912,30 +2967,31 @@ footer a{color:#fff5f8!important}
         panel.style.setProperty('--admin-ink',palette.ink);
         panel.style.setProperty('--admin-sidebar',palette.sidebar);
         selectedAdminTheme = theme in adminThemePalettes ? theme : 'rose';
+        applyPublicStorefrontTheme(selectedAdminTheme);
         main.querySelectorAll('[data-theme-choice]').forEach(choice => {
           choice.classList.toggle('selected',choice.dataset.themeChoice===selectedAdminTheme);
           choice.setAttribute('aria-pressed',String(choice.dataset.themeChoice===selectedAdminTheme));
         });
         const message=$('adminThemeMessage');
-        if(message) message.textContent='تم فعلی: '+palette.label;
+        if(message) message.textContent='تم فعلی فروشگاه: '+palette.label;
         if(save) saveSharedAdminTheme(selectedAdminTheme,palette.label);
       }
       async function saveSharedAdminTheme(theme,label) {
         const message=$('adminThemeMessage');
         if(message) message.textContent='در حال ذخیره تم مشترک…';
-        const {error}=await db.from('site_settings').upsert({key:'admin_panel_theme',value:{theme},updated_at:new Date().toISOString()},{onConflict:'key'});
+        const {error}=await db.from('site_settings').upsert({key:'storefront_theme',value:{theme},updated_at:new Date().toISOString()},{onConflict:'key'});
         if(error) {
           if(message) message.textContent='ذخیره تم انجام نشد: '+error.message;
           if(typeof adminToast==='function') adminToast('ذخیره تم مشترک ناموفق بود.');
           await loadSharedAdminTheme();
           return false;
         }
-        if(message) message.textContent='تم مشترک همه مدیران: '+label;
-        if(typeof adminToast==='function') adminToast('تم '+label+' برای همه مدیران ذخیره شد.');
+        if(message) message.textContent='تم مشترک فروشگاه برای همه بازدیدکنندگان: '+label;
+        if(typeof adminToast==='function') adminToast('تم '+label+' برای کل فروشگاه ذخیره شد.');
         return true;
       }
       async function loadSharedAdminTheme() {
-        const {data,error}=await db.from('site_settings').select('value').eq('key','admin_panel_theme').maybeSingle();
+        const {data,error}=await db.from('site_settings').select('value').eq('key','storefront_theme').maybeSingle();
         if(error) {
           const message=$('adminThemeMessage');
           if(message) message.textContent='دریافت تم مشترک ممکن نشد؛ تم پیش‌فرض نمایش داده شد.';
