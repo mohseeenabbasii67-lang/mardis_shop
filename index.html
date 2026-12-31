@@ -1627,6 +1627,20 @@ footer a{color:#fff5f8!important}
 }
 </style>
 
+
+<style id="mardis-horizontal-products">
+  .mardis-carousel-controls{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin:0 0 12px}
+  .mardis-carousel-controls span{margin-inline:auto}
+  .mardis-carousel-controls button{width:40px;height:40px;flex:0 0 40px;padding:0;margin:0;border-radius:50%;font-size:25px;line-height:1;background:linear-gradient(135deg,#d99bb2,#b87592);color:#fff}
+  #products.mardis-products-track{display:flex;flex-wrap:nowrap;gap:16px;overflow-x:auto;overflow-y:hidden;padding:5px 2px 16px;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-inline:contain;scrollbar-width:thin;direction:rtl}
+  #products.mardis-products-track>.product{flex:0 0 clamp(220px,24%,270px);scroll-snap-align:start;min-width:0}
+  #products.mardis-products-track>p{flex:0 0 100%}
+  #products.mardis-products-track::-webkit-scrollbar{height:7px}
+  #products.mardis-products-track::-webkit-scrollbar-thumb{background:#d5a2b5;border-radius:10px}
+  @media(max-width:600px){#products.mardis-products-track>.product{flex-basis:76%;}.mardis-carousel-controls span{font-size:11px}}
+  @media(prefers-reduced-motion:reduce){#products.mardis-products-track{scroll-behavior:auto}}
+</style>
+
 </head>
 <body>
   <div class="topbar"><span>پشتیبانی مردیس‌شاپ: ۰۹۳۳۷۲۲۴۵۰۰ | ۰۹۳۶۹۴۳۶۵۶۲</span><span>ارسال به تمام شهرهای ایران</span><span>فروشگاه آنلاین مردیس</span></div>
@@ -1680,7 +1694,7 @@ footer a{color:#fff5f8!important}
     </select>
   </label>
 </div>
-<div id="products" class="grid"><p>در حال دریافت محصولات…</p></div></section>
+<div class="mardis-carousel-controls" aria-label="کنترل نمایش افقی محصولات"><button type="button" id="mardisProductsPrev" aria-label="محصولات قبلی">‹</button><span class="muted">برای دیدن محصولات بیشتر، افقی حرکت کنید</span><button type="button" id="mardisProductsNext" aria-label="محصولات بعدی">›</button></div><div id="products" class="grid mardis-products-track"><p>در حال دریافت محصولات…</p></div></section>
 <div id="productDialog" class="product-dialog hidden" role="dialog" aria-modal="true" aria-labelledby="dialogProductName">
   <div class="product-dialog-panel">
     <button type="button" id="closeProductDialog" class="dialog-close" aria-label="بستن">×</button>
@@ -2341,6 +2355,7 @@ footer a{color:#fff5f8!important}
       else if (sort === 'name') filtered.sort((a,b) => String(a.name || '').localeCompare(String(b.name || ''), 'fa'));
       else filtered.sort((a,b) => new Date(b.created_at || 0)-new Date(a.created_at || 0));
       $('products').innerHTML = filtered.length ? filtered.map(productCard).join('') : '<p>محصولی مطابق فیلترهای انتخاب‌شده پیدا نشد.</p>';
+      $('products').scrollLeft = 0;
       const count = $('productsCount');
       if (count) count.textContent = `${filtered.length.toLocaleString('fa-IR')} کالا`;
       renderCart();
@@ -2349,6 +2364,42 @@ footer a{color:#fff5f8!important}
     $('categoryFilter').addEventListener('change', renderProducts);
     $('availabilityFilter').addEventListener('change', renderProducts);
     $('sortProducts').addEventListener('change', renderProducts);
+
+    const mardisTrack = $('products');
+    const mardisPrev = $('mardisProductsPrev');
+    const mardisNext = $('mardisProductsNext');
+    const mardisReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let mardisCarouselTimer = null;
+    let mardisCarouselPaused = false;
+    function moveMardisProducts(direction) {
+      if (!mardisTrack) return;
+      const card = mardisTrack.querySelector('.product');
+      const step = card ? card.getBoundingClientRect().width + 16 : 260;
+      const max = Math.max(0, mardisTrack.scrollWidth - mardisTrack.clientWidth);
+      if (direction > 0 && mardisTrack.scrollLeft >= max - 8) {
+        mardisTrack.scrollTo({left: 0, behavior: mardisReducedMotion ? 'auto' : 'smooth'});
+      } else if (direction < 0 && mardisTrack.scrollLeft <= 8) {
+        mardisTrack.scrollTo({left: max, behavior: mardisReducedMotion ? 'auto' : 'smooth'});
+      } else {
+        mardisTrack.scrollBy({left: direction * step, behavior: mardisReducedMotion ? 'auto' : 'smooth'});
+      }
+    }
+    function stopMardisCarousel() { mardisCarouselPaused = true; }
+    function startMardisCarousel() { mardisCarouselPaused = false; }
+    mardisPrev?.addEventListener('click', () => moveMardisProducts(-1));
+    mardisNext?.addEventListener('click', () => moveMardisProducts(1));
+    mardisTrack?.addEventListener('mouseenter', stopMardisCarousel);
+    mardisTrack?.addEventListener('mouseleave', startMardisCarousel);
+    mardisTrack?.addEventListener('focusin', stopMardisCarousel);
+    mardisTrack?.addEventListener('focusout', startMardisCarousel);
+    mardisTrack?.addEventListener('touchstart', stopMardisCarousel, {passive:true});
+    mardisTrack?.addEventListener('touchend', () => setTimeout(startMardisCarousel, 1800), {passive:true});
+    if (!mardisReducedMotion) {
+      mardisCarouselTimer = setInterval(() => {
+        if (!mardisCarouselPaused && mardisTrack?.querySelector('.product')) moveMardisProducts(1);
+      }, 3600);
+    }
+
 
 
     function openProductDetails(productId, activeIndex = 0) {
