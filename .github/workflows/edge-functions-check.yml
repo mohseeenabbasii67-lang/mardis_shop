@@ -104,4 +104,5 @@ jobs:
               RAISE EXCEPTION 'authenticated must not execute payment RPC directly';
             END IF;
           END;
+          $;
           SQL
