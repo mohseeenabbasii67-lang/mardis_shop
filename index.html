@@ -1994,6 +1994,36 @@ footer strong,footer h2{color:var(--store-soft)!important}
 .store-theme-grid small{color:#766b72}
 @media(min-width:760px){.store-theme-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:420px){.store-theme-grid{grid-template-columns:1fr}}
+
+/* Final preview override: preserve the complete embedded banner artwork on every screen */
+#mardisHomeHero{
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  aspect-ratio:auto!important;
+  padding:0!important;
+  overflow:hidden!important;
+  background-color:#ead1c2!important;
+  background-image:none!important;
+}
+#mardisHomeHero > .mardis-banner-art{
+  display:block!important;
+  width:100%!important;
+  max-width:100%!important;
+  height:auto!important;
+  aspect-ratio:auto!important;
+  object-fit:contain!important;
+  object-position:center!important;
+}
+#mardisHomeHero > .hero-copy,
+#mardisHomeHero > .hero-art,
+#mardisHomeHero > .hero-points{display:none!important}
+@media(max-width:600px){
+  #mardisHomeHero{border-radius:14px!important}
+  #mardisHomeHero > .mardis-banner-art{width:100%!important;height:auto!important;object-fit:contain!important}
+}
+
 </style>
 
 </head>
