@@ -20,7 +20,7 @@ function secretKey(): string | null {
   return Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || null;
 }
 async function rateLimit(url: string, key: string, req: Request, scope: string, limit: number): Promise<boolean | null> {
-  const ip = req.headers.get("cf-connecting-ip") || (req.headers.get("x-forwarded-for") || "").split(",")[0].trim();
+  const ip = req.headers.get("cf-connecting-ip")?.trim() || "";
   if (!ip) return null;
   const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(key + ":" + scope + ":" + ip));
   const hash = Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, "0")).join("");
