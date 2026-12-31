@@ -83,8 +83,7 @@ async function consumeRateLimit(
 ): Promise<boolean | null> {
   // Prefer the platform-provided client IP header; the first forwarded address
   // is used only as the existing Supabase deployment fallback.
-  const ip = req.headers.get("cf-connecting-ip") ||
-    (req.headers.get("x-forwarded-for") || "").split(",")[0].trim();
+  const ip = req.headers.get("cf-connecting-ip")?.trim() || "";
   if (!ip) return null;
 
   const digest = await crypto.subtle.digest(
