@@ -54,8 +54,6 @@ button:disabled{opacity:.65;cursor:wait}
   const button = $('trackOrderButton');
   const message = $('trackingLookupMessage');
   const resultBox = $('trackingLookupResult');
-  let supabaseClient = null;
-
   const normalizeDigits = value => String(value ?? '')
     .replace(/[۰-۹]/g, d => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)))
     .replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
