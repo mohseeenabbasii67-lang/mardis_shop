@@ -574,6 +574,12 @@ nav[aria-label="منوی اصلی"] a:hover{filter:brightness(1.12);transform:tr
   }
 }
 
+
+    /* Preview: pink, emerald and muted-gold branded banner */
+    #mardisHomeHero{display:block;min-height:0;padding:0;overflow:hidden;border-radius:24px;background:#f4c3ce;box-shadow:0 18px 42px #7d40501c}
+    #mardisHomeHero .mardis-banner-art{display:block;width:100%;height:auto;aspect-ratio:1600/520;object-fit:cover}
+    #mardisHomeHero .hero-copy,#mardisHomeHero .hero-art,#mardisHomeHero .hero-points{display:none!important}
+    @media(max-width:600px){#mardisHomeHero{padding:0;min-height:0}#mardisHomeHero .mardis-banner-art{aspect-ratio:1600/620;object-fit:cover}}
 </style>
 
 <style id="admin-toggle-feedback">
@@ -2009,11 +2015,10 @@ footer strong,footer h2{color:var(--store-soft)!important}
 
 </nav>
   <main class="wrap">
-    <section class="hero" id="mardisHomeHero">
-      <div class="hero-art" aria-hidden="true"><span class="hero-orbit orbit-one"></span><span class="hero-orbit orbit-two"></span><span class="hero-monogram">M</span><small>MARDIS SHOP</small></div>
-      <div class="hero-copy"><span class="eyebrow">به فروشگاه مردیس خوش آمدید</span><h2>انتخابی ساده،<br>خریدی مطمئن‌تر</h2><p>محصولات متنوع را ببینید، مشخصات و موجودی را بررسی کنید و سفارش خود را به‌آسانی ثبت کنید.</p><a class="hero-btn" href="#productsSection">مشاهده محصولات <span aria-hidden="true">←</span></a>
-      </div>
-      <div class="hero-points"><span>مشاهده موجودی کالا</span><span>ثبت سفارش آسان</span><span>پشتیبانی تلفنی و واتساپ</span></div>
+    <section class="hero" id="mardisHomeHero" aria-label="بنر مردیس شاپ">
+      <img class="mardis-banner-art" src="assets/mardis-pink-emerald-banner.svg" alt="MARDIS SHOP؛ مردیس شاپ انتخابی هوشمندانه برای خریدی بهتر؛ ضمانت کیفیت، پشتیبانی واقعی، ارسال سریع و پرداخت امن">
+      <div class="hero-copy" aria-hidden="true"><span class="eyebrow">مردیس شاپ</span><h2>MARDIS SHOP</h2><p>مردیس شاپ انتخابی هوشمندانه برای خریدی بهتر</p><a class="hero-btn" href="#productsSection">مشاهده محصولات</a></div>
+      <div class="hero-art" aria-hidden="true"></div><div class="hero-points" aria-hidden="true"></div>
 </section>
 
     <section class="mardis-stories" id="mardisStoriesSection" aria-label="استوری محصولات جدید">
