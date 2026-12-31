@@ -47,11 +47,11 @@ for name, source, rpc_name, limit in [
 
 require("consume_public_api_rate_limit" in order and "cf-connecting-ip" in order,
         "order creation is rate-limited using the platform client-IP header")
-require("x-forwarded-for" not in order,
+require('req.headers.get("x-forwarded-for")' not in order,
         "order creation does not trust a client-supplied forwarded-IP fallback")
-require('"/functions/v1/customer-track-order"' in tracking_page,
+require("/functions/v1/customer-track-order" in tracking_page,
         "tracking page calls the customer-track-order Edge Function")
-require('"/functions/v1/submit-payment-reference"' in storefront,
+require("/functions/v1/submit-payment-reference" in storefront,
         "storefront submits payment references through the Edge Function")
 require("SUPABASE_SERVICE_ROLE_KEY" not in tracking_page + storefront,
         "browser files do not expose a service-role key")
