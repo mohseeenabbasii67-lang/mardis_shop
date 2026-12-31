@@ -12,7 +12,10 @@ DECLARE
     v_phone text;
 BEGIN
     v_reference := left(trim(coalesce(p_reference, '')), 100);
-    v_phone := regexp_replace(coalesce(p_phone, ''), '[^0-9]', '', 'g');
+    v_phone := regexp_replace(
+        translate(coalesce(p_phone, ''), '۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩', '01234567890123456789'),
+        '[^0-9]', '', 'g'
+    );
 
     IF p_order_id IS NULL OR p_order_id <= 0 THEN
         RETURN jsonb_build_object('success', false, 'error', 'شناسه سفارش معتبر نیست.');
@@ -26,7 +29,10 @@ BEGIN
       INTO v_order
       FROM public.orders
      WHERE id = p_order_id
-       AND regexp_replace(coalesce(phone, ''), '[^0-9]', '', 'g') = v_phone
+       AND regexp_replace(
+           translate(coalesce(phone, ''), '۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩', '01234567890123456789'),
+           '[^0-9]', '', 'g'
+       ) = v_phone
      FOR UPDATE;
 
     IF NOT FOUND THEN
