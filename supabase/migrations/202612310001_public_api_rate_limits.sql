@@ -10,6 +10,9 @@ create table if not exists private.public_api_rate_limit_attempts (
 create index if not exists public_api_rate_limit_attempts_key_created_idx
   on private.public_api_rate_limit_attempts (key_hash, created_at desc);
 
+create index if not exists public_api_rate_limit_attempts_created_idx
+  on private.public_api_rate_limit_attempts (created_at);
+
 create or replace function public.consume_public_api_rate_limit(
   p_key_hash text,
   p_limit integer,
