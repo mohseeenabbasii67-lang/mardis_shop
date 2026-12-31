@@ -3070,14 +3070,27 @@ footer strong,footer h2{color:var(--store-soft)!important}
         setMessage($('paymentReferenceMessage'), 'کد پیگیری معتبر را وارد کنید.', 'error'); return;
       }
       const button = $('submitPaymentReference'); button.disabled = true;
-      const { data, error } = await db.rpc('submit_order_payment_reference', {
-        p_order_id: activePaymentOrderId,
-        p_phone: activePaymentPhone,
-        p_reference: reference
-      });
-      button.disabled = false;
-      if (error || data?.success !== true) {
-        setMessage($('paymentReferenceMessage'), 'ثبت کد پیگیری انجام نشد. ' + (error?.message || data?.error || ''), 'error'); return;
+      try {
+        const response = await fetch(SUPABASE_URL + '/functions/v1/submit-payment-reference', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'apikey': SUPABASE_ANON_KEY
+          },
+          body: JSON.stringify({
+            order_id: activePaymentOrderId,
+            phone: activePaymentPhone,
+            reference
+          })
+        });
+        const data = await response.json().catch(() => null);
+        if (!response.ok || data?.success !== true) {
+          setMessage($('paymentReferenceMessage'), 'ثبت کد پیگیری انجام نشد. ' + (data?.error || ''), 'error'); return;
+        }
+      } catch (error) {
+        setMessage($('paymentReferenceMessage'), 'ارتباط با سرور برقرار نشد. دوباره تلاش کنید.', 'error'); return;
+      } finally {
+        button.disabled = false;
       }
       setMessage($('paymentReferenceMessage'), 'کد پیگیری ثبت شد و در انتظار بررسی مدیر است.', 'success');
       $('paymentReference').value = '';
