@@ -123,7 +123,9 @@ jobs:
             (3, '09123456789', 'pending_review', 'existing-pending-ref'),
             (4, '09123456789', 'paid', 'paid-ref'),
             (5, '09123456789', 'cancelled', 'cancelled-ref'),
-            (6, '09123456789', NULL, 'null-status-ref');
+            (6, '09123456789', NULL, 'null-status-ref'),
+            (7, '۰۹۱۲۳۴۵۶۷۸۹', 'unpaid', NULL),
+            (8, '09123456789', 'unpaid', NULL);
           DO $payment_test$
           DECLARE
             result jsonb;
@@ -152,6 +154,11 @@ jobs:
             result := public.submit_order_payment_reference(6, '09123456789', 'replacement-ref-666');
             IF result->>'success' <> 'false' THEN RAISE EXCEPTION 'null payment state must fail closed'; END IF;
             IF (SELECT payment_reference FROM public.orders WHERE id=6) <> 'null-status-ref' THEN RAISE EXCEPTION 'null-state reference must remain unchanged'; END IF;
+
+            result := public.submit_order_payment_reference(7, '09123456789', 'persian-phone-777');
+            IF result->>'success' <> 'true' THEN RAISE EXCEPTION 'ASCII phone should match Persian-stored phone'; END IF;
+            result := public.submit_order_payment_reference(8, '۰۹۱۲۳۴۵۶۷۸۹', 'arabic-phone-888');
+            IF result->>'success' <> 'true' THEN RAISE EXCEPTION 'Persian phone should match ASCII-stored phone'; END IF;
           END;
           $payment_test$;
           SQL
