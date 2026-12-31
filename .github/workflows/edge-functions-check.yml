@@ -70,7 +70,13 @@ jobs:
             phone text NOT NULL,
             payment_status text,
             payment_reference text,
-            payment_submitted_at timestamptz
+            payment_submitted_at timestamptz,
+            order_code text,
+            status text,
+            total_amount numeric,
+            tracking_number text,
+            shipped_at timestamptz,
+            shipping_provider text
           );
           CREATE FUNCTION public.customer_track_order(text, text) RETURNS jsonb LANGUAGE sql AS 'SELECT ''{}''::jsonb';
           CREATE FUNCTION public.submit_order_payment_reference(bigint, text, text) RETURNS jsonb LANGUAGE sql AS 'SELECT ''{}''::jsonb';
@@ -80,6 +86,7 @@ jobs:
           psql -v ON_ERROR_STOP=1 -f supabase/migrations/202612310001_public_api_rate_limits.sql
           psql -v ON_ERROR_STOP=1 -f supabase/migrations/202612310002_lockdown_customer_rpcs.sql
           psql -v ON_ERROR_STOP=1 -f supabase/migrations/202612310003_prevent_payment_reference_overwrite.sql
+          psql -v ON_ERROR_STOP=1 -f supabase/migrations/202612310004_tracking_payment_details.sql
       - name: Verify rate-limit behavior and privileges
         run: |
           psql -v ON_ERROR_STOP=1 <<'SQL'
@@ -113,6 +120,25 @@ jobs:
             END IF;
           END;
           $rate_test$;
+          SQL
+      - name: Verify customer tracking response fields
+        run: |
+          psql -v ON_ERROR_STOP=1 <<'SQL'
+          INSERT INTO public.orders
+            (id, phone, payment_status, order_code, status, total_amount, tracking_number, shipped_at, shipping_provider)
+          VALUES
+            (10, '09123456789', 'pending_review', '1405001', 'shipped', 125000, 'TRK-12345', now(), 'post');
+          DO $tracking_test$
+          DECLARE
+            result jsonb;
+          BEGIN
+            result := public.customer_track_order('1405001', '۰۹۱۲۳۴۵۶۷۸۹');
+            IF result->>'success' <> 'true' THEN RAISE EXCEPTION 'tracking lookup should succeed'; END IF;
+            IF result->>'payment_status' <> 'pending_review' THEN RAISE EXCEPTION 'tracking response must include payment status'; END IF;
+            IF result->>'created_at' IS NULL THEN RAISE EXCEPTION 'tracking response must include creation date'; END IF;
+            IF result->>'tracking_number' <> 'TRK-12345' THEN RAISE EXCEPTION 'tracking number should be returned'; END IF;
+          END;
+          $tracking_test$;
           SQL
       - name: Verify payment-reference state transitions
         run: |
