@@ -95,7 +95,7 @@ async function consumeRateLimit(
     .map((byte) => byte.toString(16).padStart(2, "0")).join("");
 
   const response = await fetch(
-    `${supabaseUrl.replace(/\/+$/+$/, "")}/rest/v1/rpc/consume_public_api_rate_limit`,
+    `${supabaseUrl.replace(/\/+$/, "")}/rest/v1/rpc/consume_public_api_rate_limit`,
     {
       method: "POST",
       headers: {
