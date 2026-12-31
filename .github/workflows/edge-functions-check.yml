@@ -34,6 +34,14 @@ jobs:
           deno check supabase/functions/submit-payment-receipt/index.ts
           deno check supabase/functions/mardis-ai/index.ts
 
+  public-edge-contract-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify public endpoint wiring and security contracts
+        run: python3 scripts/check-public-edge-contracts.py
+
   migration-check:
     runs-on: ubuntu-latest
     services:
