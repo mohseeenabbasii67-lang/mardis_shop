@@ -2919,6 +2919,8 @@ footer a{color:#fff5f8!important}
           item.setAttribute('aria-pressed',String(item===choice));
         });
         const palette=adminThemePalettes[selectedAdminTheme];
+        const preview=main.querySelector('.admin-theme-preview');
+        if(preview){preview.style.setProperty('--admin-sidebar',palette.sidebar);preview.style.setProperty('--admin-soft',palette.soft);preview.style.setProperty('--admin-border',palette.border);preview.style.setProperty('--admin-ink',palette.ink);}
         const message=$('adminThemeMessage');
         if(message) message.textContent='تم انتخاب‌شده برای پیش‌نمایش: '+palette.label+'؛ برای ذخیره روی «اعمال تم انتخاب‌شده» بزنید.';
       }));
