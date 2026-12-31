@@ -3546,6 +3546,7 @@ footer strong,footer h2{color:var(--store-soft)!important}
     }
     function renderMardisCampaign(c){
       const hero=$('mardisHomeHero');if(!hero||!c)return;
+      hero.querySelector('.hero-copy')?.removeAttribute('aria-hidden');
       hero.classList.remove('mardis-banner-inactive');
       const title=hero.querySelector('.hero-copy h2'),sub=hero.querySelector('.hero-copy p'),eyebrow=hero.querySelector('.hero-copy .eyebrow'),button=hero.querySelector('.hero-btn'),art=hero.querySelector('.hero-art');
       const campaignText=[c.title,c.subtitle,c.eyebrow].filter(Boolean).join(' ');
@@ -3597,13 +3598,23 @@ footer strong,footer h2{color:var(--store-soft)!important}
       renderMardisCampaignDots(items,mardisCampaignIndex);
       return true;
     }
+    function resetMardisCampaignDisplay(){
+      const hero=$('mardisHomeHero');if(!hero)return;
+      hero.classList.remove('mardis-norouz-banner');
+      delete hero.dataset.season;hero.dataset.campaignImage='false';
+      hero.style.removeProperty('background-image');
+      hero.style.removeProperty('background-size');
+      hero.style.removeProperty('background-position');
+      hero.querySelector('.hero-copy')?.removeAttribute('aria-hidden');
+      hero.querySelector('.hero-copy .eyebrow')?.classList.remove('mardis-latin-script');
+    }
     async function refreshMardisCampaigns(){
       try{mardisCampaigns=await readMardisCampaigns();}catch(error){console.warn('Campaign settings unavailable:',error.message);return;}
-      if(!showMardisCampaign(0))await loadPublicMardisBanner();
+      if(!showMardisCampaign(0)){resetMardisCampaignDisplay();await loadPublicMardisBanner();}
       if(mardisCampaignTimer)clearInterval(mardisCampaignTimer);
       mardisCampaignTimer=setInterval(()=>{
         const items=activeMardisCampaigns();
-        if(!items.length){loadPublicMardisBanner().catch(()=>{});return;}
+        if(!items.length){resetMardisCampaignDisplay();loadPublicMardisBanner().catch(()=>{});return;}
         if(items.length>1)showMardisCampaign(mardisCampaignIndex+1);
       },5000);
     }
