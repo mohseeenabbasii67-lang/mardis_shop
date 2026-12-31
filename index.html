@@ -2901,7 +2901,7 @@ footer a{color:#fff5f8!important}
         caramel: { label:'کاراملی', accent:'#9a633b', accent2:'#c18a59', soft:'#fbf4eb', border:'#ecdfcf', ink:'#704c32', sidebar:'linear-gradient(160deg,#65432f,#9a633b 62%,#c8a477)' },
         dark: { label:'دارک لوکس', accent:'#d0ad64', accent2:'#e1c17e', soft:'#303744', border:'#46505f', ink:'#f2e7cb', sidebar:'linear-gradient(160deg,#171d28,#303744 62%,#80663b)' }
       };
-      let selectedAdminTheme = localStorage.getItem('mardis_admin_theme') || 'rose';
+      let selectedAdminTheme = 'rose';
       function applyAdminTheme(theme, save) {
         const palette = adminThemePalettes[theme] || adminThemePalettes.rose;
         panel.dataset.adminTheme = theme in adminThemePalettes ? theme : 'rose';
@@ -2927,6 +2927,7 @@ footer a{color:#fff5f8!important}
         if(error) {
           if(message) message.textContent='ذخیره تم انجام نشد: '+error.message;
           if(typeof adminToast==='function') adminToast('ذخیره تم مشترک ناموفق بود.');
+          await loadSharedAdminTheme();
           return false;
         }
         if(message) message.textContent='تم مشترک همه مدیران: '+label;
