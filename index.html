@@ -3370,18 +3370,25 @@ footer strong,footer h2{color:var(--store-soft)!important}
       if (!activePaymentOrderId || !activePaymentPhone || reference.length < 4) {
         setMessage($('paymentReferenceMessage'), 'کد پیگیری معتبر را وارد کنید.', 'error'); return;
       }
-      const button = $('submitPaymentReference'); button.disabled = true;
-      const { data, error } = await db.rpc('submit_order_payment_reference', {
-        p_order_id: activePaymentOrderId,
-        p_phone: activePaymentPhone,
-        p_reference: reference
-      });
-      button.disabled = false;
-      if (error || data?.success !== true) {
-        setMessage($('paymentReferenceMessage'), 'ثبت کد پیگیری انجام نشد. ' + (error?.message || data?.error || ''), 'error'); return;
+      const button = $('submitPaymentReference');
+      button.disabled = true;
+      try {
+        const { data, error } = await db.rpc('submit_order_payment_reference', {
+          p_order_id: activePaymentOrderId,
+          p_phone: activePaymentPhone,
+          p_reference: reference
+        });
+        if (error || data?.success !== true) {
+          setMessage($('paymentReferenceMessage'), 'ثبت کد پیگیری انجام نشد. ' + (error?.message || data?.error || ''), 'error');
+          return;
+        }
+        setMessage($('paymentReferenceMessage'), 'کد پیگیری ثبت شد و در انتظار بررسی مدیر است.', 'success');
+        $('paymentReference').value = '';
+      } catch (error) {
+        setMessage($('paymentReferenceMessage'), 'ارتباط با سرور برقرار نشد. اتصال اینترنت را بررسی و دوباره تلاش کنید.', 'error');
+      } finally {
+        button.disabled = false;
       }
-      setMessage($('paymentReferenceMessage'), 'کد پیگیری ثبت شد و در انتظار بررسی مدیر است.', 'success');
-      $('paymentReference').value = '';
     });
     function closeOrderConfirmation() {
       $('orderConfirmation').classList.add('hidden');
