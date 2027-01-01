@@ -58,6 +58,8 @@ require("/functions/v1/customer-track-order" in tracking_page,
         "tracking page calls the tracking Edge Function")
 require("/functions/v1/submit-payment-reference" in storefront,
         "storefront submits payment references through the Edge Function")
+require("result?.success !== true" in storefront and "result.order_id === undefined" in storefront,
+        "checkout requires explicit server confirmation and order ID before clearing the cart")
 for name, source, limit in [
     ("order creation", order, "64 * 1024"),
     ("customer tracking", tracking, "8 * 1024"),
