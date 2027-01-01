@@ -1651,7 +1651,7 @@ footer a{color:#fff5f8!important}
   #products.mardis-products-track.mardis-list-view>.product .product-actions{max-width:360px}
   #products.mardis-products-track.mardis-list-view>.product .product-description{-webkit-line-clamp:3}
   #products.mardis-products-track.mardis-list-view~.mardis-carousel-controls{display:none}
-  .mardis-catalog-toolbar:has(+ #products.mardis-list-view) .mardis-carousel-controls{display:none}
+  .mardis-catalog-toolbar.mardis-list-mode .mardis-carousel-controls{display:none}
   @media(max-width:600px){
     .mardis-catalog-toolbar{align-items:stretch}
     .mardis-view-switch{width:100%}
@@ -3082,6 +3082,7 @@ footer strong,footer h2{color:var(--store-soft)!important}
     function setMardisCatalogView(view) {
       const isList = view === 'list';
       mardisTrack?.classList.toggle('mardis-list-view', isList);
+      document.querySelector('.mardis-catalog-toolbar')?.classList.toggle('mardis-list-mode', isList);
       mardisGridView?.classList.toggle('active', !isList);
       mardisListView?.classList.toggle('active', isList);
       mardisGridView?.setAttribute('aria-pressed', String(!isList));
