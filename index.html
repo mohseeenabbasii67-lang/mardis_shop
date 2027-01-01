@@ -3553,8 +3553,8 @@ footer strong,footer h2{color:var(--store-soft)!important}
     }
     function validCampaignButtonUrl(value){
       const raw=String(value||'').trim();
-      if(/^#[A-Za-z][\\w:.-]*$/.test(raw))return true;
-      if(raw.startsWith('/')&&!raw.startsWith('//')&&!/[\\r\\n]/.test(raw))return true;
+      if(/^#[A-Za-z][\w:.-]*$/.test(raw))return true;
+      if(raw.startsWith('/')&&!raw.startsWith('//')&&!/[\r\n]/.test(raw))return true;
       try{const url=new URL(raw);return url.protocol==='https:'&&!url.username&&!url.password;}catch(_){return false;}
     }
     function campaignIsInWindow(c,now=Date.now()){
