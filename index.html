@@ -2435,7 +2435,7 @@ footer strong,footer h2{color:var(--store-soft)!important}
   .topbar { padding: 5px 10px !important; min-height: 28px; }
   header {
     display: grid !important;
-    grid-template-columns: auto auto minmax(0,1fr) !important;
+    grid-template-columns: auto auto minmax(88px,1fr) !important;
     grid-template-rows: auto auto !important;
     gap: 7px 8px !important;
     padding: 8px 12px !important;
@@ -2443,18 +2443,13 @@ footer strong,footer h2{color:var(--store-soft)!important}
   header .brand { grid-column: 1 / -1 !important; grid-row: 1 !important; min-width: 0; }
   header .header-actions { display: contents !important; }
   header #openCartButton { grid-column: 1 !important; grid-row: 2 !important; min-width: 0 !important; }
-  header #adminToggle { grid-column: 2 !important; grid-row: 2 !important; min-width: 0 !important; }
+  header #adminToggle { grid-column: 2 !important; grid-row: 2 !important; min-width: 0 !important; white-space: nowrap !important; }
   header .searchbox {
     grid-column: 3 !important; grid-row: 2 !important;
     justify-self: stretch !important; width: 100% !important;
     max-width: none !important; min-width: 0 !important;
-  }
-  header .searchbox {
-    grid-column: 3 !important; grid-row: 2 !important;
-    justify-self: stretch !important;
-    width: 100% !important; max-width: none !important;
-    min-width: 0 !important; min-height: 36px !important;
-    height: 36px !important; border-radius: 10px !important;
+    min-height: 36px !important; height: 36px !important;
+    border-radius: 10px !important;
   }
   header .searchbox input {
     width: 100% !important; min-width: 0 !important;
@@ -2463,11 +2458,9 @@ footer strong,footer h2{color:var(--store-soft)!important}
   header .searchbox input::placeholder { font-size: 10px; }
   header .searchbox .search-icon { padding: 4px 7px !important; }
   header .searchbox .search-icon svg { width: 16px; height: 16px; }
-  header .header-actions { display: contents !important; }
   header .header-actions button { margin: 0 !important; min-height: 36px; padding: 7px 9px !important; font-size: 11px !important; }
   header #openCartButton { gap: 5px !important; }
   header #openCartButton svg { width: 19px !important; height: 19px !important; }
-  header #adminToggle { white-space: nowrap !important; }
   nav[aria-label="منوی اصلی"] { min-height: 39px !important; padding-top: 0 !important; padding-bottom: 0 !important; }
   nav[aria-label="منوی اصلی"] a { padding-top: 9px !important; padding-bottom: 9px !important; }
   .wrap { margin-top: 7px !important; }
@@ -2532,7 +2525,7 @@ footer strong,footer h2{color:var(--store-soft)!important}
   }
 }
 @media (max-width: 380px) {
-  header { grid-template-columns: auto auto minmax(0,1fr) !important; gap: 6px !important; }
+  header { grid-template-columns: auto auto minmax(88px,1fr) !important; gap: 6px !important; }
   header .searchbox { width: 100% !important; }
   #mardisHomeHero { padding: 12px 10px !important; }
   #products.mardis-products-track > .product {
