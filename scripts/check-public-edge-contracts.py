@@ -87,25 +87,3 @@ require("grant execute on function public.consume_public_api_rate_limit" in rate
 require("from public, anon, authenticated" in lockdown_migration,
         "customer RPC direct browser privileges are revoked")
 print("All public Edge Function contract checks passed.")
-" in tracking_migration,
-        "tracking order code format follows the generated four-digit Jalali year")
-for name, source, limit in [
-    ("order creation", order, "64 * 1024"),
-    ("customer tracking", tracking, "8 * 1024"),
-    ("payment reference", payment, "8 * 1024"),
-]:
-    require("readJsonBody(req," in source and limit in source,
-            f"{name}: JSON request body has an explicit byte limit")
-    require("reader.read()" in source and "total > maxBytes" in source,
-            f"{name}: body size is enforced while streaming, not only by Content-Length")
-    require("req.json()" not in source,
-            f"{name}: unbounded JSON parser is not used")
-require("SUPABASE_SERVICE_ROLE_KEY" not in tracking_page + storefront,
-        "browser files do not expose a service-role key")
-require("[functions.customer-track-order]" in config and "[functions.submit-payment-reference]" in config,
-        "both public functions have explicit JWT configuration")
-require("grant execute on function public.consume_public_api_rate_limit" in rate_migration,
-        "rate-limit RPC is granted to service_role")
-require("from public, anon, authenticated" in lockdown_migration,
-        "customer RPC direct browser privileges are revoked")
-print("All public Edge Function contract checks passed.")
