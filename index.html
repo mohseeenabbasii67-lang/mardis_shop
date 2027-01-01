@@ -208,7 +208,18 @@ body {
     #siteFooter > p:last-of-type{color:#e8f3fa}
     #siteFooter > small{display:inline-block;margin-top:8px;color:#b9d8df}
     #shippingReturns .info-tile:before{content:"✓";display:inline-grid;place-items:center;width:27px;height:27px;border-radius:50%;background:#b9f4e5;color:#075c67;font-weight:900;margin-bottom:7px}
-    @media(max-width:520px){.order-confirmation-panel{padding:19px}.confirmation-title{font-size:20px}.confirmation-actions{flex-direction:column}.confirmation-number strong{font-size:21px}}
+    @media(max-width:520px){
+      .order-confirmation{padding:8px}
+      .order-confirmation-panel{width:100%;max-height:94dvh;padding:16px;overscroll-behavior:contain}
+      .confirmation-title{font-size:20px}
+      .confirmation-actions{flex-direction:column}
+      .confirmation-number strong{display:block;font-size:20px;overflow-wrap:anywhere;word-break:break-word}
+      .confirmation-item{align-items:flex-start;min-width:0}
+      .confirmation-item span{min-width:0;overflow-wrap:anywhere;word-break:break-word}
+      .confirmation-total{align-items:flex-start;flex-wrap:wrap}
+      #bankPaymentBox{min-width:0;overflow-wrap:anywhere}
+      #bankPaymentBox strong,#bankPaymentBox span{overflow-wrap:anywhere;word-break:break-word}
+    }
 
 
     /* سبد خرید شناور و پنجره‌ای */
@@ -771,7 +782,18 @@ body {
     #siteFooter > p:last-of-type{color:#e8f3fa}
     #siteFooter > small{display:inline-block;margin-top:8px;color:#b9d8df}
     #shippingReturns .info-tile:before{content:"✓";display:inline-grid;place-items:center;width:27px;height:27px;border-radius:50%;background:#b9f4e5;color:#075c67;font-weight:900;margin-bottom:7px}
-    @media(max-width:520px){.order-confirmation-panel{padding:19px}.confirmation-title{font-size:20px}.confirmation-actions{flex-direction:column}.confirmation-number strong{font-size:21px}}
+    @media(max-width:520px){
+      .order-confirmation{padding:8px}
+      .order-confirmation-panel{width:100%;max-height:94dvh;padding:16px;overscroll-behavior:contain}
+      .confirmation-title{font-size:20px}
+      .confirmation-actions{flex-direction:column}
+      .confirmation-number strong{display:block;font-size:20px;overflow-wrap:anywhere;word-break:break-word}
+      .confirmation-item{align-items:flex-start;min-width:0}
+      .confirmation-item span{min-width:0;overflow-wrap:anywhere;word-break:break-word}
+      .confirmation-total{align-items:flex-start;flex-wrap:wrap}
+      #bankPaymentBox{min-width:0;overflow-wrap:anywhere}
+      #bankPaymentBox strong,#bankPaymentBox span{overflow-wrap:anywhere;word-break:break-word}
+    }
 
 
     /* سبد خرید شناور و پنجره‌ای */
