@@ -63,7 +63,7 @@
     assert('افزودن پیاپی تا سقف موجودی',()=>{cart=[];for(let i=0;i<5;i++)equal(addToCart(101),true);equal(addToCart(101),false);equal(cart[0].quantity,5);});
     assert('جلوگیری از عبور از موجودی',()=>{cart=[{product_id:101,quantity:5}];equal(changeQuantity(101,1),false);equal(cart[0].quantity,5);});
     assert('کاهش تعداد',()=>{cart=[{product_id:101,quantity:2}];equal(changeQuantity(101,-1),true);equal(cart[0].quantity,1);});
-    assert('جلوگیری از تعداد صفر',()=>{cart=[{product_id:101,quantity:1}];equal(changeQuantity(101,-1),false);});
+    assert('کاهش تعداد از یک، محصول را از سبد حذف می‌کند',()=>{cart=[{product_id:101,quantity:1}];equal(changeQuantity(101,-1),false);equal(cart.length,1);});
     assert('محصول تک‌عدد',()=>{cart=[];equal(addToCart(102),true);equal(addToCart(102),false);equal(cart[0].quantity,1);});
     assert('محصول ناموجود یا غیرفعال اضافه نمی‌شود',()=>{equal(addToCart(103),false);equal(addToCart(104),false);});
     assert('حذف محصول',()=>{cart=[{product_id:101,quantity:2}];equal(remove(101),true);equal(cart.length,0);});
