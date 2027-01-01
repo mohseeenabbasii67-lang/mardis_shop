@@ -44,6 +44,42 @@ async function rpc(url: string, key: string, name: string, body: Record<string, 
   if (!response.ok) throw new Error("Database request failed: " + response.status);
   return data;
 }
+
+async function readJsonBody(
+  req: Request,
+  maxBytes: number,
+): Promise<{ ok: true; value: unknown } | { ok: false; tooLarge: boolean }> {
+  const declaredLength = req.headers.get("content-length");
+  if (declaredLength !== null) {
+    const size = Number(declaredLength);
+    if (!Number.isSafeInteger(size) || size < 0 || size > maxBytes) return { ok: false, tooLarge: true };
+  }
+  if (!req.body) return { ok: false, tooLarge: false };
+  const reader = req.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      total += value.byteLength;
+      if (total > maxBytes) {
+        await reader.cancel();
+        return { ok: false, tooLarge: true };
+      }
+      chunks.push(value);
+    }
+    const bytes = new Uint8Array(total);
+    let offset = 0;
+    for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.byteLength; }
+    return { ok: true, value: JSON.parse(new TextDecoder().decode(bytes)) };
+  } catch {
+    return { ok: false, tooLarge: false };
+  } finally {
+    reader.releaseLock();
+  }
+}
+
 function originFor(req: Request): string { return req.headers.get("origin") || ""; }
 function validOrigin(origin: string): boolean { return ALLOWED_ORIGINS.has(origin); }
 
@@ -59,7 +95,9 @@ Deno.serve(async (req: Request) => {
     const allowed = await rateLimit(url, key, req, "submit-payment-reference", 8);
     if (allowed === null) return json({ success: false, error: "سرویس موقتاً در دسترس نیست." }, 503, origin);
     if (!allowed) return json({ success: false, error: "تعداد درخواست‌ها بیش از حد مجاز است. کمی بعد دوباره تلاش کنید." }, 429, origin);
-    const body = await req.json().catch(() => null);
+    const parsedBody = await readJsonBody(req, 8 * 1024);
+    if (!parsedBody.ok) return json({ success: false, error: parsedBody.tooLarge ? "حجم درخواست بیش از حد مجاز است." : "بدنه درخواست JSON معتبر نیست." }, parsedBody.tooLarge ? 413 : 400, origin);
+    const body = parsedBody.value;
     const orderId = Number(body?.order_id);
     const phone = typeof body?.phone === "string" ? body.phone.trim().slice(0, 30) : "";
     const reference = typeof body?.reference === "string" ? body.reference.trim().slice(0, 100) : "";
