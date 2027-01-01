@@ -2092,6 +2092,64 @@ footer strong,footer h2{color:var(--store-soft)!important}
 }
 </style>
 
+
+<style id="mardis-mobile-products-carousel-v2">
+/* موبایل: چهار کارت در نمای اولیه، در دو ردیف و قابل پیمایش افقی */
+@media (max-width: 600px) {
+  #products.mardis-products-track {
+    display: grid !important;
+    grid-auto-flow: column !important;
+    grid-template-rows: repeat(2, minmax(0, 1fr)) !important;
+    grid-auto-columns: calc(50% - 7px) !important;
+    grid-template-columns: none !important;
+    gap: 10px !important;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    padding: 5px 2px 13px !important;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-x pan-y;
+    overscroll-behavior-x: contain;
+  }
+  #products.mardis-products-track > .product {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    flex: none !important;
+    aspect-ratio: 1 / 1 !important;
+    scroll-snap-align: start;
+  }
+  #products.mardis-products-track > p {
+    grid-column: 1 / -1;
+    min-width: 100%;
+  }
+  .mardis-carousel-controls {
+    justify-content: space-between;
+    gap: 8px;
+    margin: 0 0 9px;
+  }
+  .mardis-carousel-controls span {
+    flex: 1 1 auto;
+    text-align: center;
+    font-size: 10px !important;
+    line-height: 1.6;
+  }
+  .mardis-carousel-controls button {
+    flex: 0 0 36px;
+    width: 36px;
+    height: 36px;
+    min-height: 36px;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 23px;
+    touch-action: manipulation;
+  }
+}
+</style>
+
 </head>
 <body>
   <div class="topbar"><span>پشتیبانی مردیس‌شاپ: ۰۹۳۳۷۲۲۴۵۰۰ | ۰۹۳۶۹۴۳۶۵۶۲</span><span>ارسال به تمام شهرهای ایران</span><span>فروشگاه آنلاین مردیس</span></div>
@@ -2849,13 +2907,18 @@ footer strong,footer h2{color:var(--store-soft)!important}
       if (!mardisTrack) return;
       const card = mardisTrack.querySelector('.product');
       const step = card ? card.getBoundingClientRect().width + 16 : 260;
+      const behavior = mardisReducedMotion ? 'auto' : 'smooth';
       const max = Math.max(0, mardisTrack.scrollWidth - mardisTrack.clientWidth);
-      if (direction > 0 && mardisTrack.scrollLeft >= max - 8) {
-        mardisTrack.scrollTo({left: 0, behavior: mardisReducedMotion ? 'auto' : 'smooth'});
-      } else if (direction < 0 && mardisTrack.scrollLeft <= 8) {
-        mardisTrack.scrollTo({left: max, behavior: mardisReducedMotion ? 'auto' : 'smooth'});
+      if (max <= 2) return;
+      // در چیدمان RTL مقدار scrollLeft بین مرورگرها متفاوت است؛ حرکت فیزیکی را صریح می‌کنیم.
+      const physicalDelta = direction > 0 ? -step : step;
+      const current = Math.abs(mardisTrack.scrollLeft);
+      if (direction > 0 && current >= max - 8) {
+        mardisTrack.scrollTo({left: 0, behavior});
+      } else if (direction < 0 && current <= 8) {
+        mardisTrack.scrollTo({left: -max, behavior});
       } else {
-        mardisTrack.scrollBy({left: direction * step, behavior: mardisReducedMotion ? 'auto' : 'smooth'});
+        mardisTrack.scrollBy({left: physicalDelta, behavior});
       }
     }
     function stopMardisCarousel() { mardisCarouselPaused = true; }
