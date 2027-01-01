@@ -2982,20 +2982,12 @@ footer strong,footer h2{color:var(--store-soft)!important}
     function moveMardisProducts(direction) {
       if (!mardisTrack) return;
       const card = mardisTrack.querySelector('.product');
-      const step = card ? card.getBoundingClientRect().width + 16 : 260;
+      if (!card) return;
       const behavior = mardisReducedMotion ? 'auto' : 'smooth';
-      const max = Math.max(0, mardisTrack.scrollWidth - mardisTrack.clientWidth);
-      if (max <= 2) return;
-      // در چیدمان RTL مقدار scrollLeft بین مرورگرها متفاوت است؛ حرکت فیزیکی را صریح می‌کنیم.
-      const physicalDelta = direction > 0 ? -step : step;
-      const current = Math.abs(mardisTrack.scrollLeft);
-      if (direction > 0 && current >= max - 8) {
-        mardisTrack.scrollTo({left: 0, behavior});
-      } else if (direction < 0 && current <= 8) {
-        mardisTrack.scrollTo({left: -max, behavior});
-      } else {
-        mardisTrack.scrollBy({left: physicalDelta, behavior});
-      }
+      const gap = parseFloat(getComputedStyle(mardisTrack).columnGap) || 16;
+      const step = Math.max(card.getBoundingClientRect().width + gap, mardisTrack.clientWidth * 0.85);
+      // در RTL، «بعدی» به سمت چپ صفحه حرکت می‌کند؛ scrollBy اختلاف مدل scrollLeft مرورگرها را مدیریت می‌کند.
+      mardisTrack.scrollBy({left: direction > 0 ? -step : step, top: 0, behavior});
     }
     function stopMardisCarousel() { mardisCarouselPaused = true; }
     function startMardisCarousel() { mardisCarouselPaused = false; }
