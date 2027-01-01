@@ -97,7 +97,7 @@ Deno.serve(async (req: Request) => {
     if (!allowed) return json({ success: false, error: "تعداد درخواست‌ها بیش از حد مجاز است. کمی بعد دوباره تلاش کنید." }, 429, origin);
     const parsedBody = await readJsonBody(req, 8 * 1024);
     if (!parsedBody.ok) return json({ success: false, error: parsedBody.tooLarge ? "حجم درخواست بیش از حد مجاز است." : "بدنه درخواست JSON معتبر نیست." }, parsedBody.tooLarge ? 413 : 400, origin);
-    const body = parsedBody.value;
+    const body = parsedBody.value && typeof parsedBody.value === "object" && !Array.isArray(parsedBody.value) ? parsedBody.value as Record<string, unknown> : {};
     const orderId = Number(body?.order_id);
     const phone = typeof body?.phone === "string" ? body.phone.trim().slice(0, 30) : "";
     const reference = typeof body?.reference === "string" ? body.reference.trim().slice(0, 100) : "";
