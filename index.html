@@ -3254,6 +3254,8 @@ footer strong,footer h2{color:var(--store-soft)!important}
       $('paymentReferenceMessage').textContent = '';
       // فرم رسید نباید فایل یا پیام سفارش قبلی را به سفارش تازه منتقل کند.
       $('paymentReceiptForm')?.reset();
+      $('paymentReceiptFile').disabled = false;
+      $('submitPaymentReceipt').disabled = false;
       $('paymentReceiptMessage').textContent = '';
       $('orderConfirmation').classList.remove('hidden');
       $('confirmationClose').focus();
@@ -3345,6 +3347,7 @@ footer strong,footer h2{color:var(--store-soft)!important}
         return;
       }
       const button = $('submitPaymentReceipt');
+      let receiptSubmitted = false;
       button.disabled = true;
       const formData = new FormData();
       formData.append('order_code', String(activePaymentOrderCode));
@@ -3361,12 +3364,14 @@ footer strong,footer h2{color:var(--store-soft)!important}
           setMessage($('paymentReceiptMessage'), result?.error || 'بارگذاری رسید انجام نشد. دوباره تلاش کنید.', 'error');
           return;
         }
+        receiptSubmitted = true;
         $('paymentReceiptForm').reset();
-        setMessage($('paymentReceiptMessage'), 'رسید با موفقیت ثبت شد و در انتظار بررسی مدیر است.', 'success');
+        $('paymentReceiptFile').disabled = true;
+        setMessage($('paymentReceiptMessage'), 'رسید با موفقیت ثبت شد و در انتظار بررسی مدیر است. برای این سفارش رسید دیگری لازم نیست.', 'success');
       } catch (error) {
         setMessage($('paymentReceiptMessage'), 'ارتباط با سرور برقرار نشد. اتصال اینترنت را بررسی و دوباره تلاش کنید.', 'error');
       } finally {
-        button.disabled = false;
+        if (!receiptSubmitted) button.disabled = false;
       }
     });
     $('paymentReferenceForm')?.addEventListener('submit', async event => {
