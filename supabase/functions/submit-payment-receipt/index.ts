@@ -125,6 +125,19 @@ Deno.serve(async (req: Request): Promise<Response> => {
     return jsonResponse({ success: false, error: "تعداد درخواست‌ها زیاد است. چند دقیقه دیگر دوباره تلاش کنید." }, 429, origin);
   }
 
+  // Reject oversized declared bodies before multipart parsing. The allowance
+  // includes multipart boundaries and the small text fields; the file itself
+  // is still independently limited to 5 MiB below. Some HTTP/2 clients omit
+  // Content-Length, so absence is handled by the post-parse file-size check.
+  const contentLength = req.headers.get("content-length");
+  if (contentLength !== null) {
+    const declaredSize = Number(contentLength);
+    const maxRequestBytes = 5 * 1024 * 1024 + 256 * 1024;
+    if (!Number.isSafeInteger(declaredSize) || declaredSize < 0 || declaredSize > maxRequestBytes) {
+      return jsonResponse({ success: false, error: "حجم درخواست بارگذاری بیش از حد مجاز است." }, 413, origin);
+    }
+  }
+
   try {
     const form = await req.formData();
     const orderCodeRaw = form.get("order_code");
