@@ -53,6 +53,34 @@ function validImage(type: string, bytes: Uint8Array): boolean {
   return false;
 }
 
+async function readBoundedBody(req: Request, maxBytes: number): Promise<Uint8Array | null> {
+  if (!req.body) return new Uint8Array();
+  const reader = req.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      total += value.byteLength;
+      if (total > maxBytes) {
+        await reader.cancel();
+        return null;
+      }
+      chunks.push(value);
+    }
+  } finally {
+    reader.releaseLock();
+  }
+  const body = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) {
+    body.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return body;
+}
+
 async function storageDelete(url: string, key: string, path: string): Promise<void> {
   const response = await fetch(`${url}/storage/v1/object/payment-receipts/${path.split("/").map(encodeURIComponent).join("/")}`, {
     method: "DELETE",
@@ -125,21 +153,24 @@ Deno.serve(async (req: Request): Promise<Response> => {
     return jsonResponse({ success: false, error: "تعداد درخواست‌ها زیاد است. چند دقیقه دیگر دوباره تلاش کنید." }, 429, origin);
   }
 
-  // Reject oversized declared bodies before multipart parsing. The allowance
-  // includes multipart boundaries and the small text fields; the file itself
-  // is still independently limited to 5 MiB below. Some HTTP/2 clients omit
-  // Content-Length, so absence is handled by the post-parse file-size check.
+  // Enforce the complete multipart request cap while streaming, including
+  // clients that omit Content-Length, before invoking the multipart parser.
+  const maxRequestBytes = 5 * 1024 * 1024 + 256 * 1024;
   const contentLength = req.headers.get("content-length");
   if (contentLength !== null) {
     const declaredSize = Number(contentLength);
-    const maxRequestBytes = 5 * 1024 * 1024 + 256 * 1024;
     if (!Number.isSafeInteger(declaredSize) || declaredSize < 0 || declaredSize > maxRequestBytes) {
       return jsonResponse({ success: false, error: "حجم درخواست بارگذاری بیش از حد مجاز است." }, 413, origin);
     }
   }
+  const boundedBody = await readBoundedBody(req, maxRequestBytes);
+  if (boundedBody === null) {
+    return jsonResponse({ success: false, error: "حجم درخواست بارگذاری بیش از حد مجاز است." }, 413, origin);
+  }
+  const formRequest = new Request(req.url, { method: "POST", headers: req.headers, body: boundedBody });
 
   try {
-    const form = await req.formData();
+    const form = await formRequest.formData();
     const orderCodeRaw = form.get("order_code");
     const phoneRaw = form.get("phone");
     const file = form.get("receipt");
