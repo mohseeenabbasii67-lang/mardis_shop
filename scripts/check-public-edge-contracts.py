@@ -64,7 +64,10 @@ require("function validCampaignButtonUrl" in storefront and "url.protocol==='htt
         "campaign buttons allow only HTTPS destinations or safe internal links without backslash redirects")
 require("if(c.starts_at&&!Number.isFinite(start))return false;" in storefront and "if(c.ends_at&&!Number.isFinite(end))return false;" in storefront,
         "campaigns with malformed schedule dates fail closed and remain inactive")
-require("v_code !~ '^[0-9]{4}[0-9]{2,9}for name, source, limit in [
+tracking_migration = read("supabase/migrations/202612310004_tracking_payment_details.sql").lower()
+require("v_code !~ ('^[0-9]{4}[0-9]{2,9}' || chr(36))" in tracking_migration,
+        "tracking order code format follows the generated four-digit Jalali year")
+for name, source, limit in [
     ("order creation", order, "64 * 1024"),
     ("customer tracking", tracking, "8 * 1024"),
     ("payment reference", payment, "8 * 1024"),
