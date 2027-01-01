@@ -60,8 +60,8 @@ require("/functions/v1/submit-payment-reference" in storefront,
         "storefront submits payment references through the Edge Function")
 require("result?.success !== true" in storefront and "result.order_id === undefined" in storefront,
         "checkout requires explicit server confirmation and order ID before clearing the cart")
-require("function validCampaignButtonUrl" in storefront and "url.protocol==='https:'" in storefront and "raw.startsWith('//')" in storefront,
-        "campaign buttons allow only HTTPS destinations or safe internal links")
+require("function validCampaignButtonUrl" in storefront and "url.protocol==='https:'" in storefront and "raw.startsWith('//')" in storefront and "raw.includes('\\\\')" in storefront,
+        "campaign buttons allow only HTTPS destinations or safe internal links without backslash redirects")
 require("if(c.starts_at&&!Number.isFinite(start))return false;" in storefront and "if(c.ends_at&&!Number.isFinite(end))return false;" in storefront,
         "campaigns with malformed schedule dates fail closed and remain inactive")
 for name, source, limit in [
