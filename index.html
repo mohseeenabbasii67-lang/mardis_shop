@@ -1629,6 +1629,10 @@ footer a{color:#fff5f8!important}
 
 
 <style id="mardis-horizontal-products">
+  .mardis-catalog-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+  .mardis-view-switch{display:flex;gap:6px;align-items:center}
+  .mardis-view-switch button{width:auto;margin:0;padding:8px 13px;border:1px solid #dce7e2;border-radius:9px;background:#fff;color:#49645f;font-size:12px}
+  .mardis-view-switch button.active{background:#e7f3ef;border-color:#9dc9bb;color:#126d62}
   .mardis-carousel-controls{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin:0 0 12px}
   .mardis-carousel-controls span{margin-inline:auto}
   .mardis-carousel-controls button{width:40px;height:40px;flex:0 0 40px;padding:0;margin:0;border-radius:50%;font-size:25px;line-height:1;background:linear-gradient(135deg,#d99bb2,#b87592);color:#fff}
@@ -1639,6 +1643,32 @@ footer a{color:#fff5f8!important}
   #products.mardis-products-track::-webkit-scrollbar-thumb{background:#d5a2b5;border-radius:10px}
   @media(max-width:600px){#products.mardis-products-track>.product{flex-basis:76%;}.mardis-carousel-controls span{font-size:11px}}
   @media(prefers-reduced-motion:reduce){#products.mardis-products-track{scroll-behavior:auto}}
+  #products.mardis-products-track.mardis-list-view{display:grid;grid-template-columns:1fr;overflow:visible;scroll-snap-type:none;padding:0;gap:12px}
+  #products.mardis-products-track.mardis-list-view>.product{display:grid;grid-template-columns:minmax(125px,190px) minmax(0,1fr);align-items:stretch;flex:auto;width:100%;scroll-snap-align:none}
+  #products.mardis-products-track.mardis-list-view>.product .product-media{grid-column:1;grid-row:1;min-height:190px}
+  #products.mardis-products-track.mardis-list-view>.product .product-media>img{height:100%;min-height:190px;max-height:230px;object-fit:contain}
+  #products.mardis-products-track.mardis-list-view>.product>.info{grid-column:2;grid-row:1;padding:16px 18px}
+  #products.mardis-products-track.mardis-list-view>.product .product-actions{max-width:360px}
+  #products.mardis-products-track.mardis-list-view>.product .product-description{-webkit-line-clamp:3}
+  #products.mardis-products-track.mardis-list-view~.mardis-carousel-controls{display:none}
+  .mardis-catalog-toolbar:has(+ #products.mardis-list-view) .mardis-carousel-controls{display:none}
+  @media(max-width:600px){
+    .mardis-catalog-toolbar{align-items:stretch}
+    .mardis-view-switch{width:100%}
+    .mardis-view-switch button{flex:1}
+    #products.mardis-products-track.mardis-list-view>.product{grid-template-columns:105px minmax(0,1fr)}
+    #products.mardis-products-track.mardis-list-view>.product .product-media,
+    #products.mardis-products-track.mardis-list-view>.product .product-media>img{min-height:145px}
+    #products.mardis-products-track.mardis-list-view>.product .product-media>img{height:145px;padding:7px}
+    #products.mardis-products-track.mardis-list-view>.product>.info{padding:10px}
+    #products.mardis-products-track.mardis-list-view>.product .info>b{font-size:13px}
+    #products.mardis-products-track.mardis-list-view>.product .price{font-size:14px;margin:6px 0}
+    #products.mardis-products-track.mardis-list-view>.product .product-description{font-size:11px;min-height:0;-webkit-line-clamp:2}
+    #products.mardis-products-track.mardis-list-view>.product .product-actions{grid-template-columns:1fr;gap:5px}
+    #products.mardis-products-track.mardis-list-view>.product .product-actions button,
+    #products.mardis-products-track.mardis-list-view>.product .product-actions a{font-size:11px;padding:8px 4px}
+  }
+
 
 /* بهینه‌سازی واکنش‌گرایی در نمایشگرهای مختلف */
 html{width:100%;max-width:100%;overflow-x:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -2336,7 +2366,7 @@ footer strong,footer h2{color:var(--store-soft)!important}
     </select>
   </label>
 </div>
-<div class="mardis-carousel-controls" aria-label="کنترل نمایش افقی محصولات"><button type="button" id="mardisProductsPrev" aria-label="محصولات قبلی">‹</button><span class="muted">برای دیدن محصولات بیشتر، افقی حرکت کنید</span><button type="button" id="mardisProductsNext" aria-label="محصولات بعدی">›</button></div><div id="products" class="grid mardis-products-track"><p>در حال دریافت محصولات…</p></div></section>
+<div class="mardis-catalog-toolbar"><div class="mardis-carousel-controls" aria-label="کنترل نمایش افقی محصولات"><button type="button" id="mardisProductsPrev" aria-label="محصولات قبلی">‹</button><span class="muted">برای دیدن محصولات بیشتر، افقی حرکت کنید</span><button type="button" id="mardisProductsNext" aria-label="محصولات بعدی">›</button></div><div class="mardis-view-switch" role="group" aria-label="نوع نمایش محصولات"><button type="button" id="mardisGridView" class="active" aria-pressed="true">کارت‌های کنار هم</button><button type="button" id="mardisListView" aria-pressed="false">کارت‌های افقی</button></div></div><div id="products" class="grid mardis-products-track"><p>در حال دریافت محصولات…</p></div></section>
 <div id="productDialog" class="product-dialog hidden" role="dialog" aria-modal="true" aria-labelledby="dialogProductName">
   <div class="product-dialog-panel">
     <button type="button" id="closeProductDialog" class="dialog-close" aria-label="بستن">×</button>
@@ -3047,6 +3077,21 @@ footer strong,footer h2{color:var(--store-soft)!important}
     const mardisPrev = $('mardisProductsPrev');
     const mardisNext = $('mardisProductsNext');
     const mardisReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const mardisGridView = $('mardisGridView');
+    const mardisListView = $('mardisListView');
+    function setMardisCatalogView(view) {
+      const isList = view === 'list';
+      mardisTrack?.classList.toggle('mardis-list-view', isList);
+      mardisGridView?.classList.toggle('active', !isList);
+      mardisListView?.classList.toggle('active', isList);
+      mardisGridView?.setAttribute('aria-pressed', String(!isList));
+      mardisListView?.setAttribute('aria-pressed', String(isList));
+      if (mardisPrev) mardisPrev.disabled = isList;
+      if (mardisNext) mardisNext.disabled = isList;
+    }
+    mardisGridView?.addEventListener('click', () => setMardisCatalogView('grid'));
+    mardisListView?.addEventListener('click', () => setMardisCatalogView('list'));
+
     let mardisCarouselTimer = null;
     let mardisCarouselPaused = false;
     function moveMardisProducts(direction) {
