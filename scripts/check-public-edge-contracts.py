@@ -58,6 +58,17 @@ require("/functions/v1/customer-track-order" in tracking_page,
         "tracking page calls the tracking Edge Function")
 require("/functions/v1/submit-payment-reference" in storefront,
         "storefront submits payment references through the Edge Function")
+for name, source, limit in [
+    ("order creation", order, "64 * 1024"),
+    ("customer tracking", tracking, "8 * 1024"),
+    ("payment reference", payment, "8 * 1024"),
+]:
+    require("readJsonBody(req," in source and limit in source,
+            f"{name}: JSON request body has an explicit byte limit")
+    require("reader.read()" in source and "total > maxBytes" in source,
+            f"{name}: body size is enforced while streaming, not only by Content-Length")
+    require("req.json()" not in source,
+            f"{name}: unbounded JSON parser is not used")
 require("SUPABASE_SERVICE_ROLE_KEY" not in tracking_page + storefront,
         "browser files do not expose a service-role key")
 require("[functions.customer-track-order]" in config and "[functions.submit-payment-reference]" in config,
