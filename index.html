@@ -3232,7 +3232,9 @@ footer strong,footer h2{color:var(--store-soft)!important}
         saveCart();
       }
     });
+    let confirmationReturnFocus = null;
     function showOrderConfirmation(orderId, orderedLines) {
+      confirmationReturnFocus = document.activeElement;
       const lines = orderedLines.map(line => {
         const product = cartProduct(line.product_id);
         const name = product?.name || `محصول شماره ${line.product_id}`;
@@ -3393,20 +3395,43 @@ footer strong,footer h2{color:var(--store-soft)!important}
         button.disabled = false;
       }
     });
+    function restoreConfirmationFocus() {
+      const target = confirmationReturnFocus;
+      confirmationReturnFocus = null;
+      if (target?.isConnected && typeof target.focus === 'function') target.focus();
+      else $('checkoutButton')?.focus();
+    }
     function closeOrderConfirmation() {
       $('orderConfirmation').classList.add('hidden');
+      restoreConfirmationFocus();
       $('productsSection')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
     $('confirmationClose').addEventListener('click', closeOrderConfirmation);
     $('confirmationContact').addEventListener('click', () => {
       $('orderConfirmation').classList.add('hidden');
+      restoreConfirmationFocus();
       $('contactSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
     $('orderConfirmation').addEventListener('click', event => {
       if (event.target === $('orderConfirmation')) closeOrderConfirmation();
     });
-    document.addEventListener('keydown', event => {
-      if (event.key === 'Escape' && !$('orderConfirmation').classList.contains('hidden')) closeOrderConfirmation();
+    $('orderConfirmation').addEventListener('keydown', event => {
+      if ($('orderConfirmation').classList.contains('hidden')) return;
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        closeOrderConfirmation();
+        return;
+      }
+      if (event.key !== 'Tab') return;
+      const focusable = [...$('orderConfirmation').querySelectorAll('button:not([disabled]):not(.hidden), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])')]
+        .filter(el => el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden');
+      if (!focusable.length) { event.preventDefault(); return; }
+      const first = focusable[0], last = focusable[focusable.length - 1];
+      if (event.shiftKey && (document.activeElement === first || ! $('orderConfirmation').contains(document.activeElement))) {
+        event.preventDefault(); last.focus();
+      } else if (!event.shiftKey && (document.activeElement === last || ! $('orderConfirmation').contains(document.activeElement))) {
+        event.preventDefault(); first.focus();
+      }
     });
 
     $('checkoutForm').onsubmit = async event => {
