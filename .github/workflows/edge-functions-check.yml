@@ -1,0 +1,205 @@
+name: Edge Function and Migration Checks
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "supabase/functions/**"
+      - "supabase/migrations/**"
+      - "supabase/config.toml"
+      - "scripts/check-public-edge-contracts.py"
+      - "index.html"
+      - ".github/workflows/edge-functions-check.yml"
+  push:
+    branches: [main, "preview/**"]
+    paths:
+      - "supabase/functions/**"
+      - "supabase/migrations/**"
+      - "supabase/config.toml"
+      - "scripts/check-public-edge-contracts.py"
+      - "index.html"
+      - ".github/workflows/edge-functions-check.yml"
+
+jobs:
+  deno-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Deno
+        uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - name: Type-check Edge Functions
+        run: |
+          deno check supabase/functions/create-order/index.ts
+          deno check supabase/functions/customer-track-order/index.ts
+          deno check supabase/functions/submit-payment-reference/index.ts
+          deno check supabase/functions/submit-payment-receipt/index.ts
+          deno check supabase/functions/mardis-ai/index.ts
+
+  public-edge-contract-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify public endpoint wiring and security contracts
+        run: python3 scripts/check-public-edge-contracts.py
+
+  migration-check:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: mardis_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d mardis_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      PGPASSWORD: postgres
+      PGHOST: localhost
+      PGPORT: 5432
+      PGUSER: postgres
+      PGDATABASE: mardis_test
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Prepare isolated PostgreSQL roles, tables, and RPC stubs
+        run: |
+          psql -v ON_ERROR_STOP=1 <<'SQL'
+          CREATE SCHEMA private;
+          CREATE ROLE anon NOLOGIN;
+          CREATE ROLE authenticated NOLOGIN;
+          CREATE ROLE service_role NOLOGIN;
+          CREATE TABLE public.orders (
+            id bigint PRIMARY KEY,
+            phone text NOT NULL,
+            payment_status text,
+            payment_reference text,
+            payment_submitted_at timestamptz,
+            order_code text,
+            status text,
+            total_amount numeric,
+            tracking_number text,
+            shipped_at timestamptz,
+            shipping_provider text,
+            created_at timestamptz NOT NULL DEFAULT now()
+          );
+          CREATE FUNCTION public.customer_track_order(p_order_code text, p_phone text) RETURNS jsonb LANGUAGE sql AS 'SELECT ''{}''::jsonb';
+          CREATE FUNCTION public.submit_order_payment_reference(bigint, text, text) RETURNS jsonb LANGUAGE sql AS 'SELECT ''{}''::jsonb';
+          SQL
+      - name: Apply migrations to disposable database
+        run: |
+          psql -v ON_ERROR_STOP=1 -f supabase/migrations/202612310001_public_api_rate_limits.sql
+          psql -v ON_ERROR_STOP=1 -f supabase/migrations/202612310002_lockdown_customer_rpcs.sql
+          psql -v ON_ERROR_STOP=1 -f supabase/migrations/202612310003_prevent_payment_reference_overwrite.sql
+          psql -v ON_ERROR_STOP=1 -f supabase/migrations/202612310004_tracking_payment_details.sql
+      - name: Verify rate-limit behavior and privileges
+        run: |
+          psql -v ON_ERROR_STOP=1 <<'SQL'
+          DO $rate_test$
+          DECLARE
+            test_hash text := repeat('a', 64);
+          BEGIN
+            IF public.consume_public_api_rate_limit(test_hash, 2, 600) IS DISTINCT FROM true THEN
+              RAISE EXCEPTION 'first request should be allowed';
+            END IF;
+            IF public.consume_public_api_rate_limit(test_hash, 2, 600) IS DISTINCT FROM true THEN
+              RAISE EXCEPTION 'second request should be allowed';
+            END IF;
+            IF public.consume_public_api_rate_limit(test_hash, 2, 600) IS DISTINCT FROM false THEN
+              RAISE EXCEPTION 'third request should be blocked';
+            END IF;
+            IF public.consume_public_api_rate_limit('invalid', 2, 600) IS DISTINCT FROM false THEN
+              RAISE EXCEPTION 'invalid key should be rejected';
+            END IF;
+            IF has_function_privilege('anon', 'public.consume_public_api_rate_limit(text,integer,integer)', 'EXECUTE') THEN
+              RAISE EXCEPTION 'anon must not execute rate-limit function';
+            END IF;
+            IF NOT has_function_privilege('service_role', 'public.consume_public_api_rate_limit(text,integer,integer)', 'EXECUTE') THEN
+              RAISE EXCEPTION 'service_role must execute rate-limit function';
+            END IF;
+            IF has_function_privilege('anon', 'public.customer_track_order(text,text)', 'EXECUTE') THEN
+              RAISE EXCEPTION 'anon must not execute tracking RPC directly';
+            END IF;
+            IF has_function_privilege('authenticated', 'public.submit_order_payment_reference(bigint,text,text)', 'EXECUTE') THEN
+              RAISE EXCEPTION 'authenticated must not execute payment RPC directly';
+            END IF;
+          END;
+          $rate_test$;
+          SQL
+      - name: Verify customer tracking response fields
+        run: |
+          psql -v ON_ERROR_STOP=1 <<'SQL'
+          INSERT INTO public.orders
+            (id, phone, payment_status, order_code, status, total_amount, tracking_number, shipped_at, shipping_provider)
+          VALUES
+            (10, '09123456789', 'pending_review', '1405001', 'shipped', 125000, 'TRK-12345', now(), 'post');
+          DO $tracking_test$
+          DECLARE
+            result jsonb;
+          BEGIN
+            result := public.customer_track_order('1405001', '۰۹۱۲۳۴۵۶۷۸۹');
+            IF result->>'success' <> 'true' THEN RAISE EXCEPTION 'tracking lookup should succeed'; END IF;
+            IF result->>'payment_status' <> 'pending_review' THEN RAISE EXCEPTION 'tracking response must include payment status'; END IF;
+            IF result->>'created_at' IS NULL THEN RAISE EXCEPTION 'tracking response must include creation date'; END IF;
+            IF result->>'tracking_number' <> 'TRK-12345' THEN RAISE EXCEPTION 'tracking number should be returned'; END IF;
+            IF has_function_privilege('anon', 'public.customer_track_order(text,text)', 'EXECUTE') THEN RAISE EXCEPTION 'anon must not execute tracking RPC after migration'; END IF;
+            IF NOT has_function_privilege('service_role', 'public.customer_track_order(text,text)', 'EXECUTE') THEN RAISE EXCEPTION 'service_role must execute tracking RPC after migration'; END IF;
+          END;
+          $tracking_test$;
+          SQL
+      - name: Verify payment-reference state transitions
+        run: |
+          psql -v ON_ERROR_STOP=1 <<'SQL'
+          INSERT INTO public.orders (id, phone, payment_status, payment_reference) VALUES
+            (1, '09123456789', 'unpaid', NULL),
+            (2, '09123456789', 'rejected', 'old-rejected-ref'),
+            (3, '09123456789', 'pending_review', 'existing-pending-ref'),
+            (4, '09123456789', 'paid', 'paid-ref'),
+            (5, '09123456789', 'cancelled', 'cancelled-ref'),
+            (6, '09123456789', NULL, 'null-status-ref'),
+            (7, '۰۹۱۲۳۴۵۶۷۸۹', 'unpaid', NULL),
+            (8, '09123456789', 'unpaid', NULL);
+          DO $payment_test$
+          DECLARE
+            result jsonb;
+          BEGIN
+            result := public.submit_order_payment_reference(1, '0912-345-6789', 'new-ref-111');
+            IF result->>'success' <> 'true' THEN RAISE EXCEPTION 'unpaid order should accept a reference'; END IF;
+            IF (SELECT payment_reference FROM public.orders WHERE id=1) <> 'new-ref-111' THEN RAISE EXCEPTION 'unpaid reference was not saved'; END IF;
+            IF (SELECT payment_status FROM public.orders WHERE id=1) <> 'pending_review' THEN RAISE EXCEPTION 'unpaid order should move to pending_review'; END IF;
+
+            result := public.submit_order_payment_reference(2, '09123456789', 'corrected-ref-222');
+            IF result->>'success' <> 'true' THEN RAISE EXCEPTION 'rejected order should accept a corrected reference'; END IF;
+            IF (SELECT payment_reference FROM public.orders WHERE id=2) <> 'corrected-ref-222' THEN RAISE EXCEPTION 'corrected rejected reference was not saved'; END IF;
+
+            result := public.submit_order_payment_reference(3, '09123456789', 'replacement-ref-333');
+            IF result->>'success' <> 'false' THEN RAISE EXCEPTION 'pending-review order must reject replacement'; END IF;
+            IF (SELECT payment_reference FROM public.orders WHERE id=3) <> 'existing-pending-ref' THEN RAISE EXCEPTION 'pending reference must remain unchanged'; END IF;
+
+            result := public.submit_order_payment_reference(4, '09123456789', 'replacement-ref-444');
+            IF result->>'success' <> 'false' THEN RAISE EXCEPTION 'paid order must reject replacement'; END IF;
+            IF (SELECT payment_reference FROM public.orders WHERE id=4) <> 'paid-ref' THEN RAISE EXCEPTION 'paid reference must remain unchanged'; END IF;
+
+            result := public.submit_order_payment_reference(5, '09123456789', 'replacement-ref-555');
+            IF result->>'success' <> 'false' THEN RAISE EXCEPTION 'unsupported state must fail closed'; END IF;
+            IF (SELECT payment_reference FROM public.orders WHERE id=5) <> 'cancelled-ref' THEN RAISE EXCEPTION 'unsupported state reference must remain unchanged'; END IF;
+
+            result := public.submit_order_payment_reference(6, '09123456789', 'replacement-ref-666');
+            IF result->>'success' <> 'false' THEN RAISE EXCEPTION 'null payment state must fail closed'; END IF;
+            IF (SELECT payment_reference FROM public.orders WHERE id=6) <> 'null-status-ref' THEN RAISE EXCEPTION 'null-state reference must remain unchanged'; END IF;
+
+            result := public.submit_order_payment_reference(7, '09123456789', 'persian-phone-777');
+            IF result->>'success' <> 'true' THEN RAISE EXCEPTION 'ASCII phone should match Persian-stored phone'; END IF;
+            result := public.submit_order_payment_reference(8, '۰۹۱۲۳۴۵۶۷۸۹', 'arabic-phone-888');
+            IF result->>'success' <> 'true' THEN RAISE EXCEPTION 'Persian phone should match ASCII-stored phone'; END IF;
+          END;
+          $payment_test$;
+          SQL

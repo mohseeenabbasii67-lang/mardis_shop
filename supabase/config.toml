@@ -1,0 +1,16 @@
+# Public storefront endpoints validate origin and apply server-side rate limits.
+[functions.create-order]
+verify_jwt = false
+
+[functions.submit-payment-receipt]
+verify_jwt = false
+
+[functions.customer-track-order]
+verify_jwt = false
+
+[functions.submit-payment-reference]
+verify_jwt = false
+
+# Admin-only assistant still requires a valid user JWT.
+[functions.mardis-ai]
+verify_jwt = true
