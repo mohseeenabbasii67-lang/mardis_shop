@@ -2428,6 +2428,109 @@ footer strong,footer h2{color:var(--store-soft)!important}
   header .searchbox{width:min(100%,330px)!important}
 }
 </style>
+
+<style id="mardis-entry-priority-mobile">
+/* اولویت محتوای اصلی در ورود موبایل: هدر کوتاه، بنر نزدیک‌تر و ویترین فشرده */
+@media (max-width: 760px) {
+  .topbar { padding: 5px 10px !important; min-height: 28px; }
+  header {
+    grid-template-columns: minmax(0,1fr) auto !important;
+    grid-template-rows: auto auto !important;
+    gap: 7px 9px !important;
+    padding: 8px 12px !important;
+  }
+  header .brand { grid-column: 1 !important; grid-row: 1 !important; min-width: 0; }
+  header .searchbox {
+    grid-column: 2 !important; grid-row: 1 !important;
+    justify-self: end !important;
+    width: clamp(112px, 34vw, 142px) !important;
+    max-width: 142px !important;
+    min-height: 34px !important;
+    height: 34px !important;
+    border-radius: 10px !important;
+  }
+  header .searchbox input {
+    width: 100% !important; min-width: 0 !important;
+    padding: 5px 7px !important; font-size: 11px !important;
+  }
+  header .searchbox input::placeholder { font-size: 10px; }
+  header .searchbox .search-icon { padding: 4px 7px !important; }
+  header .searchbox .search-icon svg { width: 16px; height: 16px; }
+  header .header-actions {
+    grid-column: 1 / -1 !important; grid-row: 2 !important;
+    display: flex !important; justify-content: flex-start; gap: 7px;
+    min-width: 0;
+  }
+  header .header-actions button { margin: 0 !important; min-height: 34px; padding: 7px 11px !important; }
+  nav[aria-label="منوی اصلی"] { min-height: 39px !important; padding-top: 0 !important; padding-bottom: 0 !important; }
+  nav[aria-label="منوی اصلی"] a { padding-top: 9px !important; padding-bottom: 9px !important; }
+  .wrap { margin-top: 7px !important; }
+  #mardisHomeHero {
+    min-height: 0 !important;
+    padding: 15px 13px !important;
+    gap: 5px !important;
+    border-radius: 16px !important;
+  }
+  #mardisHomeHero .hero-copy h2 { font-size: 25px !important; line-height: 1.4 !important; margin-bottom: 5px !important; }
+  #mardisHomeHero .hero-copy p { font-size: 11px !important; line-height: 1.7 !important; margin: 0 0 8px !important; }
+  #mardisHomeHero .hero-btn { padding: 8px 14px !important; font-size: 12px; }
+  #mardisHomeHero .hero-art { min-height: 104px !important; }
+  #mardisHomeHero .hero-monogram { width: 76px !important; height: 76px !important; border-radius: 23px !important; font-size: 48px !important; }
+  #mardisHomeHero .hero-orbit { width: 112px !important; height: 112px !important; }
+  #mardisHomeHero .hero-orbit.orbit-two { width: 136px !important; height: 136px !important; }
+  #mardisHomeHero .hero-art small { margin-top: 5px !important; }
+  #mardisHomeHero .hero-points { gap: 5px 8px !important; }
+  #mardisHomeHero .hero-points span { font-size: 10px !important; }
+  #mardisHomeHero .hero-points span:before { width: 17px !important; height: 17px !important; margin-left: 5px !important; }
+  .mardis-stories { margin-top: 10px !important; margin-bottom: 10px !important; }
+  #productsSection.products-panel { margin-top: 8px !important; padding: 10px !important; }
+  #productsSection .section-heading { margin-bottom: 7px !important; }
+  #productsSection .catalog-tools {
+    display: grid !important;
+    grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+    gap: 6px !important;
+    padding: 7px !important;
+    margin-bottom: 7px !important;
+  }
+  #productsSection .catalog-tools > label:first-child { grid-column: 1 / -1 !important; }
+  #productsSection .catalog-tools > label { font-size: 10px !important; }
+  #productsSection .catalog-tools > label > select {
+    height: 34px !important; min-height: 34px !important;
+    margin-top: 2px !important; padding: 4px 7px !important;
+    font-size: 11px !important;
+  }
+  .mardis-catalog-toolbar { gap: 5px !important; margin-bottom: 5px !important; }
+  .mardis-carousel-controls { margin-bottom: 4px !important; }
+  .mardis-carousel-controls button { width: 30px !important; height: 30px !important; min-height: 30px !important; flex-basis: 30px !important; }
+  .mardis-view-switch { gap: 5px !important; }
+  .mardis-view-switch button { min-height: 30px !important; padding: 5px 8px !important; font-size: 10px !important; }
+  #products.mardis-products-track {
+    grid-template-rows: minmax(0,1fr) !important;
+    grid-auto-columns: calc((100% - 10px)/2) !important;
+    gap: 10px !important;
+    padding: 3px 2px 8px !important;
+  }
+  #products.mardis-products-track > .product {
+    height: 320px !important; min-height: 320px !important; max-height: 320px !important;
+  }
+  #products.mardis-products-track > .product > .product-media {
+    height: 132px !important; min-height: 132px !important; max-height: 132px !important;
+    flex-basis: 132px !important;
+  }
+}
+@media (max-width: 380px) {
+  header .searchbox { width: 116px !important; }
+  #mardisHomeHero { padding: 12px 10px !important; }
+  #products.mardis-products-track > .product {
+    height: 310px !important; min-height: 310px !important; max-height: 310px !important;
+  }
+  #products.mardis-products-track > .product > .product-media {
+    height: 124px !important; min-height: 124px !important; max-height: 124px !important;
+    flex-basis: 124px !important;
+  }
+}
+</style>
+
 </head>
 <body>
   <div class="topbar"><span>پشتیبانی مردیس‌شاپ: ۰۹۳۳۷۲۲۴۵۰۰ | ۰۹۳۶۹۴۳۶۵۶۲</span><span>ارسال به تمام شهرهای ایران</span><span>فروشگاه آنلاین مردیس</span></div>
