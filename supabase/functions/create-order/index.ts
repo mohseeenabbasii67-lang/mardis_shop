@@ -22,11 +22,19 @@
 // - Never put a secret key in index.html or GitHub Pages.
 // - This v3 endpoint does not support product variants (color/size).
 
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
-  "Access-Control-Allow-Methods": "POST, OPTIONS",
-};
+const ALLOWED_ORIGINS = new Set([
+  "https://mardisshop.ir",
+  "https://www.mardisshop.ir",
+]);
+
+function corsHeaders(origin: string): Record<string, string> {
+  return {
+    "Access-Control-Allow-Origin": origin,
+    "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+    "Access-Control-Allow-Methods": "POST, OPTIONS",
+    "Vary": "Origin",
+  };
+}
 
 type OrderItem = {
   product_id: number;
@@ -40,11 +48,11 @@ type RpcResult = {
   [key: string]: unknown;
 };
 
-function jsonResponse(body: unknown, status = 200): Response {
+function jsonResponse(body: unknown, status = 200, origin = ""): Response {
   return new Response(JSON.stringify(body), {
     status,
     headers: {
-      ...corsHeaders,
+      ...corsHeaders(origin),
       "Content-Type": "application/json; charset=utf-8",
       "Cache-Control": "no-store",
     },
@@ -151,12 +159,19 @@ function parseItems(value: unknown): OrderItem[] | null {
 }
 
 Deno.serve(async (req: Request): Promise<Response> => {
+  const origin = req.headers.get("origin") || "";
+  if (!ALLOWED_ORIGINS.has(origin)) {
+    return new Response("Forbidden origin", { status: 403, headers: { "Vary": "Origin" } });
+  }
+  const respond = (body: unknown, status = 200): Response =>
+    respond(body, status, origin);
+
   if (req.method === "OPTIONS") {
-    return new Response("ok", { status: 200, headers: corsHeaders });
+    return new Response("ok", { status: 200, headers: corsHeaders(origin) });
   }
 
   if (req.method !== "POST") {
-    return jsonResponse(
+    return respond(
       { success: false, error: "فقط درخواست POST مجاز است." },
       405,
     );
@@ -168,7 +183,7 @@ Deno.serve(async (req: Request): Promise<Response> => {
 
     if (!supabaseUrl || !secretKey) {
       console.error("Missing Supabase URL or server-side secret key.");
-      return jsonResponse(
+      return respond(
         { success: false, error: "تنظیمات امن سرور کامل نیست." },
         500,
       );
@@ -179,13 +194,13 @@ Deno.serve(async (req: Request): Promise<Response> => {
     );
     if (rateAllowed === null) {
       console.error("create-order rate-limit service unavailable or client IP missing.");
-      return jsonResponse(
+      return respond(
         { success: false, error: "سرویس ثبت سفارش موقتاً در دسترس نیست. کمی بعد دوباره تلاش کنید." },
         503,
       );
     }
     if (!rateAllowed) {
-      return jsonResponse(
+      return respond(
         { success: false, error: "تعداد درخواست‌ها بیش از حد مجاز است. چند دقیقه دیگر دوباره تلاش کنید." },
         429,
       );
@@ -195,14 +210,14 @@ Deno.serve(async (req: Request): Promise<Response> => {
     try {
       body = await req.json();
     } catch {
-      return jsonResponse(
+      return respond(
         { success: false, error: "بدنه درخواست JSON معتبر نیست." },
         400,
       );
     }
 
     if (!body || typeof body !== "object" || Array.isArray(body)) {
-      return jsonResponse(
+      return respond(
         { success: false, error: "ساختار درخواست معتبر نیست." },
         400,
       );
@@ -217,42 +232,42 @@ Deno.serve(async (req: Request): Promise<Response> => {
     const items = parseItems(data.items);
 
     if (!customerName || customerName.length > 120) {
-      return jsonResponse(
+      return respond(
         { success: false, error: "نام مشتری معتبر نیست." },
         400,
       );
     }
 
     if (!phone || phone.length > 30) {
-      return jsonResponse(
+      return respond(
         { success: false, error: "شماره تماس معتبر نیست." },
         400,
       );
     }
 
     if (!address || address.length > 1000) {
-      return jsonResponse(
+      return respond(
         { success: false, error: "نشانی معتبر نیست." },
         400,
       );
     }
 
     if (postalCode.length > 30) {
-      return jsonResponse(
+      return respond(
         { success: false, error: "کد پستی معتبر نیست." },
         400,
       );
     }
 
     if (couponCode.length > 40) {
-      return jsonResponse(
+      return respond(
         { success: false, error: "کد تخفیف معتبر نیست." },
         400,
       );
     }
 
     if (!items) {
-      return jsonResponse(
+      return respond(
         { success: false, error: "سبد خرید یا اطلاعات یکی از محصولات معتبر نیست." },
         400,
       );
@@ -284,7 +299,7 @@ Deno.serve(async (req: Request): Promise<Response> => {
       });
     } catch (error) {
       console.error("Supabase RPC network error:", error);
-      return jsonResponse(
+      return respond(
         { success: false, error: "ارتباط با سرور ثبت سفارش برقرار نشد. دوباره تلاش کنید." },
         502,
       );
@@ -298,7 +313,7 @@ Deno.serve(async (req: Request): Promise<Response> => {
         result = JSON.parse(responseText);
       } catch {
         console.error("Supabase RPC returned non-JSON response.");
-        return jsonResponse(
+        return respond(
           { success: false, error: "پاسخ سرور ثبت سفارش قابل‌خواندن نیست." },
           502,
         );
@@ -308,7 +323,7 @@ Deno.serve(async (req: Request): Promise<Response> => {
     if (!rpcResponse.ok) {
       // Detailed backend response stays in server logs, not exposed to shoppers.
       console.error("create_shop_order_v3 RPC failed:", rpcResponse.status, responseText);
-      return jsonResponse(
+      return respond(
         { success: false, error: "ثبت سفارش انجام نشد. موجودی و اطلاعات سفارش را بررسی کنید." },
         400,
       );
@@ -316,7 +331,7 @@ Deno.serve(async (req: Request): Promise<Response> => {
 
     if (!result || typeof result !== "object" || Array.isArray(result)) {
       console.error("create_shop_order_v3 returned an unexpected response:", result);
-      return jsonResponse(
+      return respond(
         { success: false, error: "پاسخ ثبت سفارش معتبر نیست." },
         502,
       );
@@ -334,7 +349,7 @@ Deno.serve(async (req: Request): Promise<Response> => {
       String(orderId).trim() === ""
     ) {
       console.error("create_shop_order_v3 did not confirm an order:", result);
-      return jsonResponse(
+      return respond(
         {
           success: false,
           error: typeof orderResult.error === "string"
@@ -346,14 +361,14 @@ Deno.serve(async (req: Request): Promise<Response> => {
     }
 
     // Preserve the SQL response fields used by the storefront receipt.
-    return jsonResponse({
+    return respond({
       ...orderResult,
       success: true,
       order_id: orderId,
     });
   } catch (error) {
     console.error("Unexpected create-order error:", error);
-    return jsonResponse(
+    return respond(
       { success: false, error: "خطای غیرمنتظره در ثبت سفارش." },
       500,
     );
