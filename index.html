@@ -3142,11 +3142,11 @@ footer strong,footer h2{color:var(--store-soft)!important}
         });
         let result = {};
         try { result = await response.json(); } catch {}
-        if (!response.ok || result.success === false) {
-          throw new Error(result.error || 'ثبت سفارش انجام نشد. لطفاً دوباره تلاش کنید.');
+        if (!response.ok || result?.success !== true || result.order_id === undefined || result.order_id === null || String(result.order_id).trim() === '') {
+          throw new Error(result?.error || 'پاسخ معتبر برای ثبت سفارش دریافت نشد؛ سفارش تأیید نشده است.');
         }
-        const orderId = result.order_id ?? result.order?.order_id ?? result.id ?? '';
-        const orderCode = result.order_code ?? result.order?.order_code ?? orderId;
+        const orderId = result.order_id;
+        const orderCode = result.order_code ?? orderId;
         activePaymentOrderId = orderId;
         activePaymentOrderCode = orderCode;
         activePaymentPhone = phone;
