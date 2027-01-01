@@ -3441,14 +3441,17 @@ footer strong,footer h2{color:var(--store-soft)!important}
         activePaymentOrderId = orderId;
         activePaymentOrderCode = orderCode;
         activePaymentPhone = phone;
-        await loadPaymentSettings();
+        // سفارش در سرور پذیرفته شده است؛ خطای بارگذاری تنظیمات جانبی نباید آن را ناموفق جلوه دهد.
+        try { await loadPaymentSettings(); }
+        catch (settingsError) { console.warn('Mardis payment settings refresh failed after order creation:', settingsError); }
         cart = [];
         saveCart();
         $('checkoutForm').reset();
         closeCart();
         setMessage($('checkoutMessage'), 'سفارش با موفقیت ثبت شد. رسید سفارش نمایش داده شده است.', 'success');
         showOrderConfirmation(orderCode, orderedLines);
-        await Promise.all([loadProducts(), loadSocialLinks(), loadPaymentSettings()]);
+        // تازه‌سازی‌های جانبی مستقل‌اند و نباید نتیجه ثبت موفق سفارش را تغییر دهند.
+        await Promise.allSettled([loadProducts(), loadSocialLinks(), loadPaymentSettings()]);
       } catch (error) {
         setMessage($('checkoutMessage'), error.message || 'خطا در ارتباط با سرور ثبت سفارش.', 'error');
       } finally {
