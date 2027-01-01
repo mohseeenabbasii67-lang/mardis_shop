@@ -167,7 +167,9 @@ Deno.serve(async (req: Request): Promise<Response> => {
   if (boundedBody === null) {
     return jsonResponse({ success: false, error: "حجم درخواست بارگذاری بیش از حد مجاز است." }, 413, origin);
   }
-  const formRequest = new Request(req.url, { method: "POST", headers: req.headers, body: boundedBody });
+  const bodyBuffer = new ArrayBuffer(boundedBody.byteLength);
+  new Uint8Array(bodyBuffer).set(boundedBody);
+  const formRequest = new Request(req.url, { method: "POST", headers: req.headers, body: bodyBuffer });
 
   try {
     const form = await formRequest.formData();
