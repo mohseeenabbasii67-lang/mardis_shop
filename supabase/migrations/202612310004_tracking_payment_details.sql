@@ -20,7 +20,8 @@ BEGIN
         '[[:space:]]', '', 'g'
     );
 
-    IF v_code !~ '^[0-9]{4}[0-9]{2,9} jsonb_build_object('success', false, 'error', 'کد سفارش معتبر نیست.');
+    IF v_code !~ ('^[0-9]{4}[0-9]{2,9}' || chr(36)) THEN
+        RETURN jsonb_build_object('success', false, 'error', 'کد سفارش معتبر نیست.');
     END IF;
 
     v_phone := regexp_replace(
