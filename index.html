@@ -3344,7 +3344,7 @@ footer strong,footer h2{color:var(--store-soft)!important}
       $('paymentIban').textContent = paymentSettings.iban || '—';
       $('paymentCardHolder').textContent = paymentSettings.card_holder || '—';
       $('bankPaymentInstructions').textContent = paymentSettings.instructions || 'پس از واریز، کد پیگیری را در همین فرم وارد کنید.';
-      $('bankPaymentBox').classList.toggle('hidden', !normalizeCardNumber(paymentSettings.card_number) || !paymentSettings.card_holder);
+      $('bankPaymentBox').classList.toggle('hidden', !(normalizeCardNumber(paymentSettings.card_number).length === 16 && Boolean(paymentSettings.bank_name && paymentSettings.card_holder)));
     }
     async function loadPaymentSettings() {
       const { data, error } = await db.from('site_settings').select('value').eq('key', PAYMENT_SETTING_KEY).maybeSingle();
