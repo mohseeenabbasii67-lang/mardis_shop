@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>آزمون مستقل سبد خرید | مردیس‌شاپ</title>
+<style>
+:root{font-family:Tahoma,Arial,sans-serif;color:#173044;background:#f4f7fa}body{max-width:850px;margin:28px auto;padding:0 16px}h1{font-size:1.45rem}.note{background:#fff7df;border:1px solid #e8d28d;padding:12px;border-radius:10px;line-height:1.9}.panel{background:white;border:1px solid #dce5eb;border-radius:12px;padding:16px;margin:14px 0}.summary{display:flex;gap:14px;flex-wrap:wrap}.summary strong{font-size:1.2rem}.pass{color:#087443}.fail{color:#b42318}li{padding:7px 0;border-bottom:1px solid #edf1f4}button{padding:10px 16px;border:0;border-radius:8px;background:#075477;color:white;font:inherit;cursor:pointer}
+</style>
+</head>
+<body>
+<h1>آزمون مستقل منطق سبد خرید</h1>
+<div class="note"><b>توجه:</b> این صفحه فقط با محصولات ساختگی و کلید ذخیره‌سازی جداگانه <code>mardis_shop_cart_test_v1</code> کار می‌کند. به Supabase یا سرویس ثبت سفارش وصل نمی‌شود و هیچ سفارش واقعی ایجاد نمی‌کند. این آزمون، تست مرورگریِ خودِ صفحه فروشگاه نیست.</div>
+<div class="panel summary"><div>نتیجه: <strong id="status">در انتظار اجرا</strong></div><div>موفق: <strong id="passed">۰</strong></div><div>ناموفق: <strong id="failed">۰</strong></div></div>
+<div class="panel"><button id="run">اجرای دوباره آزمون‌ها</button><ol id="results"></ol></div>
+<script>
+(() => {
+  'use strict';
+  const STORAGE_KEY = 'mardis_shop_cart_test_v1';
+  const products = {
+    101: {id:101, price:120000, stock:5, is_unique:false, active:true},
+    102: {id:102, price:85000, stock:1, is_unique:true, active:true},
+    103: {id:103, price:50000, stock:0, is_unique:false, active:true},
+    104: {id:104, price:70000, stock:4, is_unique:false, active:false}
+  };
+  let cart = [];
+  const readCart = raw => {
+    try {
+      const parsed = JSON.parse(raw || '[]');
+      if (!Array.isArray(parsed)) return [];
+      return parsed.filter(x => x && Number.isSafeInteger(Number(x.product_id)) &&
+        Number(x.product_id) > 0 && Number.isSafeInteger(Number(x.quantity)) && Number(x.quantity) > 0)
+        .map(x => ({product_id:Number(x.product_id), quantity:Number(x.quantity)}));
+    } catch (_) { return []; }
+  };
+  const addToCart = id => {
+    const p = products[id];
+    if (!p || !p.active || p.stock < 1) return false;
+    const old = cart.find(x => x.product_id === id);
+    if (p.is_unique && old) return false;
+    if (old) { if (old.quantity >= p.stock) return false; old.quantity++; }
+    else cart.push({product_id:id,quantity:1});
+    return true;
+  };
+  const changeQuantity = (id, delta) => {
+    const item = cart.find(x => x.product_id === id), p = products[id];
+    if (!item || !p) return false;
+    const next = item.quantity + delta;
+    if (next <= 0) { cart = cart.filter(x => x.product_id !== id); return true; }
+    if (next > p.stock || (p.is_unique && next > 1)) return false;
+    item.quantity = next; return true;
+  };
+  const remove = id => { const n=cart.length; cart=cart.filter(x=>x.product_id!==id); return cart.length<n; };
+  const total = () => cart.reduce((sum,x)=>sum + products[x.product_id].price*x.quantity,0);
+  const saveCart = () => localStorage.setItem(STORAGE_KEY, JSON.stringify(cart));
+  const loadStoredCart = () => readCart(localStorage.getItem(STORAGE_KEY));
+  const tests = [];
+  const assert = (name, fn) => { try { fn(); tests.push([name,true]); } catch(e) { tests.push([name,false,e.message]); } };
+  const equal = (a,b) => { if (a !== b) throw new Error('مقدار مورد انتظار '+b+' بود، اما '+a+' به‌دست آمد.'); };
+  function run() {
+    tests.length=0; cart=[];
+    assert('افزودن محصول موجود',()=>{equal(addToCart(101),true);equal(cart.length,1);equal(cart[0].quantity,1);});
+    assert('افزایش تعداد',()=>{equal(changeQuantity(101,1),true);equal(cart[0].quantity,2);});
+    assert('افزودن پیاپی تا سقف موجودی',()=>{cart=[];for(let i=0;i<5;i++)equal(addToCart(101),true);equal(addToCart(101),false);equal(cart[0].quantity,5);});
+    assert('جلوگیری از عبور از موجودی',()=>{cart=[{product_id:101,quantity:5}];equal(changeQuantity(101,1),false);equal(cart[0].quantity,5);});
+    assert('کاهش تعداد',()=>{cart=[{product_id:101,quantity:2}];equal(changeQuantity(101,-1),true);equal(cart[0].quantity,1);});
+    assert('کاهش تعداد از یک، محصول را از سبد حذف می‌کند',()=>{cart=[{product_id:101,quantity:1}];equal(changeQuantity(101,-1),true);equal(cart.length,0);});
+    assert('محصول تک‌عدد',()=>{cart=[];equal(addToCart(102),true);equal(addToCart(102),false);equal(cart[0].quantity,1);});
+    assert('محصول ناموجود یا غیرفعال اضافه نمی‌شود',()=>{equal(addToCart(103),false);equal(addToCart(104),false);});
+    assert('حذف محصول',()=>{cart=[{product_id:101,quantity:2}];equal(remove(101),true);equal(cart.length,0);});
+    assert('محاسبه جمع کل چند محصول',()=>{cart=[{product_id:101,quantity:2},{product_id:102,quantity:1}];equal(total(),325000);});
+    assert('بازیابی داده خراب بدون توقف',()=>{equal(readCart('{bad json').length,0);});
+    assert('پاک‌سازی شناسه و تعداد نامعتبر',()=>{equal(readCart('[{"product_id":-1,"quantity":2},{"product_id":101,"quantity":0},{"product_id":101,"quantity":2}]').length,1);});
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(cart)); localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+    assert('ذخیره و بازیابی سبد از حافظه مرورگر',()=>{
+      cart=[{product_id:101,quantity:3},{product_id:102,quantity:1}];
+      saveCart();
+      const restored=loadStoredCart();
+      equal(restored.length,2);equal(restored[0].quantity,3);equal(restored[1].product_id,102);
+      localStorage.removeItem(STORAGE_KEY);
+    });
+    const passed=tests.filter(x=>x[1]).length, failed=tests.length-passed;
+    document.getElementById('passed').textContent=passed;
+    document.getElementById('failed').textContent=failed;
+    document.getElementById('status').textContent=failed?'نیازمند بررسی':'همه آزمون‌ها موفق';
+    document.getElementById('status').className=failed?'fail':'pass';
+    document.getElementById('results').innerHTML=tests.map(x=>'<li class="'+(x[1]?'pass':'fail')+'">'+(x[1]?'✓ ':'✗ ')+x[0]+(x[2]?' — '+x[2]:'')+'</li>').join('');
+  }
+  document.getElementById('run').addEventListener('click',run);
+  run();
+})();
+</script>
+</body>
+</html>

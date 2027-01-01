@@ -25,7 +25,17 @@
     *{box-sizing:border-box}body{margin:0;line-height:1.9}header{background:#fff;border-bottom:1px solid var(--line);padding:16px max(5%,calc((100% - 1100px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}header a{color:var(--navy);font-weight:800;text-decoration:none;font-size:20px}.back{font-size:13px;color:var(--teal);font-weight:700}
     main{max-width:1100px;margin:28px auto;padding:0 18px}.crumb{font-size:13px;color:var(--muted);margin:0 0 16px}.crumb a{color:var(--teal);text-decoration:none}.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 10px 30px #173c3509}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}.gallery{background:#f7faf8;border-radius:16px;min-height:320px;display:grid;place-items:center;overflow:hidden}.gallery img{width:100%;height:420px;object-fit:contain}.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.thumbs button{width:66px;height:66px;padding:3px;border:1px solid var(--line);border-radius:9px;background:#fff;cursor:pointer}.thumbs img{width:100%;height:100%;object-fit:cover}.category{color:var(--muted);font-size:13px}.price{color:var(--teal);font-size:22px;font-weight:800;margin:14px 0}.old{color:#87949a;text-decoration:line-through;font-size:14px;margin-right:8px}.specs{background:#f7faf8;border:1px solid var(--line);border-radius:13px;padding:12px 16px;margin:16px 0}.specs p{margin:5px 0}.description{white-space:pre-wrap;color:#52666b}.stock{font-weight:700;font-size:14px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.actions a{display:inline-block;padding:10px 17px;border-radius:11px;text-decoration:none;font-weight:700;background:var(--teal);color:white}.actions a.secondary{background:#edf5f1;color:#176c63}.message{padding:18px;border-radius:12px;background:#f7faf8;color:#52666b}.hidden{display:none!important}footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
     @media(max-width:700px){.layout{grid-template-columns:1fr}.gallery{min-height:220px}.gallery img{height:280px}.panel{padding:16px}header{padding:14px 18px}}
-  </style>
+  
+    .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .actions button,.actions a{display:grid;place-items:center;min-height:48px;border:0;cursor:pointer;font:inherit;font-weight:800}
+    .actions button{background:linear-gradient(135deg,#0c8b80,#08736f);color:#fff;border-radius:11px;padding:10px 17px}
+    .actions button:disabled{opacity:.55;cursor:not-allowed}
+    .actions a.tertiary{background:#f3f6f4;color:#4d6660}
+    .message.success-message{background:#eaf7ef;color:#17633d;border:1px solid #cfe9d7}
+    .message.error-message{background:#fff1ef;color:#9b342b;border:1px solid #f0d1cc}
+    @media(max-width:700px){.actions{grid-template-columns:1fr}.gallery img{height:min(72vw,360px);max-height:360px}.panel{border-radius:16px}}
+
+</style>
 </head>
 <body>
   <header><a href="/">مردیس‌شاپ</a><a class="back" href="/#products">بازگشت به همه محصولات ←</a></header>
@@ -84,12 +94,37 @@
       const specsHtml = specs.length ? '<section class="specs"><b>مشخصات محصول</b>' + specs.map(([k,v])=>'<p><strong>'+escapeHtml(k)+':</strong> '+escapeHtml(v)+'</p>').join('') + '</section>' : '';
       const imageHtml = images.length ? '<img id="mainImage" src="'+escapeHtml(images[0])+'" alt="'+escapeHtml(product.name)+'">' : '<span>تصویری برای این محصول ثبت نشده است.</span>';
       const thumbs = images.length>1 ? '<div class="thumbs">'+images.map((url,i)=>'<button type="button" data-image-index="'+i+'" aria-label="نمایش تصویر '+(i+1)+'"><img src="'+escapeHtml(url)+'" alt="'+escapeHtml(product.name)+'"></button>').join('')+'</div>' : '';
-      root.innerHTML = '<div class="layout"><div><div class="gallery">'+imageHtml+'</div>'+thumbs+'</div><div><h1>'+escapeHtml(product.name)+'</h1><p class="category">'+escapeHtml(product.category || 'محصول مردیس‌شاپ')+'</p><p class="description">'+escapeHtml(description || 'برای این محصول توضیحات بیشتری ثبت نشده است.')+'</p>'+specsHtml+'<p class="price">'+money(price)+(discounted?'<span class="old">'+money(product.price)+'</span>':'')+'</p><p class="stock">'+(stock>0?'موجود · تعداد موجود: '+stock.toLocaleString('fa-IR'):'فعلاً ناموجود')+'</p><div class="actions"><a href="/#products">مشاهده سایر محصولات</a><a class="secondary" href="/#contactSection">پرسش درباره محصول</a></div></div></div>';
+      root.innerHTML = '<div class="layout"><div><div class="gallery">'+imageHtml+'</div>'+thumbs+'</div><div><h1>'+escapeHtml(product.name)+'</h1><p class="category">'+escapeHtml(product.category || 'محصول مردیس‌شاپ')+'</p><p class="description">'+escapeHtml(description || 'برای این محصول توضیحات بیشتری ثبت نشده است.')+'</p>'+specsHtml+'<p class="price">'+money(price)+(discounted?'<span class="old">'+money(product.price)+'</span>':'')+'</p><p class="stock">'+(stock>0?'موجود · تعداد موجود: '+stock.toLocaleString('fa-IR'):'فعلاً ناموجود')+'</p><div class="actions"><button type="button" id="addProductToCart" '+(stock<1?'disabled':'')+'>افزودن به سبد خرید</button><a class="secondary" href="/?openCart=1#products">مشاهده سبد خرید</a><a class="tertiary" href="/#products">مشاهده سایر محصولات</a></div><p id="productCartMessage" class="message hidden" aria-live="polite"></p></div></div>';
       root.querySelectorAll('[data-image-index]').forEach(button => button.addEventListener('click',()=>{
         const image = images[Number(button.dataset.imageIndex)];
         const main = root.querySelector('#mainImage');
         if (main && image) main.src = image;
       }));
+      const addButton = root.querySelector('#addProductToCart');
+      addButton?.addEventListener('click', () => {
+        try {
+          const key = 'mardis_shop_cart_v1';
+          const stored = JSON.parse(localStorage.getItem(key) || '[]');
+          const items = Array.isArray(stored) ? stored.filter(x => x && Number.isSafeInteger(Number(x.product_id)) && Number(x.product_id)>0 && Number.isSafeInteger(Number(x.quantity)) && Number(x.quantity)>0).map(x => ({product_id:Number(x.product_id),quantity:Number(x.quantity)})) : [];
+          const existing = items.find(x => Number(x.product_id) === Number(product.id));
+          const nextQuantity = (existing?.quantity || 0) + 1;
+          if (nextQuantity > stock) { showCartMessage('موجودی این محصول برای تعداد درخواستی کافی نیست.', false); return; }
+          if (product.is_unique && nextQuantity > 1) { showCartMessage('از این محصول تک‌نسخه‌ای فقط یک عدد قابل سفارش است.', false); return; }
+          if (existing) existing.quantity = nextQuantity;
+          else items.push({product_id:Number(product.id),quantity:1});
+          localStorage.setItem(key, JSON.stringify(items));
+          showCartMessage('محصول به سبد خرید اضافه شد. برای مشاهده سبد، دکمه «مشاهده سبد خرید» را بزنید.', true);
+          addButton.textContent = 'به سبد خرید اضافه شد ✓';
+        } catch (error) { showCartMessage('ذخیره سبد خرید در این مرورگر ممکن نشد. لطفاً دوباره تلاش کنید.', false); }
+      });
+      function showCartMessage(text, success) {
+        const box = root.querySelector('#productCartMessage');
+        if (!box) return;
+        box.textContent = text;
+        box.classList.remove('hidden');
+        box.classList.toggle('success-message', success);
+        box.classList.toggle('error-message', !success);
+      }
       const productSchema = {
         '@context':'https://schema.org','@type':'Product',
         '@id':canonical+'#product','name':product.name,'description':description || summary,

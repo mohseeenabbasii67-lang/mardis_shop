@@ -208,7 +208,18 @@ body {
     #siteFooter > p:last-of-type{color:#e8f3fa}
     #siteFooter > small{display:inline-block;margin-top:8px;color:#b9d8df}
     #shippingReturns .info-tile:before{content:"✓";display:inline-grid;place-items:center;width:27px;height:27px;border-radius:50%;background:#b9f4e5;color:#075c67;font-weight:900;margin-bottom:7px}
-    @media(max-width:520px){.order-confirmation-panel{padding:19px}.confirmation-title{font-size:20px}.confirmation-actions{flex-direction:column}.confirmation-number strong{font-size:21px}}
+    @media(max-width:520px){
+      .order-confirmation{padding:8px}
+      .order-confirmation-panel{width:100%;max-height:94dvh;padding:16px;overscroll-behavior:contain}
+      .confirmation-title{font-size:20px}
+      .confirmation-actions{flex-direction:column}
+      .confirmation-number strong{display:block;font-size:20px;overflow-wrap:anywhere;word-break:break-word}
+      .confirmation-item{align-items:flex-start;min-width:0}
+      .confirmation-item span{min-width:0;overflow-wrap:anywhere;word-break:break-word}
+      .confirmation-total{align-items:flex-start;flex-wrap:wrap}
+      #bankPaymentBox{min-width:0;overflow-wrap:anywhere}
+      #bankPaymentBox strong,#bankPaymentBox span{overflow-wrap:anywhere;word-break:break-word}
+    }
 
 
     /* سبد خرید شناور و پنجره‌ای */
@@ -574,6 +585,12 @@ nav[aria-label="منوی اصلی"] a:hover{filter:brightness(1.12);transform:tr
   }
 }
 
+
+    /* جستجوی جمع‌وجور با نشان ذره‌بین */
+    header .searchbox{min-height:42px;max-width:480px;justify-self:center;border-radius:12px}
+    header .searchbox input{padding:9px 13px;font-size:14px}
+    header .searchbox .search-icon{display:grid;place-items:center;flex:0 0 auto;padding:8px 13px}
+    @media(max-width:800px){header .searchbox{width:100%;max-width:420px}}
 </style>
 
 <style id="admin-toggle-feedback">
@@ -771,7 +788,18 @@ body {
     #siteFooter > p:last-of-type{color:#e8f3fa}
     #siteFooter > small{display:inline-block;margin-top:8px;color:#b9d8df}
     #shippingReturns .info-tile:before{content:"✓";display:inline-grid;place-items:center;width:27px;height:27px;border-radius:50%;background:#b9f4e5;color:#075c67;font-weight:900;margin-bottom:7px}
-    @media(max-width:520px){.order-confirmation-panel{padding:19px}.confirmation-title{font-size:20px}.confirmation-actions{flex-direction:column}.confirmation-number strong{font-size:21px}}
+    @media(max-width:520px){
+      .order-confirmation{padding:8px}
+      .order-confirmation-panel{width:100%;max-height:94dvh;padding:16px;overscroll-behavior:contain}
+      .confirmation-title{font-size:20px}
+      .confirmation-actions{flex-direction:column}
+      .confirmation-number strong{display:block;font-size:20px;overflow-wrap:anywhere;word-break:break-word}
+      .confirmation-item{align-items:flex-start;min-width:0}
+      .confirmation-item span{min-width:0;overflow-wrap:anywhere;word-break:break-word}
+      .confirmation-total{align-items:flex-start;flex-wrap:wrap}
+      #bankPaymentBox{min-width:0;overflow-wrap:anywhere}
+      #bankPaymentBox strong,#bankPaymentBox span{overflow-wrap:anywhere;word-break:break-word}
+    }
 
 
     /* سبد خرید شناور و پنجره‌ای */
@@ -1629,6 +1657,10 @@ footer a{color:#fff5f8!important}
 
 
 <style id="mardis-horizontal-products">
+  .mardis-catalog-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+  .mardis-view-switch{display:flex;gap:6px;align-items:center}
+  .mardis-view-switch button{width:auto;margin:0;padding:8px 13px;border:1px solid #dce7e2;border-radius:9px;background:#fff;color:#49645f;font-size:12px}
+  .mardis-view-switch button.active{background:#e7f3ef;border-color:#9dc9bb;color:#126d62}
   .mardis-carousel-controls{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin:0 0 12px}
   .mardis-carousel-controls span{margin-inline:auto}
   .mardis-carousel-controls button{width:40px;height:40px;flex:0 0 40px;padding:0;margin:0;border-radius:50%;font-size:25px;line-height:1;background:linear-gradient(135deg,#d99bb2,#b87592);color:#fff}
@@ -1639,6 +1671,32 @@ footer a{color:#fff5f8!important}
   #products.mardis-products-track::-webkit-scrollbar-thumb{background:#d5a2b5;border-radius:10px}
   @media(max-width:600px){#products.mardis-products-track>.product{flex-basis:76%;}.mardis-carousel-controls span{font-size:11px}}
   @media(prefers-reduced-motion:reduce){#products.mardis-products-track{scroll-behavior:auto}}
+  #products.mardis-products-track.mardis-list-view{display:grid;grid-template-columns:1fr;overflow:visible;scroll-snap-type:none;padding:0;gap:12px}
+  #products.mardis-products-track.mardis-list-view>.product{display:grid;grid-template-columns:minmax(125px,190px) minmax(0,1fr);align-items:stretch;flex:auto;width:100%;scroll-snap-align:none}
+  #products.mardis-products-track.mardis-list-view>.product .product-media{grid-column:1;grid-row:1;min-height:190px}
+  #products.mardis-products-track.mardis-list-view>.product .product-media>img{height:100%;min-height:190px;max-height:230px;object-fit:contain}
+  #products.mardis-products-track.mardis-list-view>.product>.info{grid-column:2;grid-row:1;padding:16px 18px}
+  #products.mardis-products-track.mardis-list-view>.product .product-actions{max-width:360px}
+  #products.mardis-products-track.mardis-list-view>.product .product-description{-webkit-line-clamp:3}
+  #products.mardis-products-track.mardis-list-view~.mardis-carousel-controls{display:none}
+  .mardis-catalog-toolbar.mardis-list-mode .mardis-carousel-controls{display:none}
+  @media(max-width:600px){
+    .mardis-catalog-toolbar{align-items:stretch}
+    .mardis-view-switch{width:100%}
+    .mardis-view-switch button{flex:1}
+    #products.mardis-products-track.mardis-list-view>.product{grid-template-columns:105px minmax(0,1fr)}
+    #products.mardis-products-track.mardis-list-view>.product .product-media,
+    #products.mardis-products-track.mardis-list-view>.product .product-media>img{min-height:145px}
+    #products.mardis-products-track.mardis-list-view>.product .product-media>img{height:145px;padding:7px}
+    #products.mardis-products-track.mardis-list-view>.product>.info{padding:10px}
+    #products.mardis-products-track.mardis-list-view>.product .info>b{font-size:13px}
+    #products.mardis-products-track.mardis-list-view>.product .price{font-size:14px;margin:6px 0}
+    #products.mardis-products-track.mardis-list-view>.product .product-description{font-size:11px;min-height:0;-webkit-line-clamp:2}
+    #products.mardis-products-track.mardis-list-view>.product .product-actions{grid-template-columns:1fr;gap:5px}
+    #products.mardis-products-track.mardis-list-view>.product .product-actions button,
+    #products.mardis-products-track.mardis-list-view>.product .product-actions a{font-size:11px;padding:8px 4px}
+  }
+
 
 /* بهینه‌سازی واکنش‌گرایی در نمایشگرهای مختلف */
 html{width:100%;max-width:100%;overflow-x:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -1990,12 +2048,502 @@ footer strong,footer h2{color:var(--store-soft)!important}
 @media(max-width:420px){.store-theme-grid{grid-template-columns:1fr}}
 </style>
 
+
+<style id="mardis-compact-mobile-catalog">
+/* استانداردسازی مستقل فیلترهای ویترین در موبایل */
+@media (max-width: 600px) {
+  #productsSection.products-panel {
+    padding: 12px;
+    margin-top: 10px;
+    border-radius: 15px;
+  }
+  #productsSection .section-heading {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  #productsSection .section-heading > div { min-width: 0; }
+  #productsSection .section-heading .eyebrow {
+    display: block;
+    margin: 0 0 1px;
+    font-size: 10px;
+    line-height: 1.4;
+  }
+  #productsSection .section-heading h2 {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.55;
+  }
+  #productsSection .section-heading p.muted { display: none; }
+  #productsSection .products-count {
+    flex: 0 0 auto;
+    align-self: center;
+    padding: 5px 8px;
+    font-size: 10px;
+    line-height: 1.5;
+  }
+
+  /* هر فیلتر یک ردیف مستقل؛ عنوان و منوی انتخاب روی هم قرار نمی‌گیرند */
+  #productsSection .catalog-tools {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 9px !important;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px !important;
+    margin: 0 0 11px;
+    border-radius: 11px;
+    overflow: visible;
+  }
+  #productsSection .catalog-tools > label {
+    display: block !important;
+    position: relative;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    color: #52645c;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.6;
+    text-align: right;
+    white-space: normal;
+  }
+  #productsSection .catalog-tools > label > select {
+    position: static !important;
+    display: block !important;
+    float: none !important;
+    transform: none !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    height: 42px;
+    min-height: 42px;
+    margin: 4px 0 0 !important;
+    padding: 7px 10px !important;
+    border: 1px solid #cbded4;
+    border-radius: 9px;
+    background-color: #fff;
+    color: #263f37;
+    font-family: inherit;
+    font-size: 12px;
+    line-height: 1.5;
+    text-align: right;
+    direction: rtl;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+}
+@media (max-width: 360px) {
+  #productsSection.products-panel { padding: 10px; }
+  #productsSection .catalog-tools { gap: 8px !important; padding: 8px !important; }
+  #productsSection .catalog-tools > label { font-size: 10px; }
+  #productsSection .catalog-tools > label > select { height: 40px; min-height: 40px; font-size: 11px; }
+  #productsSection .section-heading h2 { font-size: 15px; }
+}
+</style>
+
+
+<style id="mardis-mobile-products-carousel-v2">
+/* موبایل: چهار کارت در نمای اولیه، در دو ردیف و قابل پیمایش افقی */
+@media (max-width: 600px) {
+  #products.mardis-products-track {
+    display: grid !important;
+    grid-auto-flow: column !important;
+    grid-template-rows: repeat(2, minmax(0, 1fr)) !important;
+    grid-auto-columns: calc(50% - 7px) !important;
+    grid-template-columns: none !important;
+    gap: 10px !important;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    padding: 5px 2px 13px !important;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-x pan-y;
+    overscroll-behavior-x: contain;
+  }
+  #products.mardis-products-track > .product {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    flex: none !important;
+    aspect-ratio: 1 / 1 !important;
+    scroll-snap-align: start;
+  }
+  #products.mardis-products-track > p {
+    grid-column: 1 / -1;
+    min-width: 100%;
+  }
+  .mardis-carousel-controls {
+    justify-content: space-between;
+    gap: 8px;
+    margin: 0 0 9px;
+  }
+  .mardis-carousel-controls span {
+    flex: 1 1 auto;
+    text-align: center;
+    font-size: 10px !important;
+    line-height: 1.6;
+  }
+  .mardis-carousel-controls button {
+    flex: 0 0 36px;
+    width: 36px;
+    height: 36px;
+    min-height: 36px;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 23px;
+    touch-action: manipulation;
+  }
+}
+</style>
+
+
+<style id="mardis-mobile-products-carousel-v6">
+/* کارت‌های استاندارد موبایل: تصویر کامل در بالا، مشخصات و دکمه‌ها در پایین */
+@media(max-width:700px){
+  #products.mardis-products-track{
+    display:grid!important;grid-auto-flow:column!important;
+    grid-template-columns:none!important;grid-template-rows:repeat(2,minmax(0,1fr))!important;
+    grid-auto-columns:calc((100% - 12px)/2)!important;gap:12px!important;
+    align-items:stretch!important;overflow-x:auto!important;overflow-y:hidden!important;
+    direction:rtl!important;padding:7px 2px 14px!important;
+    scroll-snap-type:x mandatory!important;-webkit-overflow-scrolling:touch!important;
+    overscroll-behavior-x:contain!important;touch-action:pan-x pan-y!important;
+  }
+  #products.mardis-products-track>.product{
+    display:flex!important;flex-direction:column!important;box-sizing:border-box!important;
+    width:100%!important;min-width:0!important;max-width:none!important;
+    height:390px!important;min-height:390px!important;max-height:390px!important;
+    aspect-ratio:auto!important;overflow:hidden!important;border-radius:13px!important;
+    scroll-snap-align:start!important;
+  }
+  #products.mardis-products-track>.product>.product-media{
+    display:grid!important;place-items:center!important;position:relative!important;
+    box-sizing:border-box!important;flex:0 0 176px!important;
+    width:100%!important;height:176px!important;min-height:176px!important;max-height:176px!important;
+    padding:10px!important;overflow:hidden!important;background:#fff!important;
+  }
+  #products.mardis-products-track>.product>.product-media>img{
+    display:block!important;position:static!important;box-sizing:border-box!important;
+    width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;
+    max-width:100%!important;max-height:100%!important;
+    object-fit:contain!important;object-position:center center!important;
+    padding:0!important;margin:0 auto!important;
+  }
+  #products.mardis-products-track>.product>.product-media>.product-no-image{
+    display:grid!important;place-items:center!important;width:100%!important;height:100%!important;
+  }
+  #products.mardis-products-track>.product>.info{
+    display:flex!important;flex:1 1 auto!important;flex-direction:column!important;
+    align-items:stretch!important;justify-content:flex-start!important;
+    box-sizing:border-box!important;width:100%!important;min-height:0!important;
+    height:auto!important;overflow:hidden!important;padding:9px!important;gap:0!important;
+  }
+  #products.mardis-products-track>.product .info>b{
+    display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;
+    overflow:hidden!important;min-height:0!important;margin:0 0 4px!important;
+    font-size:11px!important;line-height:1.65!important;
+  }
+  #products.mardis-products-track>.product .product-category{
+    display:block!important;margin:0 0 4px!important;font-size:9px!important;line-height:1.5!important;
+  }
+  #products.mardis-products-track>.product .product-description{display:none!important}
+  #products.mardis-products-track>.product .price{
+    display:flex!important;flex-wrap:wrap!important;align-items:baseline!important;
+    gap:4px!important;margin:3px 0 5px!important;padding:4px 6px!important;
+    font-size:12px!important;line-height:1.5!important;
+  }
+  #products.mardis-products-track>.product .old-price{font-size:9px!important}
+  #products.mardis-products-track>.product .product-stock{
+    display:flex!important;flex-direction:row!important;align-items:center!important;
+    gap:4px!important;margin:0 0 5px!important;font-size:9px!important;
+  }
+  #products.mardis-products-track>.product .product-stock small{font-size:9px!important}
+  #products.mardis-products-track>.product .product-stock .badge{font-size:9px!important;padding:2px 5px!important}
+  #products.mardis-products-track>.product .product-actions{
+    display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+    align-items:stretch!important;gap:5px!important;
+    margin-top:auto!important;padding-top:6px!important;width:100%!important;
+  }
+  #products.mardis-products-track>.product .product-actions>a,
+  #products.mardis-products-track>.product .product-actions>button{
+    display:grid!important;place-items:center!important;box-sizing:border-box!important;
+    width:100%!important;min-width:0!important;min-height:34px!important;height:auto!important;
+    margin:0!important;padding:6px 5px!important;font-size:10px!important;
+    line-height:1.5!important;white-space:normal!important;text-align:center!important;
+  }
+  #products.mardis-products-track>p{grid-column:1/-1}
+  .mardis-carousel-controls button{flex:0 0 38px!important;width:38px!important;height:38px!important}
+}
+@media(max-width:380px){
+  #products.mardis-products-track>.product{height:372px!important;min-height:372px!important;max-height:372px!important}
+  #products.mardis-products-track>.product>.product-media{
+    height:158px!important;min-height:158px!important;max-height:158px!important;flex-basis:158px!important;
+  }
+  #products.mardis-products-track>.product>.info{padding:8px!important}
+  #products.mardis-products-track>.product .product-actions>a,
+  #products.mardis-products-track>.product .product-actions>button{font-size:9px!important}
+}
+
+    /* Mardis product detail, cart and checkout refinement v1 */
+    .product-dialog-panel{border:1px solid #e6ece8}
+    .dialog-product-layout{gap:24px}
+    .dialog-gallery-main{object-fit:contain!important;background:#f7f8f6}
+    .dialog-gallery-thumbs img{object-fit:contain!important}
+    .dialog-product-layout .price{font-size:21px}
+    .dialog-product-layout [data-dialog-add]{width:100%;min-height:48px;margin-top:12px;border-radius:12px}
+    .cart-line-modern{grid-template-columns:88px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0}
+    .cart-line-image{width:88px;height:100px;object-fit:contain;background:#f6f8f6;border:1px solid #edf0ec;border-radius:12px;padding:6px}
+    .cart-line-no-image{display:grid;place-items:center;color:#8b9892;font-size:12px}
+    .cart-line-info{min-width:0;display:grid;gap:3px}
+    .cart-line-info>b{color:#173a43;font-size:14px;line-height:1.7}
+    .cart-line-unit{font-size:13px;color:#526b68}
+    .cart-line-unit small{color:#87938f}
+    .cart-line-subtotal{color:#087f78;font-size:14px}
+    .cart-line-controls{display:grid;justify-items:center;gap:8px}
+    .cart-line-controls .qty{display:flex;align-items:center;gap:7px}
+    .cart-line-controls .qty button{width:32px;min-width:32px;height:32px;padding:0;margin:0;border-radius:9px}
+    .cart-line-controls .qty b{min-width:18px;text-align:center}
+    .cart-remove{width:auto!important;padding:4px 8px!important;margin:0!important;background:transparent!important;color:#a33b32!important;font-size:12px;border:1px solid #f0d7d3!important}
+    .cart-empty{display:grid;justify-items:center;gap:6px;padding:30px 12px;text-align:center;background:#f8faf8;border:1px dashed #dce7df;border-radius:15px;color:#49615b}
+    .cart-empty>span{font-size:30px}.cart-empty small{color:#82908a}
+    .checkout-section-title h3{margin:0;color:var(--navy);font-size:19px}
+    .checkout-section-title p{margin:2px 0 12px}
+    .checkout-review{padding:14px;margin:0 0 14px;border:1px solid #e5ece6;border-radius:14px;background:linear-gradient(145deg,#f8fbf8,#fbf7ef)}
+    .checkout-review-head,.checkout-review-row,.checkout-review-total{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .checkout-review-head{padding-bottom:9px;border-bottom:1px solid #e4ebe5;color:#173a43}
+    .checkout-review-head span,.checkout-review small{font-size:12px;color:#82908a}
+    .checkout-review-row{padding-top:8px;font-size:13px;color:#61736e}
+    .checkout-review-total{margin-top:12px;padding-top:11px;border-top:1px solid #e4ebe5;font-weight:800;color:#173a43}
+    .checkout-review-total strong{font-size:18px;color:#087f78}
+    #checkoutForm{display:grid;gap:5px}
+    #checkoutForm input,#checkoutForm textarea{margin:3px 0;padding:12px 13px;border-radius:11px}
+    #checkoutForm button{min-height:48px;border-radius:12px;margin-top:9px}
+    @media(max-width:520px){
+      .cart-line-modern{grid-template-columns:70px minmax(0,1fr);gap:10px}
+      .cart-line-image{width:70px;height:82px}
+      .cart-line-controls{grid-column:2;display:flex;justify-content:space-between;width:100%}
+      .cart-line-info>b{font-size:13px}
+      .checkout-review{padding:12px}
+      .dialog-product-layout{gap:14px}
+    }
+
+</style>
+
+
+<style id="mardis-horizontal-products-override">
+/* نمای کارت افقی باید بر قوانین قدیمی کاروسل موبایل اولویت داشته باشد. */
+#products.mardis-products-track.mardis-list-view{
+  display:grid!important;grid-auto-flow:row!important;grid-template-columns:minmax(0,1fr)!important;
+  grid-template-rows:none!important;grid-auto-columns:auto!important;
+  height:auto!important;max-height:none!important;overflow:visible!important;
+  padding:0!important;scroll-snap-type:none!important;
+}
+#products.mardis-products-track.mardis-list-view>.product{
+  display:grid!important;grid-template-columns:minmax(125px,190px) minmax(0,1fr)!important;
+  grid-auto-flow:row!important;flex:none!important;width:100%!important;height:auto!important;
+  min-height:0!important;max-height:none!important;aspect-ratio:auto!important;
+  overflow:hidden!important;scroll-snap-align:none!important;
+}
+#products.mardis-products-track.mardis-list-view>.product>.product-media{
+  display:grid!important;grid-column:1!important;grid-row:1!important;
+  flex:none!important;width:100%!important;height:auto!important;min-height:190px!important;
+  max-height:none!important;
+}
+#products.mardis-products-track.mardis-list-view>.product>.product-media>img{
+  width:100%!important;height:100%!important;min-height:190px!important;max-height:230px!important;
+  object-fit:contain!important;
+}
+#products.mardis-products-track.mardis-list-view>.product>.info{
+  display:flex!important;grid-column:2!important;grid-row:1!important;
+  width:100%!important;height:auto!important;min-height:0!important;overflow:visible!important;
+}
+#products.mardis-products-track.mardis-list-view>.product .product-description{display:-webkit-box!important}
+#products.mardis-products-track.mardis-list-view~.mardis-carousel-controls,
+.mardis-catalog-toolbar.mardis-list-mode .mardis-carousel-controls{display:none!important}
+@media(max-width:700px){
+  #products.mardis-products-track.mardis-list-view{
+    display:grid!important;grid-auto-flow:row!important;grid-template-columns:minmax(0,1fr)!important;
+    grid-template-rows:none!important;grid-auto-columns:auto!important;
+    height:auto!important;overflow:visible!important;padding:0!important;
+  }
+  #products.mardis-products-track.mardis-list-view>.product{
+    display:grid!important;grid-template-columns:105px minmax(0,1fr)!important;
+    width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;
+    aspect-ratio:auto!important;overflow:hidden!important;
+  }
+  #products.mardis-products-track.mardis-list-view>.product>.product-media{
+    height:145px!important;min-height:145px!important;max-height:145px!important;
+    flex:none!important;padding:7px!important;
+  }
+  #products.mardis-products-track.mardis-list-view>.product>.product-media>img{
+    height:100%!important;min-height:0!important;max-height:100%!important;padding:0!important;
+  }
+  #products.mardis-products-track.mardis-list-view>.product>.info{
+    grid-column:2!important;grid-row:1!important;padding:10px!important;
+    height:auto!important;min-height:0!important;overflow:visible!important;
+  }
+  #products.mardis-products-track.mardis-list-view>.product .product-description{
+    display:-webkit-box!important;-webkit-line-clamp:2!important;
+  }
+  #products.mardis-products-track.mardis-list-view>.product .product-actions{
+    display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+  }
+}
+</style>
+
+<style id="mardis-mobile-search-compact">
+@media (max-width:760px){
+  header .searchbox{
+    width:min(100%,360px)!important;
+    max-width:360px!important;
+    min-height:38px!important;
+    justify-self:center;
+    border-radius:11px!important;
+  }
+  header .searchbox input{
+    padding:7px 10px!important;
+    font-size:13px!important;
+  }
+  header .searchbox .search-icon{
+    padding:6px 10px!important;
+  }
+  header .searchbox .search-icon svg{
+    width:18px;
+    height:18px;
+  }
+}
+@media (max-width:380px){
+  header .searchbox{width:min(100%,330px)!important}
+}
+</style>
+
+<style id="mardis-entry-priority-mobile">
+/* اولویت محتوای اصلی در ورود موبایل: هدر کوتاه، بنر نزدیک‌تر و ویترین فشرده */
+@media (max-width: 760px) {
+  .topbar { padding: 5px 10px !important; min-height: 28px; }
+  header {
+    display: grid !important;
+    grid-template-columns: auto auto minmax(88px,1fr) !important;
+    grid-template-rows: auto auto !important;
+    gap: 7px 8px !important;
+    padding: 8px 12px !important;
+  }
+  header .brand { grid-column: 1 / -1 !important; grid-row: 1 !important; min-width: 0; }
+  header .header-actions { display: contents !important; }
+  header #openCartButton { grid-column: 1 !important; grid-row: 2 !important; min-width: 0 !important; }
+  header #adminToggle { grid-column: 2 !important; grid-row: 2 !important; min-width: 0 !important; white-space: nowrap !important; }
+  header .searchbox {
+    grid-column: 3 !important; grid-row: 2 !important;
+    justify-self: stretch !important; width: 100% !important;
+    max-width: none !important; min-width: 0 !important;
+    min-height: 36px !important; height: 36px !important;
+    border-radius: 10px !important;
+  }
+  header .searchbox input {
+    width: 100% !important; min-width: 0 !important;
+    padding: 5px 7px !important; font-size: 11px !important;
+  }
+  header .searchbox input::placeholder { font-size: 10px; }
+  header .searchbox .search-icon { padding: 4px 7px !important; }
+  header .searchbox .search-icon svg { width: 16px; height: 16px; }
+  header .header-actions button { margin: 0 !important; min-height: 36px; padding: 7px 9px !important; font-size: 11px !important; }
+  header #openCartButton { gap: 5px !important; }
+  header #openCartButton svg { width: 19px !important; height: 19px !important; }
+  nav[aria-label="منوی اصلی"] { min-height: 39px !important; padding-top: 0 !important; padding-bottom: 0 !important; }
+  nav[aria-label="منوی اصلی"] a { padding-top: 9px !important; padding-bottom: 9px !important; }
+  .wrap { margin-top: 7px !important; }
+  #mardisHomeHero {
+    min-height: 0 !important;
+    padding: 15px 13px !important;
+    gap: 5px !important;
+    border-radius: 16px !important;
+  }
+  #mardisHomeHero .hero-copy h2 { font-size: 25px !important; line-height: 1.4 !important; margin-bottom: 5px !important; }
+  #mardisHomeHero .hero-copy p { font-size: 11px !important; line-height: 1.7 !important; margin: 0 0 8px !important; }
+  #mardisHomeHero .hero-btn { padding: 8px 14px !important; font-size: 12px; }
+  #mardisHomeHero .hero-art { min-height: 104px !important; }
+  #mardisHomeHero .hero-monogram { width: 76px !important; height: 76px !important; border-radius: 23px !important; font-size: 48px !important; }
+  #mardisHomeHero .hero-orbit { width: 112px !important; height: 112px !important; }
+  #mardisHomeHero .hero-orbit.orbit-two { width: 136px !important; height: 136px !important; }
+  #mardisHomeHero .hero-art small { margin-top: 5px !important; }
+  #mardisHomeHero .hero-points { gap: 5px 8px !important; }
+  #mardisHomeHero .hero-points span { font-size: 10px !important; }
+  #mardisHomeHero .hero-points span:before { width: 17px !important; height: 17px !important; margin-left: 5px !important; }
+  .mardis-stories { margin-top: 8px !important; margin-bottom: 8px !important; padding: 10px !important; }
+  .mardis-stories-head { margin-bottom: 7px !important; }
+  .mardis-stories-head h2 { font-size: 17px !important; }
+  .mardis-stories-head p { font-size: 10px !important; margin-top: 2px !important; }
+  .mardis-story-list { gap: 7px !important; padding: 2px 0 4px !important; }
+  .mardis-story { flex: 0 0 68px !important; width: 68px !important; min-width: 68px !important; padding: 0 !important; margin: 0 !important; }
+  .mardis-story-ring { width: 60px !important; height: 60px !important; margin-bottom: 4px !important; }
+  .mardis-story-title { font-size: 10px !important; }
+  #productsSection.products-panel { margin-top: 8px !important; padding: 10px !important; }
+  #productsSection .section-heading { margin-bottom: 7px !important; }
+  #productsSection .catalog-tools {
+    display: grid !important;
+    grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+    gap: 6px !important;
+    padding: 7px !important;
+    margin-bottom: 7px !important;
+  }
+  #productsSection .catalog-tools > label:first-child { grid-column: 1 / -1 !important; }
+  #productsSection .catalog-tools > label { font-size: 10px !important; }
+  #productsSection .catalog-tools > label > select {
+    height: 34px !important; min-height: 34px !important;
+    margin-top: 2px !important; padding: 4px 7px !important;
+    font-size: 11px !important;
+  }
+  .mardis-catalog-toolbar { gap: 5px !important; margin-bottom: 5px !important; }
+  .mardis-carousel-controls { margin-bottom: 4px !important; }
+  .mardis-carousel-controls button { width: 30px !important; height: 30px !important; min-height: 30px !important; flex-basis: 30px !important; }
+  .mardis-view-switch { gap: 5px !important; }
+  .mardis-view-switch button { min-height: 30px !important; padding: 5px 8px !important; font-size: 10px !important; }
+  #products.mardis-products-track {
+    grid-template-rows: minmax(0,1fr) !important;
+    grid-auto-columns: calc((100% - 10px)/2) !important;
+    gap: 10px !important;
+    padding: 3px 2px 8px !important;
+  }
+  #products.mardis-products-track > .product {
+    height: 320px !important; min-height: 320px !important; max-height: 320px !important;
+  }
+  #products.mardis-products-track > .product > .product-media {
+    height: 132px !important; min-height: 132px !important; max-height: 132px !important;
+    flex-basis: 132px !important;
+  }
+}
+@media (max-width: 380px) {
+  header { grid-template-columns: auto auto minmax(88px,1fr) !important; gap: 6px !important; }
+  header .searchbox { width: 100% !important; }
+  #mardisHomeHero { padding: 12px 10px !important; }
+  #products.mardis-products-track > .product {
+    height: 310px !important; min-height: 310px !important; max-height: 310px !important;
+  }
+  #products.mardis-products-track > .product > .product-media {
+    height: 124px !important; min-height: 124px !important; max-height: 124px !important;
+    flex-basis: 124px !important;
+  }
+}
+</style>
+
 </head>
 <body>
   <div class="topbar"><span>پشتیبانی مردیس‌شاپ: ۰۹۳۳۷۲۲۴۵۰۰ | ۰۹۳۶۹۴۳۶۵۶۲</span><span>ارسال به تمام شهرهای ایران</span><span>فروشگاه آنلاین مردیس</span></div>
   <header>
     <div class="brand"><div class="brand-line"><span class="brand-mark" aria-label="نشان مردیس‌شاپ"><svg viewBox="0 0 48 48" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 8a4 4 0 1 1 4 4c-2 0-3 1-3 3v2l15 10c2 1 1 4-1 4H9c-2 0-3-3-1-4l15-10"/><path d="M14 33v7h20v-7"/></svg></span><div><h1>مردیس‌شاپ</h1><p>انتخاب هوشمندانه شما</p></div></div></div>
-    <div class="searchbox"><input id="productSearch" type="search" placeholder="جستجو در محصولات..." aria-label="جستجو در محصولات"><span class="search-icon">⌕</span></div>
+    <div class="searchbox"><input id="productSearch" type="search" placeholder="جستجو در محصولات..." aria-label="جستجو در محصولات"><span class="search-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg></span></div>
     <div class="header-actions">
       <button id="openCartButton" class="cart-header-button" type="button" aria-label="باز کردن سبد خرید" aria-haspopup="dialog" aria-controls="cartModal">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.1 10.1a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 1.9-1.4L22 8H6"/><circle cx="10" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/></svg>
@@ -2023,7 +2571,7 @@ footer strong,footer h2{color:var(--store-soft)!important}
     <div id="mardisStoryViewer" class="mardis-story-viewer" role="dialog" aria-modal="true" aria-label="نمایش استوری">
       <div class="mardis-story-frame"><button class="mardis-story-close" type="button" aria-label="بستن">×</button><div class="mardis-story-progress"><span></span></div><img alt=""><div class="mardis-story-caption"><strong></strong><br><a href="#productsSection">مشاهده محصول</a></div></div>
     </div>
-    <section id="productsSection" class="card products-panel"><div class="section-heading"><div><span class="eyebrow dark-eyebrow">ویترین مردیس</span><h2>محصولات فروشگاه</h2><p class="muted">محصولات فعال فروشگاه را بررسی و کالای موردنظرتان را انتخاب کنید.</p></div><span id="productsCount" class="products-count">در حال دریافت…</span></div><div class="catalog-tools" aria-label="فیلتر و مرتب‌سازی محصولات">
+    <section id="productsSection" class="card products-panel"><div class="section-heading"><div><span class="eyebrow dark-eyebrow">ویترین مردیس</span><h2>محصولات فروشگاه</h2><p class="muted">محصولات فعال فروشگاه را بررسی و کالای موردنظرتان را انتخاب کنید.</p></div><span id="productsCount" class="products-count" role="status" aria-live="polite" aria-atomic="true">در حال دریافت…</span></div><div class="catalog-tools" aria-label="فیلتر و مرتب‌سازی محصولات">
   <label>دسته‌بندی
     <select id="categoryFilter"><option value="">همه موضوعات پوشاک</option></select>
   </label>
@@ -2043,7 +2591,7 @@ footer strong,footer h2{color:var(--store-soft)!important}
     </select>
   </label>
 </div>
-<div class="mardis-carousel-controls" aria-label="کنترل نمایش افقی محصولات"><button type="button" id="mardisProductsPrev" aria-label="محصولات قبلی">‹</button><span class="muted">برای دیدن محصولات بیشتر، افقی حرکت کنید</span><button type="button" id="mardisProductsNext" aria-label="محصولات بعدی">›</button></div><div id="products" class="grid mardis-products-track"><p>در حال دریافت محصولات…</p></div></section>
+<div class="mardis-catalog-toolbar"><div class="mardis-carousel-controls" aria-label="کنترل نمایش افقی محصولات"><button type="button" id="mardisProductsPrev" aria-label="محصولات قبلی">‹</button><span class="muted">برای دیدن محصولات بیشتر، افقی حرکت کنید</span><button type="button" id="mardisProductsNext" aria-label="محصولات بعدی">›</button></div><div class="mardis-view-switch" role="group" aria-label="نوع نمایش محصولات"><button type="button" id="mardisGridView" class="active" aria-pressed="true">کارت‌های کنار هم</button><button type="button" id="mardisListView" aria-pressed="false">کارت‌های افقی</button></div></div><div id="products" class="grid mardis-products-track"><p>در حال دریافت محصولات…</p></div></section>
 <div id="productDialog" class="product-dialog hidden" role="dialog" aria-modal="true" aria-labelledby="dialogProductName">
   <div class="product-dialog-panel">
     <button type="button" id="closeProductDialog" class="dialog-close" aria-label="بستن">×</button>
@@ -2099,7 +2647,8 @@ footer strong,footer h2{color:var(--store-soft)!important}
             <button type="button" id="continueShoppingButton" class="secondary continue-shopping">ادامه مشاهده محصولات</button>
           </div>
           <div>
-            <h3 style="margin-top:0;color:var(--navy)">اطلاعات تحویل سفارش</h3>
+            <div class="checkout-section-title"><span class="eyebrow dark-eyebrow">مرحله نهایی</span><h3>اطلاعات تحویل سفارش</h3><p class="muted">مشخصات گیرنده و نشانی دقیق را وارد کنید.</p></div>
+            <div id="checkoutReview" class="checkout-review" aria-live="polite"></div>
             <form id="checkoutForm">
               <input id="checkoutName" type="text" maxlength="120" placeholder="نام و نام خانوادگی" autocomplete="name" required>
               <input id="checkoutPhone" type="tel" maxlength="30" placeholder="شماره تماس" autocomplete="tel" required>
@@ -2524,13 +3073,23 @@ footer strong,footer h2{color:var(--store-soft)!important}
       let total = 0;
       const rows = cart.map(line => {
         const product = cartProduct(line.product_id);
-        if (!product) return `<div class="cart-line"><span>محصول شماره ${line.product_id} (در حال بررسی)</span><span class="qty"><button type="button" data-remove="${line.product_id}" class="danger">حذف</button></span></div>`;
+        if (!product) return `<article class="cart-line cart-line-missing"><span>محصول شماره ${line.product_id} (در حال بررسی)</span><button type="button" data-remove="${line.product_id}" class="danger">حذف</button></article>`;
         const unitPrice = effectiveDiscount(product) ? Number(product.discount_price) : Number(product.price);
-        total += unitPrice * line.quantity;
-        return `<div class="cart-line"><span><b>${safe(product.name)}</b><br><small class="muted">${money(unitPrice)} برای هر عدد</small></span><span class="qty"><button type="button" data-minus="${line.product_id}" aria-label="کم کردن">−</button><b>${line.quantity.toLocaleString('fa-IR')}</b><button type="button" data-plus="${line.product_id}" aria-label="زیاد کردن">+</button></span><button type="button" data-remove="${line.product_id}" class="danger">حذف</button></div>`;
+        const subtotal = unitPrice * line.quantity;
+        total += subtotal;
+        const image = product.image_url
+          ? `<img class="cart-line-image" src="${safe(product.image_url)}" alt="${safe(product.name)}" loading="lazy">`
+          : '<div class="cart-line-image cart-line-no-image">تصویر</div>';
+        return `<article class="cart-line cart-line-modern">
+          ${image}
+          <div class="cart-line-info"><b>${safe(product.name)}</b><small class="muted">${safe(product.category || 'محصول مردیس')}</small><span class="cart-line-unit">${money(unitPrice)} <small>برای هر عدد</small></span><strong class="cart-line-subtotal">${money(subtotal)}</strong></div>
+          <div class="cart-line-controls"><div class="qty"><button type="button" data-minus="${line.product_id}" aria-label="کم کردن تعداد">−</button><b>${line.quantity.toLocaleString('fa-IR')}</b><button type="button" data-plus="${line.product_id}" aria-label="افزایش تعداد">+</button></div><button type="button" data-remove="${line.product_id}" class="cart-remove">حذف</button></div>
+        </article>`;
       }).join('');
-      $('cartItems').innerHTML = rows || '<p class="muted">سبد خرید شما خالی است.</p>';
+      $('cartItems').innerHTML = rows || '<div class="cart-empty"><span aria-hidden="true">🛍️</span><b>سبد خرید شما خالی است</b><small>برای شروع، محصول دلخواهتان را به سبد اضافه کنید.</small></div>';
       $('cartTotal').textContent = `جمع کل تقریبی: ${money(total)}`;
+      const review = $('checkoutReview');
+      if (review) review.innerHTML = `<div class="checkout-review-head"><b>خلاصه سفارش</b><span>${count.toLocaleString('fa-IR')} کالا</span></div><div class="checkout-review-row"><span>جمع اقلام</span><b>${money(total)}</b></div><div class="checkout-review-row"><span>هزینه ارسال</span><span>پس از هماهنگی</span></div><div class="checkout-review-total"><span>مبلغ قابل پرداخت</span><strong>${money(total)}</strong></div><small>مبلغ نهایی ارسال پیش از پرداخت با شما هماهنگ می‌شود.</small>`;
       $('checkoutButton').disabled = cart.length === 0;
     }
 
@@ -2652,6 +3211,8 @@ footer strong,footer h2{color:var(--store-soft)!important}
         productCache = data || [];
         refreshCategoryControls();
         renderProducts();
+        renderCart(); // پس از دریافت محصولات، نام و قیمت اقلام ذخیره‌شده در سبد را تازه‌سازی می‌کنیم.
+        if (new URLSearchParams(location.search).get('openCart') === '1') openCart();
         window.__mardisProductsLoaded = true;
       } catch (error) {
         window.__mardisProductsLoaded = true;
@@ -2741,20 +3302,33 @@ footer strong,footer h2{color:var(--store-soft)!important}
     const mardisPrev = $('mardisProductsPrev');
     const mardisNext = $('mardisProductsNext');
     const mardisReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const mardisGridView = $('mardisGridView');
+    const mardisListView = $('mardisListView');
+    function setMardisCatalogView(view) {
+      const isList = view === 'list';
+      mardisTrack?.classList.toggle('mardis-list-view', isList);
+      document.querySelector('.mardis-catalog-toolbar')?.classList.toggle('mardis-list-mode', isList);
+      mardisGridView?.classList.toggle('active', !isList);
+      mardisListView?.classList.toggle('active', isList);
+      mardisGridView?.setAttribute('aria-pressed', String(!isList));
+      mardisListView?.setAttribute('aria-pressed', String(isList));
+      if (mardisPrev) mardisPrev.disabled = isList;
+      if (mardisNext) mardisNext.disabled = isList;
+    }
+    mardisGridView?.addEventListener('click', () => setMardisCatalogView('grid'));
+    mardisListView?.addEventListener('click', () => setMardisCatalogView('list'));
+
     let mardisCarouselTimer = null;
     let mardisCarouselPaused = false;
     function moveMardisProducts(direction) {
       if (!mardisTrack) return;
       const card = mardisTrack.querySelector('.product');
-      const step = card ? card.getBoundingClientRect().width + 16 : 260;
-      const max = Math.max(0, mardisTrack.scrollWidth - mardisTrack.clientWidth);
-      if (direction > 0 && mardisTrack.scrollLeft >= max - 8) {
-        mardisTrack.scrollTo({left: 0, behavior: mardisReducedMotion ? 'auto' : 'smooth'});
-      } else if (direction < 0 && mardisTrack.scrollLeft <= 8) {
-        mardisTrack.scrollTo({left: max, behavior: mardisReducedMotion ? 'auto' : 'smooth'});
-      } else {
-        mardisTrack.scrollBy({left: direction * step, behavior: mardisReducedMotion ? 'auto' : 'smooth'});
-      }
+      if (!card) return;
+      const behavior = mardisReducedMotion ? 'auto' : 'smooth';
+      const gap = parseFloat(getComputedStyle(mardisTrack).columnGap) || 16;
+      const step = Math.max(card.getBoundingClientRect().width + gap, mardisTrack.clientWidth * 0.85);
+      // در RTL، «بعدی» به سمت چپ صفحه حرکت می‌کند؛ scrollBy اختلاف مدل scrollLeft مرورگرها را مدیریت می‌کند.
+      mardisTrack.scrollBy({left: direction > 0 ? -step : step, top: 0, behavior});
     }
     function stopMardisCarousel() { mardisCarouselPaused = true; }
     function startMardisCarousel() { mardisCarouselPaused = false; }
@@ -2821,24 +3395,33 @@ footer strong,footer h2{color:var(--store-soft)!important}
         saveCart();
       }
     });
-    function showOrderConfirmation(orderId, orderedLines) {
+    let confirmationReturnFocus = null;
+    function showOrderConfirmation(orderId, orderedLines, serverTotal) {
+      confirmationReturnFocus = document.activeElement;
       const lines = orderedLines.map(line => {
         const product = cartProduct(line.product_id);
         const name = product?.name || `محصول شماره ${line.product_id}`;
-        const unitPrice = product ? (effectiveDiscount(product) ? Number(product.discount_price) : Number(product.price)) : 0;
-        return { name, quantity: line.quantity, unitPrice, subtotal: unitPrice * line.quantity };
+        return { name, quantity: line.quantity };
       });
-      const total = lines.reduce((sum, line) => sum + line.subtotal, 0);
+      const total = Number(serverTotal);
+      const totalLabel = Number.isFinite(total) && total >= 0 ? money(total) : 'در پاسخ سرور موجود نیست';
       $('confirmationOrderId').textContent = String(orderId || 'ثبت‌شده');
       $('confirmationItems').innerHTML = lines.map(line =>
-        `<div class="confirmation-item"><span>${safe(line.name)} × ${line.quantity.toLocaleString('fa-IR')}</span><b>${money(line.subtotal)}</b></div>`
-      ).join('') + `<div class="confirmation-total"><span>جمع تقریبی اقلام</span><span>${money(total)}</span></div>`;
+        `<div class="confirmation-item"><span>${safe(line.name)} × ${line.quantity.toLocaleString('fa-IR')}</span></div>`
+      ).join('') + `<div class="confirmation-total"><span>مبلغ نهایی سفارش</span><span>${totalLabel}</span></div>`;
       $('bankPaymentBox').classList.add('hidden');
       $('continueToPaymentButton').classList.remove('hidden');
       $('paymentSetupNotice').classList.add('hidden');
       $('paymentSetupNotice').textContent = '';
       $('paymentReference').value = '';
+      $('paymentReference').disabled = false;
+      $('submitPaymentReference').disabled = false;
       $('paymentReferenceMessage').textContent = '';
+      // فرم رسید نباید فایل یا پیام سفارش قبلی را به سفارش تازه منتقل کند.
+      $('paymentReceiptForm')?.reset();
+      $('paymentReceiptFile').disabled = false;
+      $('submitPaymentReceipt').disabled = false;
+      $('paymentReceiptMessage').textContent = '';
       $('orderConfirmation').classList.remove('hidden');
       $('confirmationClose').focus();
     }
@@ -2852,6 +3435,7 @@ footer strong,footer h2{color:var(--store-soft)!important}
       $('continueToPaymentButton').classList.add('hidden');
       $('bankPaymentBox').classList.remove('hidden');
       $('bankPaymentBox').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      $('paymentReference').focus({ preventScroll: true });
     });
     let activePaymentOrderId = null;
     let activePaymentOrderCode = null;
@@ -2870,7 +3454,7 @@ footer strong,footer h2{color:var(--store-soft)!important}
       $('paymentIban').textContent = paymentSettings.iban || '—';
       $('paymentCardHolder').textContent = paymentSettings.card_holder || '—';
       $('bankPaymentInstructions').textContent = paymentSettings.instructions || 'پس از واریز، کد پیگیری را در همین فرم وارد کنید.';
-      $('bankPaymentBox').classList.toggle('hidden', !normalizeCardNumber(paymentSettings.card_number) || !paymentSettings.card_holder);
+      $('bankPaymentBox').classList.toggle('hidden', !(normalizeCardNumber(paymentSettings.card_number).length === 16 && Boolean(paymentSettings.bank_name && paymentSettings.card_holder)));
     }
     async function loadPaymentSettings() {
       const { data, error } = await db.from('site_settings').select('value').eq('key', PAYMENT_SETTING_KEY).maybeSingle();
@@ -2929,6 +3513,7 @@ footer strong,footer h2{color:var(--store-soft)!important}
         return;
       }
       const button = $('submitPaymentReceipt');
+      let receiptSubmitted = false;
       button.disabled = true;
       const formData = new FormData();
       formData.append('order_code', String(activePaymentOrderCode));
@@ -2945,12 +3530,14 @@ footer strong,footer h2{color:var(--store-soft)!important}
           setMessage($('paymentReceiptMessage'), result?.error || 'بارگذاری رسید انجام نشد. دوباره تلاش کنید.', 'error');
           return;
         }
+        receiptSubmitted = true;
         $('paymentReceiptForm').reset();
-        setMessage($('paymentReceiptMessage'), 'رسید با موفقیت ثبت شد و در انتظار بررسی مدیر است.', 'success');
+        $('paymentReceiptFile').disabled = true;
+        setMessage($('paymentReceiptMessage'), 'رسید با موفقیت ثبت شد و در انتظار بررسی مدیر است. برای این سفارش رسید دیگری لازم نیست.', 'success');
       } catch (error) {
         setMessage($('paymentReceiptMessage'), 'ارتباط با سرور برقرار نشد. اتصال اینترنت را بررسی و دوباره تلاش کنید.', 'error');
       } finally {
-        button.disabled = false;
+        if (!receiptSubmitted) button.disabled = false;
       }
     });
     $('paymentReferenceForm')?.addEventListener('submit', async event => {
@@ -2959,33 +3546,66 @@ footer strong,footer h2{color:var(--store-soft)!important}
       if (!activePaymentOrderId || !activePaymentPhone || reference.length < 4) {
         setMessage($('paymentReferenceMessage'), 'کد پیگیری معتبر را وارد کنید.', 'error'); return;
       }
-      const button = $('submitPaymentReference'); button.disabled = true;
-      const { data, error } = await db.rpc('submit_order_payment_reference', {
-        p_order_id: activePaymentOrderId,
-        p_phone: activePaymentPhone,
-        p_reference: reference
-      });
-      button.disabled = false;
-      if (error || data?.success !== true) {
-        setMessage($('paymentReferenceMessage'), 'ثبت کد پیگیری انجام نشد. ' + (error?.message || data?.error || ''), 'error'); return;
+      const button = $('submitPaymentReference');
+      let referenceSubmitted = false;
+      button.disabled = true;
+      try {
+        const { data, error } = await db.rpc('submit_order_payment_reference', {
+          p_order_id: activePaymentOrderId,
+          p_phone: activePaymentPhone,
+          p_reference: reference
+        });
+        if (error || data?.success !== true) {
+          setMessage($('paymentReferenceMessage'), 'ثبت کد پیگیری انجام نشد. ' + (error?.message || data?.error || ''), 'error');
+          return;
+        }
+        referenceSubmitted = true;
+        $('paymentReference').value = '';
+        $('paymentReference').disabled = true;
+        setMessage($('paymentReferenceMessage'), 'کد پیگیری ثبت شد و در انتظار بررسی مدیر است. برای این سفارش کد دیگری لازم نیست.', 'success');
+      } catch (error) {
+        setMessage($('paymentReferenceMessage'), 'ارتباط با سرور برقرار نشد. اتصال اینترنت را بررسی و دوباره تلاش کنید.', 'error');
+      } finally {
+        if (!referenceSubmitted) button.disabled = false;
       }
-      setMessage($('paymentReferenceMessage'), 'کد پیگیری ثبت شد و در انتظار بررسی مدیر است.', 'success');
-      $('paymentReference').value = '';
     });
+    function restoreConfirmationFocus() {
+      const target = confirmationReturnFocus;
+      confirmationReturnFocus = null;
+      if (target?.isConnected && typeof target.focus === 'function') target.focus();
+      else $('checkoutButton')?.focus();
+    }
     function closeOrderConfirmation() {
       $('orderConfirmation').classList.add('hidden');
+      restoreConfirmationFocus();
       $('productsSection')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
     $('confirmationClose').addEventListener('click', closeOrderConfirmation);
     $('confirmationContact').addEventListener('click', () => {
       $('orderConfirmation').classList.add('hidden');
+      restoreConfirmationFocus();
       $('contactSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
     $('orderConfirmation').addEventListener('click', event => {
       if (event.target === $('orderConfirmation')) closeOrderConfirmation();
     });
-    document.addEventListener('keydown', event => {
-      if (event.key === 'Escape' && !$('orderConfirmation').classList.contains('hidden')) closeOrderConfirmation();
+    $('orderConfirmation').addEventListener('keydown', event => {
+      if ($('orderConfirmation').classList.contains('hidden')) return;
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        closeOrderConfirmation();
+        return;
+      }
+      if (event.key !== 'Tab') return;
+      const focusable = [...$('orderConfirmation').querySelectorAll('button:not([disabled]):not(.hidden), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])')]
+        .filter(el => el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden');
+      if (!focusable.length) { event.preventDefault(); return; }
+      const first = focusable[0], last = focusable[focusable.length - 1];
+      if (event.shiftKey && (document.activeElement === first || ! $('orderConfirmation').contains(document.activeElement))) {
+        event.preventDefault(); last.focus();
+      } else if (!event.shiftKey && (document.activeElement === last || ! $('orderConfirmation').contains(document.activeElement))) {
+        event.preventDefault(); first.focus();
+      }
     });
 
     $('checkoutForm').onsubmit = async event => {
@@ -3018,23 +3638,29 @@ footer strong,footer h2{color:var(--store-soft)!important}
           })
         });
         let result = {};
-        try { result = await response.json(); } catch {}
-        if (!response.ok || result.success === false) {
-          throw new Error(result.error || 'ثبت سفارش انجام نشد. لطفاً دوباره تلاش کنید.');
-        }
+        try {
+          const parsed = await response.json();
+          result = parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
+        } catch {}
         const orderId = result.order_id ?? result.order?.order_id ?? result.id ?? '';
+        if (!response.ok || result.success === false || orderId === '') {
+          throw new Error(result.error || 'پاسخ معتبر ثبت سفارش دریافت نشد. سبد خرید حفظ شد؛ لطفاً دوباره تلاش کنید.');
+        }
         const orderCode = result.order_code ?? result.order?.order_code ?? orderId;
         activePaymentOrderId = orderId;
         activePaymentOrderCode = orderCode;
         activePaymentPhone = phone;
-        await loadPaymentSettings();
+        // سفارش در سرور پذیرفته شده است؛ خطای بارگذاری تنظیمات جانبی نباید آن را ناموفق جلوه دهد.
+        try { await loadPaymentSettings(); }
+        catch (settingsError) { console.warn('Mardis payment settings refresh failed after order creation:', settingsError); }
         cart = [];
         saveCart();
         $('checkoutForm').reset();
         closeCart();
         setMessage($('checkoutMessage'), 'سفارش با موفقیت ثبت شد. رسید سفارش نمایش داده شده است.', 'success');
-        showOrderConfirmation(orderCode, orderedLines);
-        await Promise.all([loadProducts(), loadSocialLinks(), loadPaymentSettings()]);
+        showOrderConfirmation(orderCode, orderedLines, result.total_amount ?? result.order?.total_amount);
+        // تازه‌سازی‌های جانبی مستقل‌اند و نباید نتیجه ثبت موفق سفارش را تغییر دهند.
+        await Promise.allSettled([loadProducts(), loadSocialLinks(), loadPaymentSettings()]);
       } catch (error) {
         setMessage($('checkoutMessage'), error.message || 'خطا در ارتباط با سرور ثبت سفارش.', 'error');
       } finally {
