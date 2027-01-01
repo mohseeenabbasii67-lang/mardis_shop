@@ -3294,6 +3294,7 @@ footer strong,footer h2{color:var(--store-soft)!important}
       $('continueToPaymentButton').classList.add('hidden');
       $('bankPaymentBox').classList.remove('hidden');
       $('bankPaymentBox').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      $('paymentReference').focus({ preventScroll: true });
     });
     let activePaymentOrderId = null;
     let activePaymentOrderCode = null;
