@@ -2237,6 +2237,50 @@ footer strong,footer h2{color:var(--store-soft)!important}
   #products.mardis-products-track>.product .product-actions>a,
   #products.mardis-products-track>.product .product-actions>button{font-size:9px!important}
 }
+
+    /* Mardis product detail, cart and checkout refinement v1 */
+    .product-dialog-panel{border:1px solid #e6ece8}
+    .dialog-product-layout{gap:24px}
+    .dialog-gallery-main{object-fit:contain!important;background:#f7f8f6}
+    .dialog-gallery-thumbs img{object-fit:contain!important}
+    .dialog-product-layout .price{font-size:21px}
+    .dialog-product-layout [data-dialog-add]{width:100%;min-height:48px;margin-top:12px;border-radius:12px}
+    .cart-line-modern{grid-template-columns:88px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0}
+    .cart-line-image{width:88px;height:100px;object-fit:contain;background:#f6f8f6;border:1px solid #edf0ec;border-radius:12px;padding:6px}
+    .cart-line-no-image{display:grid;place-items:center;color:#8b9892;font-size:12px}
+    .cart-line-info{min-width:0;display:grid;gap:3px}
+    .cart-line-info>b{color:#173a43;font-size:14px;line-height:1.7}
+    .cart-line-unit{font-size:13px;color:#526b68}
+    .cart-line-unit small{color:#87938f}
+    .cart-line-subtotal{color:#087f78;font-size:14px}
+    .cart-line-controls{display:grid;justify-items:center;gap:8px}
+    .cart-line-controls .qty{display:flex;align-items:center;gap:7px}
+    .cart-line-controls .qty button{width:32px;min-width:32px;height:32px;padding:0;margin:0;border-radius:9px}
+    .cart-line-controls .qty b{min-width:18px;text-align:center}
+    .cart-remove{width:auto!important;padding:4px 8px!important;margin:0!important;background:transparent!important;color:#a33b32!important;font-size:12px;border:1px solid #f0d7d3!important}
+    .cart-empty{display:grid;justify-items:center;gap:6px;padding:30px 12px;text-align:center;background:#f8faf8;border:1px dashed #dce7df;border-radius:15px;color:#49615b}
+    .cart-empty>span{font-size:30px}.cart-empty small{color:#82908a}
+    .checkout-section-title h3{margin:0;color:var(--navy);font-size:19px}
+    .checkout-section-title p{margin:2px 0 12px}
+    .checkout-review{padding:14px;margin:0 0 14px;border:1px solid #e5ece6;border-radius:14px;background:linear-gradient(145deg,#f8fbf8,#fbf7ef)}
+    .checkout-review-head,.checkout-review-row,.checkout-review-total{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .checkout-review-head{padding-bottom:9px;border-bottom:1px solid #e4ebe5;color:#173a43}
+    .checkout-review-head span,.checkout-review small{font-size:12px;color:#82908a}
+    .checkout-review-row{padding-top:8px;font-size:13px;color:#61736e}
+    .checkout-review-total{margin-top:12px;padding-top:11px;border-top:1px solid #e4ebe5;font-weight:800;color:#173a43}
+    .checkout-review-total strong{font-size:18px;color:#087f78}
+    #checkoutForm{display:grid;gap:5px}
+    #checkoutForm input,#checkoutForm textarea{margin:3px 0;padding:12px 13px;border-radius:11px}
+    #checkoutForm button{min-height:48px;border-radius:12px;margin-top:9px}
+    @media(max-width:520px){
+      .cart-line-modern{grid-template-columns:70px minmax(0,1fr);gap:10px}
+      .cart-line-image{width:70px;height:82px}
+      .cart-line-controls{grid-column:2;display:flex;justify-content:space-between;width:100%}
+      .cart-line-info>b{font-size:13px}
+      .checkout-review{padding:12px}
+      .dialog-product-layout{gap:14px}
+    }
+
 </style>
 
 </head>
@@ -2348,7 +2392,8 @@ footer strong,footer h2{color:var(--store-soft)!important}
             <button type="button" id="continueShoppingButton" class="secondary continue-shopping">ادامه مشاهده محصولات</button>
           </div>
           <div>
-            <h3 style="margin-top:0;color:var(--navy)">اطلاعات تحویل سفارش</h3>
+            <div class="checkout-section-title"><span class="eyebrow dark-eyebrow">مرحله نهایی</span><h3>اطلاعات تحویل سفارش</h3><p class="muted">مشخصات گیرنده و نشانی دقیق را وارد کنید.</p></div>
+            <div id="checkoutReview" class="checkout-review" aria-live="polite"></div>
             <form id="checkoutForm">
               <input id="checkoutName" type="text" maxlength="120" placeholder="نام و نام خانوادگی" autocomplete="name" required>
               <input id="checkoutPhone" type="tel" maxlength="30" placeholder="شماره تماس" autocomplete="tel" required>
@@ -2773,13 +2818,23 @@ footer strong,footer h2{color:var(--store-soft)!important}
       let total = 0;
       const rows = cart.map(line => {
         const product = cartProduct(line.product_id);
-        if (!product) return `<div class="cart-line"><span>محصول شماره ${line.product_id} (در حال بررسی)</span><span class="qty"><button type="button" data-remove="${line.product_id}" class="danger">حذف</button></span></div>`;
+        if (!product) return `<article class="cart-line cart-line-missing"><span>محصول شماره ${line.product_id} (در حال بررسی)</span><button type="button" data-remove="${line.product_id}" class="danger">حذف</button></article>`;
         const unitPrice = effectiveDiscount(product) ? Number(product.discount_price) : Number(product.price);
-        total += unitPrice * line.quantity;
-        return `<div class="cart-line"><span><b>${safe(product.name)}</b><br><small class="muted">${money(unitPrice)} برای هر عدد</small></span><span class="qty"><button type="button" data-minus="${line.product_id}" aria-label="کم کردن">−</button><b>${line.quantity.toLocaleString('fa-IR')}</b><button type="button" data-plus="${line.product_id}" aria-label="زیاد کردن">+</button></span><button type="button" data-remove="${line.product_id}" class="danger">حذف</button></div>`;
+        const subtotal = unitPrice * line.quantity;
+        total += subtotal;
+        const image = product.image_url
+          ? `<img class="cart-line-image" src="${safe(product.image_url)}" alt="${safe(product.name)}" loading="lazy">`
+          : '<div class="cart-line-image cart-line-no-image">تصویر</div>';
+        return `<article class="cart-line cart-line-modern">
+          ${image}
+          <div class="cart-line-info"><b>${safe(product.name)}</b><small class="muted">${safe(product.category || 'محصول مردیس')}</small><span class="cart-line-unit">${money(unitPrice)} <small>برای هر عدد</small></span><strong class="cart-line-subtotal">${money(subtotal)}</strong></div>
+          <div class="cart-line-controls"><div class="qty"><button type="button" data-minus="${line.product_id}" aria-label="کم کردن تعداد">−</button><b>${line.quantity.toLocaleString('fa-IR')}</b><button type="button" data-plus="${line.product_id}" aria-label="افزایش تعداد">+</button></div><button type="button" data-remove="${line.product_id}" class="cart-remove">حذف</button></div>
+        </article>`;
       }).join('');
-      $('cartItems').innerHTML = rows || '<p class="muted">سبد خرید شما خالی است.</p>';
+      $('cartItems').innerHTML = rows || '<div class="cart-empty"><span aria-hidden="true">🛍️</span><b>سبد خرید شما خالی است</b><small>برای شروع، محصول دلخواهتان را به سبد اضافه کنید.</small></div>';
       $('cartTotal').textContent = `جمع کل تقریبی: ${money(total)}`;
+      const review = $('checkoutReview');
+      if (review) review.innerHTML = `<div class="checkout-review-head"><b>خلاصه سفارش</b><span>${count.toLocaleString('fa-IR')} کالا</span></div><div class="checkout-review-row"><span>جمع اقلام</span><b>${money(total)}</b></div><div class="checkout-review-row"><span>هزینه ارسال</span><span>پس از هماهنگی</span></div><div class="checkout-review-total"><span>مبلغ قابل پرداخت</span><strong>${money(total)}</strong></div><small>مبلغ نهایی ارسال پیش از پرداخت با شما هماهنگ می‌شود.</small>`;
       $('checkoutButton').disabled = cart.length === 0;
     }
 
