@@ -3429,7 +3429,10 @@ footer strong,footer h2{color:var(--store-soft)!important}
           })
         });
         let result = {};
-        try { result = await response.json(); } catch {}
+        try {
+          const parsed = await response.json();
+          result = parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
+        } catch {}
         const orderId = result.order_id ?? result.order?.order_id ?? result.id ?? '';
         if (!response.ok || result.success === false || orderId === '') {
           throw new Error(result.error || 'پاسخ معتبر ثبت سفارش دریافت نشد. سبد خرید حفظ شد؛ لطفاً دوباره تلاش کنید.');
