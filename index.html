@@ -3551,11 +3551,19 @@ footer strong,footer h2{color:var(--store-soft)!important}
       const utcMillis=Date.UTC(g.gy,g.gm-1,g.gd,hour,minute)-TEHRAN_OFFSET_MINUTES*60*1000;
       return new Date(utcMillis).toISOString();
     }
+    function validCampaignButtonUrl(value){
+      const raw=String(value||'').trim();
+      if(/^#[A-Za-z][\\w:.-]*$/.test(raw))return true;
+      if(raw.startsWith('/')&&!raw.startsWith('//')&&!/[\\r\\n]/.test(raw))return true;
+      try{const url=new URL(raw);return url.protocol==='https:'&&!url.username&&!url.password;}catch(_){return false;}
+    }
     function campaignIsInWindow(c,now=Date.now()){
       if(!c||c.active===false)return false;
       const start=c.starts_at?new Date(c.starts_at).getTime():-Infinity;
       const end=c.ends_at?new Date(c.ends_at).getTime():Infinity;
-      return (!Number.isFinite(start)||now>=start)&&(!Number.isFinite(end)||now<=end);
+      if(c.starts_at&&!Number.isFinite(start))return false;
+      if(c.ends_at&&!Number.isFinite(end))return false;
+      return now>=start&&now<=end;
     }
     function renderMardisCampaign(c){
       const hero=$('mardisHomeHero');if(!hero||!c)return;
@@ -3569,7 +3577,7 @@ footer strong,footer h2{color:var(--store-soft)!important}
       if(sub)sub.textContent=c.subtitle||'';
       if(eyebrow){eyebrow.textContent=c.latin_title||c.eyebrow||'MARDIS SHOP';eyebrow.classList.toggle('mardis-latin-script',!!c.latin_title);}
       hero.dataset.season=c.season||'special';
-      if(button){button.textContent=c.button_label||'مشاهده محصولات';button.href=c.button_url||'#productsSection';}
+      if(button){button.textContent=c.button_label||'مشاهده محصولات';button.href=validCampaignButtonUrl(c.button_url)?c.button_url:'#productsSection';}
       hero.dataset.campaignImage=c.image_url?'true':'false';
       if(c.image_url){
         const campaignImage=String(c.image_url).replace(/["\\]/g,'');
@@ -3661,7 +3669,7 @@ footer strong,footer h2{color:var(--store-soft)!important}
       let image=$('mcaImage').value.trim();const imageFile=$('mcaImageFile')?.files?.[0]||null,url=$('mcaUrl').value.trim()||'#productsSection';
       if(imageFile){if(!imageFile.type.startsWith('image/')||imageFile.size>8*1024*1024){setMessage($('mcaMessage'),'تصویر باید معتبر و حداکثر ۸ مگابایت باشد.','error');return;}}
       else if(image&&!validStoryImage(image)){setMessage($('mcaMessage'),'آدرس تصویر باید معتبر و با HTTPS باشد.','error');return;}
-      if(/^https?:/i.test(url)&&!validStoryImage(url)){setMessage($('mcaMessage'),'لینک دکمه باید HTTPS باشد.','error');return;}
+      if(!validCampaignButtonUrl(url)){setMessage($('mcaMessage'),'لینک دکمه باید یک نشانی HTTPS معتبر یا پیوند داخلی صفحه باشد.','error');return;}
       let start=null,end=null;
       try{start=parseMardisJalaliDate($('mcaStart').value);end=parseMardisJalaliDate($('mcaEnd').value);}
       catch(error){setMessage($('mcaMessage'),error.message,'error');return;}
