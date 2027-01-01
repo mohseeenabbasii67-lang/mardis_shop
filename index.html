@@ -2956,6 +2956,7 @@ footer strong,footer h2{color:var(--store-soft)!important}
         productCache = data || [];
         refreshCategoryControls();
         renderProducts();
+        renderCart(); // پس از دریافت محصولات، نام و قیمت اقلام ذخیره‌شده در سبد را تازه‌سازی می‌کنیم.
         if (new URLSearchParams(location.search).get('openCart') === '1') openCart();
         window.__mardisProductsLoaded = true;
       } catch (error) {
