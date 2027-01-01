@@ -3250,6 +3250,9 @@ footer strong,footer h2{color:var(--store-soft)!important}
       $('paymentSetupNotice').textContent = '';
       $('paymentReference').value = '';
       $('paymentReferenceMessage').textContent = '';
+      // فرم رسید نباید فایل یا پیام سفارش قبلی را به سفارش تازه منتقل کند.
+      $('paymentReceiptForm')?.reset();
+      $('paymentReceiptMessage').textContent = '';
       $('orderConfirmation').classList.remove('hidden');
       $('confirmationClose').focus();
     }
