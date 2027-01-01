@@ -1990,6 +1990,73 @@ footer strong,footer h2{color:var(--store-soft)!important}
 @media(max-width:420px){.store-theme-grid{grid-template-columns:1fr}}
 </style>
 
+
+<style id="mardis-compact-mobile-catalog">
+/* ویترین فشرده‌تر در موبایل؛ دسکتاپ بدون تغییر */
+@media (max-width: 600px) {
+  #productsSection.products-panel {
+    padding: 12px;
+    margin-top: 10px;
+    border-radius: 15px;
+  }
+  #productsSection .section-heading {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 9px;
+  }
+  #productsSection .section-heading > div { min-width: 0; }
+  #productsSection .section-heading .eyebrow {
+    display: block;
+    margin: 0 0 1px;
+    font-size: 10px;
+    line-height: 1.4;
+  }
+  #productsSection .section-heading h2 {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.55;
+  }
+  #productsSection .section-heading p.muted { display: none; }
+  #productsSection .products-count {
+    flex: 0 0 auto;
+    align-self: center;
+    padding: 5px 8px;
+    font-size: 10px;
+    line-height: 1.5;
+  }
+  #productsSection .catalog-tools {
+    grid-template-columns: 1.15fr .9fr .9fr;
+    gap: 6px;
+    padding: 8px;
+    margin: 0 0 11px;
+    border-radius: 11px;
+  }
+  #productsSection .catalog-tools label {
+    min-width: 0;
+    font-size: 10px;
+    line-height: 1.5;
+    white-space: nowrap;
+  }
+  #productsSection .catalog-tools select {
+    width: 100%;
+    min-width: 0;
+    margin: 3px 0 0;
+    padding: 7px 5px;
+    border-radius: 8px;
+    font-size: 10px;
+    line-height: 1.4;
+  }
+}
+@media (max-width: 360px) {
+  #productsSection.products-panel { padding: 10px; }
+  #productsSection .catalog-tools { gap: 4px; padding: 6px; }
+  #productsSection .catalog-tools select { padding: 6px 3px; font-size: 9px; }
+  #productsSection .section-heading h2 { font-size: 15px; }
+}
+</style>
+
 </head>
 <body>
   <div class="topbar"><span>پشتیبانی مردیس‌شاپ: ۰۹۳۳۷۲۲۴۵۰۰ | ۰۹۳۶۹۴۳۶۵۶۲</span><span>ارسال به تمام شهرهای ایران</span><span>فروشگاه آنلاین مردیس</span></div>
