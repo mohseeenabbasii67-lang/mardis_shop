@@ -2151,9 +2151,9 @@ footer strong,footer h2{color:var(--store-soft)!important}
 </style>
 
 
-<style id="mardis-mobile-products-carousel-v3">
-/* موبایل: دو ستون و دو ردیف در هر صفحه؛ ادامه محصولات با اسکرول افقی */
-@media (max-width:700px){
+<style id="mardis-mobile-products-carousel-v4">
+/* موبایل: صفحه عمودی می‌ماند و ویترین محصولات در دو ردیف افقی حرکت می‌کند. */
+@media(max-width:700px){
   #products.mardis-products-track{
     display:grid!important;
     grid-auto-flow:column!important;
@@ -2165,64 +2165,111 @@ footer strong,footer h2{color:var(--store-soft)!important}
     overflow-x:auto!important;
     overflow-y:hidden!important;
     direction:rtl!important;
-    padding:5px 2px 13px!important;
+    padding:6px 2px 14px!important;
     scroll-snap-type:x mandatory!important;
     -webkit-overflow-scrolling:touch!important;
+    overscroll-behavior-x:contain!important;
     touch-action:pan-x pan-y!important;
   }
   #products.mardis-products-track>.product{
+    display:flex!important;
+    flex-direction:column!important;
     width:100%!important;
     min-width:0!important;
-    height:250px!important;
-    min-height:250px!important;
-    max-height:250px!important;
+    height:286px!important;
+    min-height:286px!important;
+    max-height:286px!important;
+    aspect-ratio:auto!important;
     flex:none!important;
     scroll-snap-align:start!important;
   }
   #products.mardis-products-track>.product .product-media{
-    height:105px!important;
-    min-height:105px!important;
-    flex:0 0 105px!important;
+    display:grid!important;
+    place-items:center!important;
+    flex:0 0 102px!important;
+    height:102px!important;
+    min-height:102px!important;
     padding:6px!important;
   }
+  #products.mardis-products-track>.product .product-media img{
+    width:100%!important;height:100%!important;max-height:100%!important;
+    object-fit:contain!important;padding:2px!important;
+  }
   #products.mardis-products-track>.product>.info{
+    display:flex!important;
+    flex:1 1 auto!important;
+    flex-direction:column!important;
+    align-items:stretch!important;
     min-height:0!important;
+    height:auto!important;
     overflow:hidden!important;
     padding:8px 9px!important;
+    gap:0!important;
   }
   #products.mardis-products-track>.product .info>b{
-    font-size:11px!important;
-    line-height:1.55!important;
-    margin-bottom:3px!important;
+    display:-webkit-box!important;
+    -webkit-box-orient:vertical!important;
     -webkit-line-clamp:2!important;
+    overflow:hidden!important;
+    min-height:0!important;
+    margin:0 0 3px!important;
+    font-size:11px!important;
+    line-height:1.6!important;
   }
-  #products.mardis-products-track>.product .product-category,
-  #products.mardis-products-track>.product .product-stock{display:none!important}
-  #products.mardis-products-track>.product .product-description{
-    display:none!important;
+  #products.mardis-products-track>.product .product-category{
+    display:block!important;
+    margin:0 0 3px!important;
+    font-size:9px!important;
+    line-height:1.4!important;
   }
+  #products.mardis-products-track>.product .product-description{display:none!important}
   #products.mardis-products-track>.product .price{
+    display:flex!important;
+    flex-wrap:wrap!important;
+    align-items:baseline!important;
+    gap:4px!important;
     margin:3px 0 5px!important;
-    padding:3px 6px!important;
+    padding:4px 6px!important;
     font-size:12px!important;
     line-height:1.5!important;
   }
+  #products.mardis-products-track>.product .old-price{font-size:9px!important}
+  #products.mardis-products-track>.product .product-stock{
+    display:flex!important;
+    flex-direction:row!important;
+    align-items:center!important;
+    gap:4px!important;
+    margin:0 0 4px!important;
+    font-size:9px!important;
+  }
+  #products.mardis-products-track>.product .product-stock small{font-size:9px!important}
+  #products.mardis-products-track>.product .product-stock .badge{font-size:9px!important;padding:2px 5px!important}
   #products.mardis-products-track>.product .product-actions{
+    display:grid!important;
     grid-template-columns:minmax(0,1fr)!important;
     gap:4px!important;
+    margin-top:auto!important;
     padding-top:5px!important;
   }
   #products.mardis-products-track>.product .product-actions button,
   #products.mardis-products-track>.product .product-actions a{
+    display:grid!important;
+    place-items:center!important;
+    width:100%!important;
     min-height:32px!important;
+    margin:0!important;
     padding:4px 5px!important;
     font-size:10px!important;
+    line-height:1.5!important;
+    white-space:normal!important;
   }
   #products.mardis-products-track>p{grid-column:1/-1}
+  .mardis-carousel-controls button{flex:0 0 38px!important;width:38px!important;height:38px!important}
 }
 @media(max-width:380px){
-  #products.mardis-products-track>.product{height:230px!important;min-height:230px!important;max-height:230px!important}
+  #products.mardis-products-track>.product{height:270px!important;min-height:270px!important;max-height:270px!important}
   #products.mardis-products-track>.product .product-media{height:92px!important;min-height:92px!important;flex-basis:92px!important}
+  #products.mardis-products-track>.product>.info{padding:7px!important}
 }
 </style>
 
