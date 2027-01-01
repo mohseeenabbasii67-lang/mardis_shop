@@ -46,6 +46,12 @@ require("if (!clientIp)" in receipt and "AbortSignal.timeout(8000)" in receipt,
         "receipt rate limiting fails closed on missing IP or timeout")
 require("if (!rateResponse.ok)" in receipt and "503, origin)" in receipt,
         "receipt rate-limit service failures return service unavailable")
+require('req.headers.get("content-length")' in receipt and "maxRequestBytes" in receipt,
+        "receipt upload rejects oversized declared bodies before multipart parsing")
+require(receipt.index("maxRequestBytes") < receipt.index("req.formData()"),
+        "receipt request-size guard runs before multipart parsing")
+require("file.size > 5 * 1024 * 1024" in receipt,
+        "receipt file remains independently limited to 5 MiB")
 require('req.headers.get("x-forwarded-for")' not in order,
         "order creation does not trust client-supplied forwarded-IP")
 require("/functions/v1/customer-track-order" in tracking_page,
