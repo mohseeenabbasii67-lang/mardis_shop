@@ -585,6 +585,12 @@ nav[aria-label="منوی اصلی"] a:hover{filter:brightness(1.12);transform:tr
   }
 }
 
+
+    /* جستجوی جمع‌وجور با نشان ذره‌بین */
+    header .searchbox{min-height:42px;max-width:480px;justify-self:center;border-radius:12px}
+    header .searchbox input{padding:9px 13px;font-size:14px}
+    header .searchbox .search-icon{display:grid;place-items:center;flex:0 0 auto;padding:8px 13px}
+    @media(max-width:800px){header .searchbox{width:100%;max-width:420px}}
 </style>
 
 <style id="admin-toggle-feedback">
@@ -2402,7 +2408,7 @@ footer strong,footer h2{color:var(--store-soft)!important}
   <div class="topbar"><span>پشتیبانی مردیس‌شاپ: ۰۹۳۳۷۲۲۴۵۰۰ | ۰۹۳۶۹۴۳۶۵۶۲</span><span>ارسال به تمام شهرهای ایران</span><span>فروشگاه آنلاین مردیس</span></div>
   <header>
     <div class="brand"><div class="brand-line"><span class="brand-mark" aria-label="نشان مردیس‌شاپ"><svg viewBox="0 0 48 48" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 8a4 4 0 1 1 4 4c-2 0-3 1-3 3v2l15 10c2 1 1 4-1 4H9c-2 0-3-3-1-4l15-10"/><path d="M14 33v7h20v-7"/></svg></span><div><h1>مردیس‌شاپ</h1><p>انتخاب هوشمندانه شما</p></div></div></div>
-    <div class="searchbox"><input id="productSearch" type="search" placeholder="جستجو در محصولات..." aria-label="جستجو در محصولات"><span class="search-icon">⌕</span></div>
+    <div class="searchbox"><input id="productSearch" type="search" placeholder="جستجو در محصولات..." aria-label="جستجو در محصولات"><span class="search-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg></span></div>
     <div class="header-actions">
       <button id="openCartButton" class="cart-header-button" type="button" aria-label="باز کردن سبد خرید" aria-haspopup="dialog" aria-controls="cartModal">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.1 10.1a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 1.9-1.4L22 8H6"/><circle cx="10" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/></svg>
