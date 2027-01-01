@@ -1992,7 +1992,7 @@ footer strong,footer h2{color:var(--store-soft)!important}
 
 
 <style id="mardis-compact-mobile-catalog">
-/* ویترین فشرده‌تر در موبایل؛ دسکتاپ بدون تغییر */
+/* استانداردسازی مستقل فیلترهای ویترین در موبایل */
 @media (max-width: 600px) {
   #productsSection.products-panel {
     padding: 12px;
@@ -2000,11 +2000,12 @@ footer strong,footer h2{color:var(--store-soft)!important}
     border-radius: 15px;
   }
   #productsSection .section-heading {
+    display: flex;
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    margin-bottom: 9px;
+    margin-bottom: 10px;
   }
   #productsSection .section-heading > div { min-width: 0; }
   #productsSection .section-heading .eyebrow {
@@ -2026,46 +2027,67 @@ footer strong,footer h2{color:var(--store-soft)!important}
     font-size: 10px;
     line-height: 1.5;
   }
+
+  /* هر فیلتر یک ردیف مستقل؛ عنوان و منوی انتخاب روی هم قرار نمی‌گیرند */
   #productsSection .catalog-tools {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 7px;
-    padding: 9px;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 9px !important;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px !important;
     margin: 0 0 11px;
     border-radius: 11px;
-  }
-  #productsSection .catalog-tools label {
-    display: grid;
-    grid-template-columns: 82px minmax(0, 1fr);
-    align-items: center;
-    gap: 8px;
-    min-width: 0;
     overflow: visible;
+  }
+  #productsSection .catalog-tools > label {
+    display: block !important;
+    position: relative;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    color: #52645c;
     font-size: 11px;
-    line-height: 1.5;
+    font-weight: 700;
+    line-height: 1.6;
     text-align: right;
     white-space: normal;
   }
-  #productsSection .catalog-tools select {
-    box-sizing: border-box;
-    display: block;
-    width: 100%;
-    max-width: 100%;
-    min-width: 0;
-    margin: 0;
-    padding: 8px 9px;
-    border-radius: 8px;
-    font-size: 11px;
+  #productsSection .catalog-tools > label > select {
+    position: static !important;
+    display: block !important;
+    float: none !important;
+    transform: none !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    height: 42px;
+    min-height: 42px;
+    margin: 4px 0 0 !important;
+    padding: 7px 10px !important;
+    border: 1px solid #cbded4;
+    border-radius: 9px;
+    background-color: #fff;
+    color: #263f37;
+    font-family: inherit;
+    font-size: 12px;
     line-height: 1.5;
-    text-overflow: ellipsis;
+    text-align: right;
+    direction: rtl;
+    white-space: nowrap;
     overflow: hidden;
   }
 }
 @media (max-width: 360px) {
   #productsSection.products-panel { padding: 10px; }
-  #productsSection .catalog-tools { gap: 6px; padding: 7px; }
-  #productsSection .catalog-tools label { grid-template-columns: 74px minmax(0, 1fr); gap: 6px; font-size: 10px; }
-  #productsSection .catalog-tools select { padding: 7px 6px; font-size: 10px; }
+  #productsSection .catalog-tools { gap: 8px !important; padding: 8px !important; }
+  #productsSection .catalog-tools > label { font-size: 10px; }
+  #productsSection .catalog-tools > label > select { height: 40px; min-height: 40px; font-size: 11px; }
   #productsSection .section-heading h2 { font-size: 15px; }
 }
 </style>
