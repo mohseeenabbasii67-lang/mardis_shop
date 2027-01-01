@@ -2956,6 +2956,7 @@ footer strong,footer h2{color:var(--store-soft)!important}
         productCache = data || [];
         refreshCategoryControls();
         renderProducts();
+        if (new URLSearchParams(location.search).get('openCart') === '1') openCart();
         window.__mardisProductsLoaded = true;
       } catch (error) {
         window.__mardisProductsLoaded = true;
