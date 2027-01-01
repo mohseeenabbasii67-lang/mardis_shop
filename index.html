@@ -2150,6 +2150,82 @@ footer strong,footer h2{color:var(--store-soft)!important}
 }
 </style>
 
+
+<style id="mardis-mobile-products-carousel-v3">
+/* موبایل: دو ستون و دو ردیف در هر صفحه؛ ادامه محصولات با اسکرول افقی */
+@media (max-width:700px){
+  #products.mardis-products-track{
+    display:grid!important;
+    grid-auto-flow:column!important;
+    grid-template-columns:none!important;
+    grid-template-rows:repeat(2, minmax(0, 1fr))!important;
+    grid-auto-columns:calc((100% - 11px)/2)!important;
+    gap:11px!important;
+    align-items:stretch!important;
+    overflow-x:auto!important;
+    overflow-y:hidden!important;
+    direction:rtl!important;
+    padding:5px 2px 13px!important;
+    scroll-snap-type:x mandatory!important;
+    -webkit-overflow-scrolling:touch!important;
+    touch-action:pan-x pan-y!important;
+  }
+  #products.mardis-products-track>.product{
+    width:100%!important;
+    min-width:0!important;
+    height:250px!important;
+    min-height:250px!important;
+    max-height:250px!important;
+    flex:none!important;
+    scroll-snap-align:start!important;
+  }
+  #products.mardis-products-track>.product .product-media{
+    height:105px!important;
+    min-height:105px!important;
+    flex:0 0 105px!important;
+    padding:6px!important;
+  }
+  #products.mardis-products-track>.product>.info{
+    min-height:0!important;
+    overflow:hidden!important;
+    padding:8px 9px!important;
+  }
+  #products.mardis-products-track>.product .info>b{
+    font-size:11px!important;
+    line-height:1.55!important;
+    margin-bottom:3px!important;
+    -webkit-line-clamp:2!important;
+  }
+  #products.mardis-products-track>.product .product-category,
+  #products.mardis-products-track>.product .product-stock{display:none!important}
+  #products.mardis-products-track>.product .product-description{
+    display:none!important;
+  }
+  #products.mardis-products-track>.product .price{
+    margin:3px 0 5px!important;
+    padding:3px 6px!important;
+    font-size:12px!important;
+    line-height:1.5!important;
+  }
+  #products.mardis-products-track>.product .product-actions{
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:4px!important;
+    padding-top:5px!important;
+  }
+  #products.mardis-products-track>.product .product-actions button,
+  #products.mardis-products-track>.product .product-actions a{
+    min-height:32px!important;
+    padding:4px 5px!important;
+    font-size:10px!important;
+  }
+  #products.mardis-products-track>p{grid-column:1/-1}
+}
+@media(max-width:380px){
+  #products.mardis-products-track>.product{height:230px!important;min-height:230px!important;max-height:230px!important}
+  #products.mardis-products-track>.product .product-media{height:92px!important;min-height:92px!important;flex-basis:92px!important}
+}
+</style>
+
 </head>
 <body>
   <div class="topbar"><span>پشتیبانی مردیس‌شاپ: ۰۹۳۳۷۲۲۴۵۰۰ | ۰۹۳۶۹۴۳۶۵۶۲</span><span>ارسال به تمام شهرهای ایران</span><span>فروشگاه آنلاین مردیس</span></div>
