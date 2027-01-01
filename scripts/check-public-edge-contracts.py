@@ -36,6 +36,10 @@ for name, source, rpc_name, scope, limit in [
             f"{name}: reads server-side credentials from environment only")
 require("consume_public_api_rate_limit" in order and "cf-connecting-ip" in order,
         "order creation is rate-limited using platform client-IP")
+require('"https://mardisshop.ir"' in order and '"https://www.mardisshop.ir"' in order,
+        "order creation allows only the storefront origins")
+require("if (!ALLOWED_ORIGINS.has(origin))" in order and "Vary" in order,
+        "order creation rejects unlisted origins and varies CORS by origin")
 require('"cf-connecting-ip"' in receipt and '"x-forwarded-for"' not in receipt,
         "receipt upload trusts only the platform client-IP header")
 require("if (!clientIp)" in receipt and "AbortSignal.timeout(8000)" in receipt,
