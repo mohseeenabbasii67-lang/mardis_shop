@@ -2435,7 +2435,7 @@ footer strong,footer h2{color:var(--store-soft)!important}
   .topbar { padding: 5px 10px !important; min-height: 28px; }
   header {
     display: grid !important;
-    grid-template-columns: auto minmax(105px,1fr) auto !important;
+    grid-template-columns: auto auto minmax(0,1fr) !important;
     grid-template-rows: auto auto !important;
     gap: 7px 8px !important;
     padding: 8px 12px !important;
@@ -2443,12 +2443,12 @@ footer strong,footer h2{color:var(--store-soft)!important}
   header .brand { grid-column: 1 / -1 !important; grid-row: 1 !important; min-width: 0; }
   header .header-actions { display: contents !important; }
   header #openCartButton { grid-column: 1 !important; grid-row: 2 !important; min-width: 0 !important; }
+  header #adminToggle { grid-column: 2 !important; grid-row: 2 !important; min-width: 0 !important; }
   header .searchbox {
-    grid-column: 2 !important; grid-row: 2 !important;
+    grid-column: 3 !important; grid-row: 2 !important;
     justify-self: stretch !important; width: 100% !important;
     max-width: none !important; min-width: 0 !important;
   }
-  header #adminToggle { grid-column: 3 !important; grid-row: 2 !important; min-width: 0 !important; }
   header .searchbox {
     grid-column: 2 !important; grid-row: 2 !important;
     justify-self: stretch !important;
@@ -2532,7 +2532,7 @@ footer strong,footer h2{color:var(--store-soft)!important}
   }
 }
 @media (max-width: 380px) {
-  header { grid-template-columns: auto minmax(88px,1fr) auto !important; gap: 6px !important; }
+  header { grid-template-columns: auto auto minmax(0,1fr) !important; gap: 6px !important; }
   header .searchbox { width: 100% !important; }
   #mardisHomeHero { padding: 12px 10px !important; }
   #products.mardis-products-track > .product {
