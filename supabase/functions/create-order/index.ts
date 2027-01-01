@@ -123,6 +123,42 @@ async function consumeRateLimit(
   return allowed === true;
 }
 
+
+async function readJsonBody(
+  req: Request,
+  maxBytes: number,
+): Promise<{ ok: true; value: unknown } | { ok: false; tooLarge: boolean }> {
+  const declaredLength = req.headers.get("content-length");
+  if (declaredLength !== null) {
+    const size = Number(declaredLength);
+    if (!Number.isSafeInteger(size) || size < 0 || size > maxBytes) return { ok: false, tooLarge: true };
+  }
+  if (!req.body) return { ok: false, tooLarge: false };
+  const reader = req.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      total += value.byteLength;
+      if (total > maxBytes) {
+        await reader.cancel();
+        return { ok: false, tooLarge: true };
+      }
+      chunks.push(value);
+    }
+    const bytes = new Uint8Array(total);
+    let offset = 0;
+    for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.byteLength; }
+    return { ok: true, value: JSON.parse(new TextDecoder().decode(bytes)) };
+  } catch {
+    return { ok: false, tooLarge: false };
+  } finally {
+    reader.releaseLock();
+  }
+}
+
 function cleanText(value: unknown): string {
   return typeof value === "string" ? value.trim() : "";
 }
@@ -206,15 +242,14 @@ Deno.serve(async (req: Request): Promise<Response> => {
       );
     }
 
-    let body: unknown;
-    try {
-      body = await req.json();
-    } catch {
+    const parsedBody = await readJsonBody(req, 64 * 1024);
+    if (!parsedBody.ok) {
       return respond(
-        { success: false, error: "بدنه درخواست JSON معتبر نیست." },
-        400,
+        { success: false, error: parsedBody.tooLarge ? "حجم درخواست بیش از حد مجاز است." : "بدنه درخواست JSON معتبر نیست." },
+        parsedBody.tooLarge ? 413 : 400,
       );
     }
+    const body = parsedBody.value;
 
     if (!body || typeof body !== "object" || Array.isArray(body)) {
       return respond(
