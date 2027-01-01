@@ -3251,6 +3251,8 @@ footer strong,footer h2{color:var(--store-soft)!important}
       $('paymentSetupNotice').classList.add('hidden');
       $('paymentSetupNotice').textContent = '';
       $('paymentReference').value = '';
+      $('paymentReference').disabled = false;
+      $('submitPaymentReference').disabled = false;
       $('paymentReferenceMessage').textContent = '';
       // فرم رسید نباید فایل یا پیام سفارش قبلی را به سفارش تازه منتقل کند.
       $('paymentReceiptForm')?.reset();
@@ -3381,6 +3383,7 @@ footer strong,footer h2{color:var(--store-soft)!important}
         setMessage($('paymentReferenceMessage'), 'کد پیگیری معتبر را وارد کنید.', 'error'); return;
       }
       const button = $('submitPaymentReference');
+      let referenceSubmitted = false;
       button.disabled = true;
       try {
         const { data, error } = await db.rpc('submit_order_payment_reference', {
@@ -3392,12 +3395,14 @@ footer strong,footer h2{color:var(--store-soft)!important}
           setMessage($('paymentReferenceMessage'), 'ثبت کد پیگیری انجام نشد. ' + (error?.message || data?.error || ''), 'error');
           return;
         }
-        setMessage($('paymentReferenceMessage'), 'کد پیگیری ثبت شد و در انتظار بررسی مدیر است.', 'success');
+        referenceSubmitted = true;
         $('paymentReference').value = '';
+        $('paymentReference').disabled = true;
+        setMessage($('paymentReferenceMessage'), 'کد پیگیری ثبت شد و در انتظار بررسی مدیر است. برای این سفارش کد دیگری لازم نیست.', 'success');
       } catch (error) {
         setMessage($('paymentReferenceMessage'), 'ارتباط با سرور برقرار نشد. اتصال اینترنت را بررسی و دوباره تلاش کنید.', 'error');
       } finally {
-        button.disabled = false;
+        if (!referenceSubmitted) button.disabled = false;
       }
     });
     function restoreConfirmationFocus() {
