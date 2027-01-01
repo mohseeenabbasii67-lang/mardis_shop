@@ -105,7 +105,7 @@
         try {
           const key = 'mardis_shop_cart_v1';
           const stored = JSON.parse(localStorage.getItem(key) || '[]');
-          const items = Array.isArray(stored) ? stored.filter(x => Number.isSafeInteger(Number(x.product_id)) && Number(x.product_id)>0 && Number.isSafeInteger(Number(x.quantity)) && Number(x.quantity)>0) : [];
+          const items = Array.isArray(stored) ? stored.filter(x => x && Number.isSafeInteger(Number(x.product_id)) && Number(x.product_id)>0 && Number.isSafeInteger(Number(x.quantity)) && Number(x.quantity)>0).map(x => ({product_id:Number(x.product_id),quantity:Number(x.quantity)})) : [];
           const existing = items.find(x => Number(x.product_id) === Number(product.id));
           const nextQuantity = (existing?.quantity || 0) + 1;
           if (nextQuantity > stock) { showCartMessage('موجودی این محصول برای تعداد درخواستی کافی نیست.', false); return; }
