@@ -2434,12 +2434,15 @@ footer strong,footer h2{color:var(--store-soft)!important}
 @media (max-width: 760px) {
   .topbar { padding: 5px 10px !important; min-height: 28px; }
   header {
+    display: grid !important;
     grid-template-columns: minmax(0,1fr) auto !important;
     grid-template-rows: auto auto !important;
     gap: 7px 9px !important;
     padding: 8px 12px !important;
   }
   header .brand { grid-column: 1 !important; grid-row: 1 !important; min-width: 0; }
+  header .searchbox { grid-column: 2 !important; grid-row: 1 !important; }
+  header .header-actions { grid-column: 1 / -1 !important; grid-row: 2 !important; }
   header .searchbox {
     grid-column: 2 !important; grid-row: 1 !important;
     justify-self: end !important;
@@ -2482,7 +2485,14 @@ footer strong,footer h2{color:var(--store-soft)!important}
   #mardisHomeHero .hero-points { gap: 5px 8px !important; }
   #mardisHomeHero .hero-points span { font-size: 10px !important; }
   #mardisHomeHero .hero-points span:before { width: 17px !important; height: 17px !important; margin-left: 5px !important; }
-  .mardis-stories { margin-top: 10px !important; margin-bottom: 10px !important; }
+  .mardis-stories { margin-top: 8px !important; margin-bottom: 8px !important; padding: 10px !important; }
+  .mardis-stories-head { margin-bottom: 7px !important; }
+  .mardis-stories-head h2 { font-size: 17px !important; }
+  .mardis-stories-head p { font-size: 10px !important; margin-top: 2px !important; }
+  .mardis-story-list { gap: 7px !important; padding: 2px 0 4px !important; }
+  .mardis-story { flex: 0 0 68px !important; width: 68px !important; min-width: 68px !important; padding: 0 !important; margin: 0 !important; }
+  .mardis-story-ring { width: 60px !important; height: 60px !important; margin-bottom: 4px !important; }
+  .mardis-story-title { font-size: 10px !important; }
   #productsSection.products-panel { margin-top: 8px !important; padding: 10px !important; }
   #productsSection .section-heading { margin-bottom: 7px !important; }
   #productsSection .catalog-tools {
