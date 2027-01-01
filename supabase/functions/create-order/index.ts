@@ -164,7 +164,7 @@ Deno.serve(async (req: Request): Promise<Response> => {
     return new Response("Forbidden origin", { status: 403, headers: { "Vary": "Origin" } });
   }
   const respond = (body: unknown, status = 200): Response =>
-    respond(body, status, origin);
+    jsonResponse(body, status, origin);
 
   if (req.method === "OPTIONS") {
     return new Response("ok", { status: 200, headers: corsHeaders(origin) });
