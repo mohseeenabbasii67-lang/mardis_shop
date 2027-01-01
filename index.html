@@ -2313,6 +2313,68 @@ footer strong,footer h2{color:var(--store-soft)!important}
 
 </style>
 
+
+<style id="mardis-horizontal-products-override">
+/* نمای کارت افقی باید بر قوانین قدیمی کاروسل موبایل اولویت داشته باشد. */
+#products.mardis-products-track.mardis-list-view{
+  display:grid!important;grid-auto-flow:row!important;grid-template-columns:minmax(0,1fr)!important;
+  grid-template-rows:none!important;grid-auto-columns:auto!important;
+  height:auto!important;max-height:none!important;overflow:visible!important;
+  padding:0!important;scroll-snap-type:none!important;
+}
+#products.mardis-products-track.mardis-list-view>.product{
+  display:grid!important;grid-template-columns:minmax(125px,190px) minmax(0,1fr)!important;
+  grid-auto-flow:row!important;flex:none!important;width:100%!important;height:auto!important;
+  min-height:0!important;max-height:none!important;aspect-ratio:auto!important;
+  overflow:hidden!important;scroll-snap-align:none!important;
+}
+#products.mardis-products-track.mardis-list-view>.product>.product-media{
+  display:grid!important;grid-column:1!important;grid-row:1!important;
+  flex:none!important;width:100%!important;height:auto!important;min-height:190px!important;
+  max-height:none!important;
+}
+#products.mardis-products-track.mardis-list-view>.product>.product-media>img{
+  width:100%!important;height:100%!important;min-height:190px!important;max-height:230px!important;
+  object-fit:contain!important;
+}
+#products.mardis-products-track.mardis-list-view>.product>.info{
+  display:flex!important;grid-column:2!important;grid-row:1!important;
+  width:100%!important;height:auto!important;min-height:0!important;overflow:visible!important;
+}
+#products.mardis-products-track.mardis-list-view>.product .product-description{display:-webkit-box!important}
+#products.mardis-products-track.mardis-list-view~.mardis-carousel-controls,
+.mardis-catalog-toolbar.mardis-list-mode .mardis-carousel-controls{display:none!important}
+@media(max-width:700px){
+  #products.mardis-products-track.mardis-list-view{
+    display:grid!important;grid-auto-flow:row!important;grid-template-columns:minmax(0,1fr)!important;
+    grid-template-rows:none!important;grid-auto-columns:auto!important;
+    height:auto!important;overflow:visible!important;padding:0!important;
+  }
+  #products.mardis-products-track.mardis-list-view>.product{
+    display:grid!important;grid-template-columns:105px minmax(0,1fr)!important;
+    width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;
+    aspect-ratio:auto!important;overflow:hidden!important;
+  }
+  #products.mardis-products-track.mardis-list-view>.product>.product-media{
+    height:145px!important;min-height:145px!important;max-height:145px!important;
+    flex:none!important;padding:7px!important;
+  }
+  #products.mardis-products-track.mardis-list-view>.product>.product-media>img{
+    height:100%!important;min-height:0!important;max-height:100%!important;padding:0!important;
+  }
+  #products.mardis-products-track.mardis-list-view>.product>.info{
+    grid-column:2!important;grid-row:1!important;padding:10px!important;
+    height:auto!important;min-height:0!important;overflow:visible!important;
+  }
+  #products.mardis-products-track.mardis-list-view>.product .product-description{
+    display:-webkit-box!important;-webkit-line-clamp:2!important;
+  }
+  #products.mardis-products-track.mardis-list-view>.product .product-actions{
+    display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+  }
+}
+</style>
+
 </head>
 <body>
   <div class="topbar"><span>پشتیبانی مردیس‌شاپ: ۰۹۳۳۷۲۲۴۵۰۰ | ۰۹۳۶۹۴۳۶۵۶۲</span><span>ارسال به تمام شهرهای ایران</span><span>فروشگاه آنلاین مردیس</span></div>
